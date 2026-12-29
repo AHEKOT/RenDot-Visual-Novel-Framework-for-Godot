@@ -1,0 +1,3755 @@
+{
+  "id": "motion",
+  "name": "Movement and transitions",
+  "icon": "picture",
+  "pages": {
+    "position": {
+      "title": "Positions and anchors",
+      "goal": "A position picks a spot on the stage. An anchor picks the point on the drawing that meets it. The final offset nudges the result in pixels. Each preview uses a 1024 × 614 stage.",
+      "tip": "Put your finger on the middle of my picture. That’s my anchor. Now slide your finger over to the window!",
+      "notes": [
+        [
+          "Pixels and proportions",
+          "The origin is the upper left. Right and down are positive. An integer such as `1` means one pixel. A float such as `1.0` means the whole width or height. A position uses the stage dimensions. An anchor uses the drawing’s dimensions. Offsets stay in pixels."
+        ],
+        [
+          "Read one axis at a time",
+          "For an unrotated picture, `left = xpos − xanchor + xoffset` after converting both coordinates to pixels. A 256 px picture at `xpos 0.5` with `xanchor 0.5` starts at 512 − 128 = 384 px. Change only its anchor to `1.0` and the same picture begins at 256 px."
+        ],
+        [
+          "Overlapping properties",
+          "`xalign` sets both `xpos` and `xanchor`. `xcenter` sets a position and a half-width anchor. Vertical forms do the same for height. Use one shorthand or spell out its components. Avoid animating two properties that write the same component together."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Choose a preset",
+          "code": "show dot books at %place%",
+          "inputs": {
+            "place": [
+              "left",
+              "center",
+              "right"
+            ]
+          },
+          "hint": "Move the books along the bottom edge.",
+          "before": "scene library\n",
+          "after": "\npause",
+          "terms": [
+            [
+              "left",
+              "Place the character at the left of the stage.",
+              "",
+              {
+                "place": "left"
+              }
+            ],
+            [
+              "center",
+              "Place the character at the center of the stage.",
+              "",
+              {
+                "place": "center"
+              }
+            ],
+            [
+              "right",
+              "Place the character at the right of the stage.",
+              "",
+              {
+                "place": "right"
+              }
+            ]
+          ],
+          "inspect": "measure",
+          "instruction": "Try a built-in position first. The bottom stays lined up while the horizontal alignment changes.",
+          "note": "`left`, `center` and `right` align the drawing to the bottom edge. The outermost visible pixel can sit inside the image rectangle when the file contains transparent padding."
+        },
+        {
+          "title": "stage.at_list",
+          "tab": "stage.at_list",
+          "group": "Inspect placement",
+          "instruction": "Read the actual result below the script. Change the highlighted value to move the drawing.",
+          "before": "scene harbor\n",
+          "code": "show dot boat at %where%\nset poses = stage.at_list(\"dot\", layer=\"master\")\npause",
+          "inputs": {
+            "where": [
+              "right",
+              "center",
+              "left"
+            ]
+          },
+          "inspect": "measure",
+          "hint": "Read the explicit placement for Dot’s boat.",
+          "note": "The function returns a copy of the placement list, `[]` if none was explicitly supplied and `None` for an absent tag. A replacement can keep its old placement without listing a fresh transform.",
+          "terms": [
+            [
+              "stage.at_list(name, layer=None)",
+              "Use the visible tag or alias. Without an override RenDot resolves its layer."
+            ]
+          ],
+          "framing": ""
+        },
+        {
+          "title": "stage.image_bounds",
+          "tab": "stage.image_bounds",
+          "group": "Inspect placement",
+          "instruction": "Read the actual result below the script. Change the highlighted value to move the drawing.",
+          "before": "scene orchard\n",
+          "code": "show pip at Transform(xysize=(300, 300), xalign=%x%, yalign=1.0)\nset bounds = stage.image_bounds(\"pip\")\npause",
+          "inputs": {
+            "x": [
+              "0.5",
+              "0.0",
+              "1.0"
+            ]
+          },
+          "inspect": "measure",
+          "hint": "Compare the left edge with the coordinates below.",
+          "note": "At center Pip starts at x = (1024 − 300) / 2 = 362 and y = 614 − 300 = 314. The four numbers give the layer-local left, top, width and height before any camera or layer transform. The rectangle includes zoom, crop and rotation padding. An absent tag returns `None`.",
+          "terms": [
+            [
+              "stage.image_bounds(tag, width=None, height=None, layer=None)",
+              "Requires the player. A full image name uses its first word. Give nonnegative dimensions to measure in another area without moving the sprite. Omitted axes use the design size."
+            ]
+          ],
+          "framing": ""
+        },
+        {
+          "title": "stage.placement",
+          "tab": "stage.placement",
+          "group": "Inspect placement",
+          "instruction": "Read the actual result below the script. Change the highlighted value to move the drawing.",
+          "before": "scene bakery\n",
+          "code": "set spot = Transform(xysize=(508, 508),\n    align=(0.5, 1.0), xoffset=%dx%)\ninvoke stage.show(\"lou\", at_list=[spot])\nset offsets = stage.placement(spot)\npause",
+          "inputs": {
+            "dx": [
+              "-160",
+              "0",
+              "160"
+            ]
+          },
+          "inspect": "measure",
+          "hint": "Watch Lou and read the offset pair.",
+          "note": "The result describes the transform itself, even before a picture is drawn. A named transform is sampled at its initial pose. `pos` and `anchor` components may be `None`. `offset` starts at zero. `subpixel` defaults to `False`. Mixed coordinates can have an `absolute` and a `relative` part.",
+          "terms": [
+            [
+              "stage.placement(d)",
+              "Pass a displayable or transform. Read `pos`, `anchor` and `offset` as pairs or use `xpos`, `ypos`, `xanchor`, `yanchor`, `xoffset` and `yoffset`."
+            ]
+          ],
+          "framing": ""
+        },
+        {
+          "title": "Position",
+          "tab": "Position",
+          "group": "Inspect placement",
+          "instruction": "Read the actual result below the script. Change the highlighted value to move the drawing.",
+          "before": "scene bridge\n",
+          "code": "invoke stage.show(\"dot daisy\", at_list=[\n    Position(xalign=%x%, yalign=1.0)])\npause",
+          "inputs": {
+            "x": [
+              "0.25",
+              "0.5",
+              "0.75"
+            ]
+          },
+          "inspect": "measure",
+          "hint": "Place the flowers at the same fraction of the picture and stage.",
+          "note": "At 0.25 the quarter point of the drawing meets the quarter point of the stage. Use `Position` for geometry alone. Use `Transform` when the same placement also needs scale, rotation or alpha.",
+          "terms": [
+            [
+              "Position(**properties)",
+              "Common properties are `xpos`, `ypos`, `xanchor`, `yanchor`, `xalign`, `yalign`, `xoffset` and `yoffset`."
+            ]
+          ],
+          "framing": ""
+        },
+        {
+          "title": "Above the baseline",
+          "tab": "Above the baseline",
+          "group": "Other presets",
+          "instruction": "Try a top-edge preset or move beyond the stage before an entrance.",
+          "before": "scene attic\n",
+          "code": "show dot sleep at %pin%\npause",
+          "inputs": {
+            "pin": [
+              "truecenter",
+              "top",
+              "topleft",
+              "topright"
+            ]
+          },
+          "inspect": "measure",
+          "hint": "Pin the bedtime print to the top or center.",
+          "note": "A small framed print makes the edge visible. All four names take no arguments.",
+          "terms": [
+            [
+              "truecenter",
+              "Match both centers."
+            ],
+            [
+              "topleft",
+              "Place the top left corners together."
+            ],
+            [
+              "top",
+              "Align both top edges and horizontal centers."
+            ],
+            [
+              "topright",
+              "Place both upper right corners together."
+            ]
+          ],
+          "framing": "matte"
+        },
+        {
+          "title": "Enter from beyond the stage",
+          "code": "show dot wave at offscreenleft\nshow dot wave at left\nwith move\ndot \"I made it!\"",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "`offscreenleft` sets x position to 0.0 and x anchor to 1.0. The right edge touches the stage’s left edge.",
+            "`offscreenright` does the reverse. The image starts just beyond the right edge. Use `right` for its destination.",
+            "For a later replacement, `reset` clears the inherited placement. Give a new explicit position to choose where the drawing goes."
+          ],
+          "instruction": "The starting frame belongs outside the picture. Move to the final position before the next line.",
+          "format": "steps",
+          "terms": [
+            [
+              "offscreenleft",
+              "Start just left of the stage."
+            ],
+            [
+              "offscreenright",
+              "Start just right of the stage."
+            ],
+            [
+              "reset",
+              "Drop the inherited transform."
+            ]
+          ]
+        },
+        {
+          "terms": [
+            [
+              "xpos",
+              "Choose a point on the stage."
+            ]
+          ],
+          "title": "xpos",
+          "tab": "xpos",
+          "group": "Horizontal axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Pin the paper hat at an x coordinate.",
+          "top": "transform place:\n    zoom 0.5\n    xanchor 0.5 yanchor 0.5\n    ypos 0.5\n    xpos %xpos%\n\n",
+          "code": "show dot hat at place",
+          "before": "scene school\n",
+          "after": "\npause",
+          "inputs": {
+            "xpos": [
+              "180",
+              "0.5",
+              "0.8"
+            ]
+          },
+          "inspect": "placement",
+          "note": "A middle anchor keeps the middle of the hat over the selected point. The first value uses 180 pixels. At `0.5` the point is 512 pixels from the left.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "xanchor",
+              "Choose the matching point on the drawing."
+            ]
+          ],
+          "title": "xanchor",
+          "tab": "xanchor",
+          "group": "Horizontal axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Which edge of the lantern card touches the middle?",
+          "top": "transform place:\n    zoom 0.5\n    xpos 0.5 ypos 0.5\n    yanchor 0.5\n    xanchor %xanchor%\n\n",
+          "code": "show dot lantern at place",
+          "before": "scene sunset\n",
+          "after": "\npause",
+          "inputs": {
+            "xanchor": [
+              "0.0",
+              "0.5",
+              "1.0"
+            ]
+          },
+          "inspect": "placement",
+          "note": "Hold the stage point at x = 512. Anchor `0.0` attaches the left edge, `0.5` the middle and `1.0` the right edge.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "xalign",
+              "Set position and anchor together."
+            ]
+          ],
+          "title": "xalign",
+          "tab": "xalign",
+          "group": "Horizontal axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Line up the leaf portrait with the two side walls.",
+          "top": "transform place:\n    zoom 0.5\n    yalign 0.5\n    xalign %xalign%\n\n",
+          "code": "show dot study at place",
+          "before": "scene greenhouse\n",
+          "after": "\npause",
+          "inputs": {
+            "xalign": [
+              "0.0",
+              "0.5",
+              "1.0"
+            ]
+          },
+          "inspect": "placement",
+          "note": "Both quantities change together. At `1.0` the right edge of the card meets the right edge of the stage.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "xoffset",
+              "Nudge the placed drawing by pixels."
+            ]
+          ],
+          "title": "xoffset",
+          "tab": "xoffset",
+          "group": "Horizontal axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Slide the ticket holder a little along the carriage.",
+          "top": "transform place:\n    zoom 0.5\n    xpos 0.5 ypos 0.5\n    xanchor 0.5 yanchor 0.5\n    xoffset %xoffset%\n\n",
+          "code": "show dot ticket at place",
+          "before": "scene carriage\n",
+          "after": "\npause",
+          "inputs": {
+            "xoffset": [
+              "-96",
+              "0",
+              "96"
+            ]
+          },
+          "inspect": "placement",
+          "note": "An offset is added after aligning the anchor. Negative goes left, positive goes right. At zero the original alignment remains.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "xcenter",
+              "Put the center of the drawing at this coordinate."
+            ]
+          ],
+          "title": "xcenter",
+          "tab": "xcenter",
+          "group": "Horizontal axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Put the butterfly over a different patch of lavender.",
+          "top": "transform place:\n    zoom 0.5\n    yalign 0.5\n    xcenter %xcenter%\n\n",
+          "code": "show dot butterfly at place",
+          "before": "scene lavender\n",
+          "after": "\npause",
+          "inputs": {
+            "xcenter": [
+              "180",
+              "0.5",
+              "0.8"
+            ]
+          },
+          "inspect": "placement",
+          "note": "`xcenter` fixes the horizontal anchor at 0.5. Only the point on the stage changes.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "ypos",
+              "Choose a point on the stage."
+            ]
+          ],
+          "title": "ypos",
+          "tab": "ypos",
+          "group": "Vertical axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Raise the shell from the waterline toward the sky.",
+          "top": "transform place:\n    zoom 0.5\n    xanchor 0.5 yanchor 0.5\n    xpos 0.5\n    ypos %ypos%\n\n",
+          "code": "show dot shell at place",
+          "before": "scene beach\n",
+          "after": "\npause",
+          "inputs": {
+            "ypos": [
+              "150",
+              "0.5",
+              "0.75"
+            ]
+          },
+          "inspect": "placement",
+          "note": "At `150` the center is 150 pixels from the top. At `0.75` the center lies three quarters of the way down.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "yanchor",
+              "Choose the matching point on the drawing."
+            ]
+          ],
+          "title": "yanchor",
+          "tab": "yanchor",
+          "group": "Vertical axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Hang the acorn drawing by its top or bottom edge.",
+          "top": "transform place:\n    zoom 0.5\n    xpos 0.5 ypos 0.5\n    xanchor 0.5\n    yanchor %yanchor%\n\n",
+          "code": "show dot acorn at place",
+          "before": "scene treehouse\n",
+          "after": "\npause",
+          "inputs": {
+            "yanchor": [
+              "0.0",
+              "0.5",
+              "1.0"
+            ]
+          },
+          "inspect": "placement",
+          "note": "Keep the nail at y = 307. An anchor of `0.0` hangs the card below the nail. At `1.0` the whole card sits above it.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "yalign",
+              "Set position and anchor together."
+            ]
+          ],
+          "title": "yalign",
+          "tab": "yalign",
+          "group": "Vertical axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Raise the applause card to the top of the curtain.",
+          "top": "transform place:\n    zoom 0.5\n    xalign 0.5\n    yalign %yalign%\n\n",
+          "code": "show dot clap at place",
+          "before": "scene theatre\n",
+          "after": "\npause",
+          "inputs": {
+            "yalign": [
+              "0.0",
+              "0.5",
+              "1.0"
+            ]
+          },
+          "inspect": "placement",
+          "note": "`yalign 0.0` brings the top edges together. `yalign 1.0` brings the lower edges together.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "yoffset",
+              "Nudge the placed drawing by pixels."
+            ]
+          ],
+          "title": "yoffset",
+          "tab": "yoffset",
+          "group": "Vertical axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Lift the listening portrait above the keys.",
+          "top": "transform place:\n    zoom 0.5\n    xpos 0.5 ypos 0.5\n    xanchor 0.5 yanchor 0.5\n    yoffset %yoffset%\n\n",
+          "code": "show dot listen at place",
+          "before": "scene musicroom\n",
+          "after": "\npause",
+          "inputs": {
+            "yoffset": [
+              "-96",
+              "0",
+              "96"
+            ]
+          },
+          "inspect": "placement",
+          "note": "A vertical offset changes the final position in pixels. Negative moves up. Positive moves down.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "ycenter",
+              "Put the center of the drawing at this coordinate."
+            ]
+          ],
+          "title": "ycenter",
+          "tab": "ycenter",
+          "group": "Vertical axis",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Place the star halfway up the winter sky.",
+          "top": "transform place:\n    zoom 0.5\n    xalign 0.5\n    ycenter %ycenter%\n\n",
+          "code": "show dot star at place",
+          "before": "scene snow\n",
+          "after": "\npause",
+          "inputs": {
+            "ycenter": [
+              "150",
+              "0.5",
+              "0.75"
+            ]
+          },
+          "inspect": "placement",
+          "note": "`ycenter` sets the vertical anchor to one half. The value gives its height on the stage, measured down from the top.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "pos",
+              "Set xpos and ypos as a pair."
+            ]
+          ],
+          "title": "pos",
+          "tab": "pos",
+          "group": "Both axes",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Move a letter to another sorting box.",
+          "top": "transform place:\n    zoom 0.5\n    xanchor 0.5 yanchor 0.5\n    pos %pos%\n\n",
+          "code": "show dot letter at place",
+          "before": "scene post\n",
+          "after": "\npause",
+          "inputs": {
+            "pos": [
+              "(180, 150)",
+              "(0.5, 0.5)",
+              "(0.8, 0.7)"
+            ]
+          },
+          "inspect": "placement",
+          "note": "The pair gives the stage point in x, y order. Its anchor stays in the middle of the portrait. Each component can be pixels or a fraction.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "anchor",
+              "Set xanchor and yanchor together."
+            ]
+          ],
+          "title": "anchor",
+          "tab": "anchor",
+          "group": "Both axes",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Tape the paint card at the bottom or at the center.",
+          "top": "transform place:\n    zoom 0.5\n    xpos 0.5 ypos 0.5\n    anchor %anchor%\n\n",
+          "code": "show dot palette at place",
+          "before": "scene studio\n",
+          "after": "\npause",
+          "inputs": {
+            "anchor": [
+              "(0.5, 1.0)",
+              "(0.5, 0.5)",
+              "(0.0, 0.0)"
+            ]
+          },
+          "inspect": "placement",
+          "note": "The stage point stays in the center. Only the point you pin on the drawing moves.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "align",
+              "Set both positions and both anchors."
+            ]
+          ],
+          "title": "align",
+          "tab": "align",
+          "group": "Both axes",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Stick the tea bell in two opposite corners.",
+          "top": "transform place:\n    zoom 0.5\n    align %align%\n\n",
+          "code": "show dot bell at place",
+          "before": "scene kitchen\n",
+          "after": "\npause",
+          "inputs": {
+            "align": [
+              "(0.0, 1.0)",
+              "(0.5, 0.5)",
+              "(1.0, 0.0)"
+            ]
+          },
+          "inspect": "placement",
+          "note": "`align` writes the same pair to position and anchor. Nothing projects beyond the chosen corner.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "offset",
+              "Add a pair of pixel offsets after placement."
+            ]
+          ],
+          "title": "offset",
+          "tab": "offset",
+          "group": "Both axes",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Nudge the reading card away from the fireplace.",
+          "top": "transform place:\n    zoom 0.5\n    xpos 0.5 ypos 0.5\n    xanchor 0.5 yanchor 0.5\n    offset %offset%\n\n",
+          "code": "show dot read at place",
+          "before": "scene cabin\n",
+          "after": "\npause",
+          "inputs": {
+            "offset": [
+              "(120, 0)",
+              "(0, -90)",
+              "(0, 0)"
+            ]
+          },
+          "inspect": "placement",
+          "note": "The starting anchor stays fixed. Add the pixel pair after placement. `(0, -90)` moves the card upward.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "terms": [
+            [
+              "xycenter",
+              "Choose both coordinates for the image center."
+            ]
+          ],
+          "title": "xycenter",
+          "tab": "xycenter",
+          "group": "Both axes",
+          "instruction": "Each drawing is a 512 × 512 print. `zoom 0.5` makes it 256 × 256. Watch the frame as you change one property. The matching `show` line applies the transform.",
+          "hint": "Move the lookout from the middle to the forest path.",
+          "top": "transform place:\n    zoom 0.5\n    xycenter %xycenter%\n\n",
+          "code": "show dot scout at place",
+          "before": "scene woods\n",
+          "after": "\npause",
+          "inputs": {
+            "xycenter": [
+              "(0.5, 0.5)",
+              "(0.25, 0.5)",
+              "(0.75, 0.25)"
+            ]
+          },
+          "inspect": "placement",
+          "note": "`xycenter` sets both anchors to one half. The pair specifies the new coordinates of that center.",
+          "framing": "matte",
+          "whole": true
+        },
+        {
+          "title": "Inspect fractional placement",
+          "code": "set pose = stage.placement(Transform(xpos=0.375, subpixel=True))\nset smooth = pose.subpixel",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "Coordinate types matter. For 84 pixels and half the stage width, supply `xpos={\"absolute\": 84, \"relative\": 0.5}` to the transform. A decimal coordinate alone is a proportion.",
+            "The placement record retains `subpixel=True`. Rendering still depends on Godot’s canvas snap and texture filtering settings. Check a slow move on the target device."
+          ],
+          "instruction": "Look for the subpixel flag when comparing an authored position with the rendered pixels.",
+          "format": "steps",
+          "terms": [
+            [
+              "subpixel",
+              "A Boolean flag, initially `False`. It records the preference for fractional positioning."
+            ]
+          ]
+        }
+      ]
+    },
+    "transitions": {
+      "title": "Blend, wipe or move a scene",
+      "goal": "Start with two pictures. Commit the first one, replace it with `scene`, then put `with` after the replacement. To see each effect clearly the stage holds just the backgrounds until the next caption.",
+      "tip": "I can make a page turn like a postcard! Watch the edges. One side gets so skinny it disappears.",
+      "notes": [
+        [
+          "Commit the old frame",
+          "A line of dialogue establishes the old picture in these examples. If nobody speaks first, write `with None` after the first scene. It commits the current frame with no animation. Put the actual transition after the next change."
+        ],
+        [
+          "Time the change",
+          "Durations are in seconds. `Dissolve(time)` can use a built-in `time_warp` name. `Fade(out_time, hold_time, in_time, color=\"#000\")` spends those intervals on the old picture, the solid color and the new picture respectively. The middle interval can be zero."
+        ],
+        [
+          "Choose an edge",
+          "`PushMove(time, mode=\"pushright\")` accepts the four push directions. `CropMove(time, mode=\"slideright\")` accepts the four directions for wipe, slide and slideaway, both iris modes and `\"custom\"`. Built-in wipes run for half a second. Built-in slides and pushes run for a second."
+        ],
+        [
+          "Turn a picture",
+          "`Swing(delay=1.0, vertical=False, reverse=False, background=\"#000\", flatten=True)` uses a color or an image behind the turning stage. The default clips both sides to the stage. Turning flatten off allows overhanging content on a stage transition."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "",
+          "code": "scene bg kitchen\n\"The dough is ready.\"\nscene bg bakery\nwith %effect%\n\"By noon the shelves are full.\"",
+          "inputs": {
+            "effect": [
+              "dissolve",
+              "fade",
+              "None"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "effect": [
+              0
+            ]
+          },
+          "group": "Decide how much time has passed",
+          "tab": "Compare",
+          "short": "Cut or blend",
+          "instruction": "Compare an instant cut with two ways to show time passing. Advance from the kitchen, then edit `with`. The caption waits for the visible change to finish.",
+          "terms": [
+            [
+              "with None",
+              "Commit the current stage immediately and make it the starting state for the next change.",
+              "with none cut instant checkpoint",
+              {
+                "effect": "None"
+              }
+            ],
+            [
+              "with dissolve",
+              "Crossfade directly between the two images over half a second.",
+              "dissolve transition blend",
+              {
+                "effect": "dissolve"
+              }
+            ],
+            [
+              "with fade",
+              "Fade to black and back. The standard timing is half a second in each direction, with no hold.",
+              "fade black transition",
+              {
+                "effect": "fade"
+              }
+            ]
+          ],
+          "note": "A dissolve overlaps the kitchen and the bakery. A fade passes through black. A cut replaces the entire frame at once."
+        },
+        {
+          "title": "",
+          "code": "scene bg woods\n\"The path ends at an oak.\"\nscene bg treehouse\nwith Dissolve(%seconds%, time_warp=\"%curve%\")\n\"A little house hides in the branches.\"",
+          "inputs": {
+            "seconds": [
+              "1.5",
+              "0.3",
+              "2.5"
+            ],
+            "curve": [
+              "linear",
+              "ease",
+              "easein_quad",
+              "easeout_quad"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "seconds": [
+              0
+            ],
+            "curve": [
+              0
+            ]
+          },
+          "group": "Decide how much time has passed",
+          "tab": "Blend time",
+          "terms": [
+            [
+              "Dissolve(1.5)",
+              "Set the total blend time in seconds. The first argument is the duration.",
+              "Dissolve duration time seconds",
+              {
+                "seconds": "1.5"
+              }
+            ],
+            [
+              "time_warp=\"easein_quad\"",
+              "Slow down toward the end. The total duration stays the same.",
+              "time_warp easing curve easein_quad",
+              {
+                "curve": "easein_quad"
+              }
+            ],
+            [
+              "time_warp=\"easeout_quad\"",
+              "Start slowly and pick up speed near the end.",
+              "time_warp easing curve easeout_quad",
+              {
+                "curve": "easeout_quad"
+              }
+            ]
+          ],
+          "note": "Keep the duration at 1.5 seconds and time the moment when the red roof first becomes easy to recognize. `linear` blends at a steady rate. `ease` starts and ends gently. In this naming convention `easein_quad` slows toward the end and `easeout_quad` starts slowly."
+        },
+        {
+          "title": "",
+          "code": "scene bg sunset\n\"The first star peeks out.\"\nscene bg attic\nwith Fade(%out%, %hold%, %into%, color=\"%ink%\")\n\"Time to fetch the telescope.\"",
+          "inputs": {
+            "out": [
+              "0.6",
+              "1.2",
+              "0.1"
+            ],
+            "hold": [
+              "0.4",
+              "0.0",
+              "1.0"
+            ],
+            "into": [
+              "0.8",
+              "1.5",
+              "0.2"
+            ],
+            "ink": [
+              "#f9ebcb",
+              "#132f38",
+              "#000000"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "out": [
+              0
+            ],
+            "hold": [
+              0
+            ],
+            "into": [
+              0
+            ],
+            "ink": [
+              0
+            ]
+          },
+          "group": "Decide how much time has passed",
+          "tab": "Hold a color",
+          "terms": [
+            [
+              "Fade(0.6, 0.4, 0.8)",
+              "Take 0.6 seconds to hide the first image, hold for 0.4 seconds and reveal the next in 0.8 seconds.",
+              "Fade delay pause seconds"
+            ],
+            [
+              "color=\"#f9ebcb\"",
+              "Use a warm paper color between the two scenes. The default is black.",
+              "fade color hex",
+              {
+                "ink": "#f9ebcb"
+              }
+            ]
+          ],
+          "note": "The sky fades to a flat color first. Set the middle time to zero to go straight from the last streak of sunset to the attic. The three durations add up."
+        },
+        {
+          "title": "",
+          "code": "scene bg orchard\n\"We picked the last apple.\"\nscene bg snow\nwith %effect%\n\"Winter came overnight.\"",
+          "inputs": {
+            "effect": [
+              "wipeleft",
+              "wiperight",
+              "wipeup",
+              "wipedown"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "effect": [
+              0
+            ]
+          },
+          "group": "Keep an eye on the edge",
+          "tab": "Wipe",
+          "short": "Direction",
+          "instruction": "A wipe moves the boundary between two fixed images. A slide moves one drawing. A push moves both. The direction names the way the movement travels. Watch a point near the edge to tell them apart.",
+          "terms": [
+            [
+              "with wipeleft",
+              "Reveal the new picture behind a moving straight edge. Both pictures stay in place.",
+              "direction wipeleft",
+              {
+                "effect": "wipeleft"
+              }
+            ],
+            [
+              "with wiperight",
+              "Reveal the new picture behind a moving straight edge. Both pictures stay in place.",
+              "direction wiperight",
+              {
+                "effect": "wiperight"
+              }
+            ],
+            [
+              "with wipeup",
+              "Reveal the new picture behind a moving straight edge. Both pictures stay in place.",
+              "direction wipeup",
+              {
+                "effect": "wipeup"
+              }
+            ],
+            [
+              "with wipedown",
+              "Reveal the new picture behind a moving straight edge. Both pictures stay in place.",
+              "direction wipedown",
+              {
+                "effect": "wipedown"
+              }
+            ]
+          ],
+          "note": "Choose `wipeleft`. The snow spreads from the right while the apple trees stay fixed until the edge reaches them."
+        },
+        {
+          "title": "",
+          "code": "scene bg post\n\"The letter has a stamp.\"\nscene bg mailbox\nwith %effect%\n\"Now we can post it.\"",
+          "inputs": {
+            "effect": [
+              "slideleft",
+              "slideright",
+              "slideup",
+              "slidedown",
+              "slideawayleft",
+              "slideawayright",
+              "slideawayup",
+              "slideawaydown"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "effect": [
+              0
+            ]
+          },
+          "group": "Keep an eye on the edge",
+          "tab": "Slide",
+          "terms": [
+            [
+              "with slideleft",
+              "Bring in the next image over the stationary old one.",
+              "direction slideleft",
+              {
+                "effect": "slideleft"
+              }
+            ],
+            [
+              "with slideright",
+              "Bring in the next image over the stationary old one.",
+              "direction slideright",
+              {
+                "effect": "slideright"
+              }
+            ],
+            [
+              "with slideup",
+              "Bring in the next image over the stationary old one.",
+              "direction slideup",
+              {
+                "effect": "slideup"
+              }
+            ],
+            [
+              "with slidedown",
+              "Bring in the next image over the stationary old one.",
+              "direction slidedown",
+              {
+                "effect": "slidedown"
+              }
+            ],
+            [
+              "with slideawayleft",
+              "Slide the old image off the stationary new one.",
+              "direction slideawayleft",
+              {
+                "effect": "slideawayleft"
+              }
+            ],
+            [
+              "with slideawayright",
+              "Slide the old image off the stationary new one.",
+              "direction slideawayright",
+              {
+                "effect": "slideawayright"
+              }
+            ],
+            [
+              "with slideawayup",
+              "Slide the old image off the stationary new one.",
+              "direction slideawayup",
+              {
+                "effect": "slideawayup"
+              }
+            ],
+            [
+              "with slideawaydown",
+              "Slide the old image off the stationary new one.",
+              "direction slideawaydown",
+              {
+                "effect": "slideawaydown"
+              }
+            ]
+          ],
+          "note": "With `slideleft` the mailbox comes in over the post office. With `slideawayleft` the post office leaves the frame, uncovering the mailbox."
+        },
+        {
+          "title": "",
+          "code": "scene bg beach\n\"We followed the shore.\"\nscene bg harbor\nwith %effect%\n\"The boats are just around the corner.\"",
+          "inputs": {
+            "effect": [
+              "pushleft",
+              "pushright",
+              "pushup",
+              "pushdown"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "effect": [
+              0
+            ]
+          },
+          "group": "Keep an eye on the edge",
+          "tab": "Push",
+          "terms": [
+            [
+              "with pushleft",
+              "Move both pictures together. Their edges meet as they cross the stage.",
+              "direction pushleft",
+              {
+                "effect": "pushleft"
+              }
+            ],
+            [
+              "with pushright",
+              "Move both pictures together. Their edges meet as they cross the stage.",
+              "direction pushright",
+              {
+                "effect": "pushright"
+              }
+            ],
+            [
+              "with pushup",
+              "Move both pictures together. Their edges meet as they cross the stage.",
+              "direction pushup",
+              {
+                "effect": "pushup"
+              }
+            ],
+            [
+              "with pushdown",
+              "Move both pictures together. Their edges meet as they cross the stage.",
+              "direction pushdown",
+              {
+                "effect": "pushdown"
+              }
+            ]
+          ],
+          "note": "Both pictures travel. Watch the lighthouse leave and the sails arrive. Use the opposite direction on the return trip."
+        },
+        {
+          "title": "",
+          "code": "scene bg greenhouse\n\"One seed sprouted.\"\nscene bg sunflowers\nwith CropMove(%seconds%, \"%mode%\")\n\"Now a whole field is in bloom.\"",
+          "inputs": {
+            "seconds": [
+              "1.5",
+              "0.5",
+              "2.0"
+            ],
+            "mode": [
+              "wipeleft",
+              "slideright",
+              "slideawayup",
+              "irisout",
+              "irisin"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "seconds": [
+              0
+            ],
+            "mode": [
+              0
+            ]
+          },
+          "group": "Keep an eye on the edge",
+          "tab": "Crop timing",
+          "terms": [
+            [
+              "CropMove(1.5, \"wipeleft\")",
+              "Set the time in seconds, then name a crop mode. Try wipes, slides or a rectangular iris.",
+              "CropMove time mode wipe slide iris",
+              {
+                "mode": "wipeleft"
+              }
+            ]
+          ],
+          "note": "The built-in wipe lasts half a second. The first setting here shows a slower version. With `irisout` the visible area grows from the center. With `irisin` the old view contracts toward the center."
+        },
+        {
+          "title": "",
+          "code": "scene bg bridge\n\"We crossed the bridge.\"\nscene bg canyon\nwith PushMove(%seconds%, \"%mode%\")\n\"The valley opened out below.\"",
+          "inputs": {
+            "seconds": [
+              "1.5",
+              "0.5",
+              "2.0"
+            ],
+            "mode": [
+              "pushleft",
+              "pushright",
+              "pushup",
+              "pushdown"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "seconds": [
+              0
+            ],
+            "mode": [
+              0
+            ]
+          },
+          "group": "Keep an eye on the edge",
+          "tab": "Push timing",
+          "terms": [
+            [
+              "PushMove(1.5, \"pushleft\")",
+              "Take 1.5 seconds to move both pictures left. Supply the time and one of the four push directions.",
+              "PushMove push mode speed",
+              {
+                "mode": "pushleft"
+              }
+            ]
+          ],
+          "note": "If the move looks too quick, increase the first number. The distance is still one screen width for a horizontal push or one screen height for a vertical push."
+        },
+        {
+          "title": "",
+          "code": "scene bg station\n\"The train pulls away.\"\nscene bg mill\nwith Swing(%time%, vertical=%axis%, reverse=%reverse%, background=\"%color%\")\n\"The mill comes into view.\"",
+          "inputs": {
+            "time": [
+              "1.5",
+              "0.6",
+              "2.5"
+            ],
+            "axis": [
+              "False",
+              "True"
+            ],
+            "reverse": [
+              "False",
+              "True"
+            ],
+            "color": [
+              "#fff0c7",
+              "#153c30",
+              "#000000"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "time": [
+              0
+            ],
+            "axis": [
+              0
+            ],
+            "reverse": [
+              0
+            ],
+            "color": [
+              0
+            ]
+          },
+          "group": "Use the picture as a sheet of paper",
+          "tab": "Turn",
+          "short": "Swing",
+          "instruction": "Watch the platform turn edge-on before the mill appears. To make a postcard turn, choose a paper color for the space behind the two sides.",
+          "terms": [
+            [
+              "Swing(1.5)",
+              "Give the entire turn 1.5 seconds. The default delay is one second.",
+              "Swing turn delay flip seconds"
+            ],
+            [
+              "vertical=True",
+              "Turn top to bottom. False turns sideways.",
+              "vertical horizontal axis swing",
+              {
+                "axis": "True"
+              }
+            ],
+            [
+              "reverse=True",
+              "Reverse the rotation on the chosen axis.",
+              "reverse swing direction",
+              {
+                "reverse": "True"
+              }
+            ],
+            [
+              "background=\"#153c30\"",
+              "Show a dark green color behind the rotating planes. The default is black.",
+              "swing background color",
+              {
+                "color": "#153c30"
+              }
+            ]
+          ],
+          "note": "Watch the midpoint. The solid color belongs to the space behind the two pictures, so it is visible even when neither face occupies much of the frame. Try reversing the turn while keeping the axis fixed."
+        },
+        {
+          "title": "",
+          "code": "scene bg library\n\"I opened my favorite book.\"\nscene bg fair\nwith %effect%\n\"Out popped a whole fairground!\"",
+          "inputs": {
+            "effect": [
+              "swing",
+              "blinds",
+              "squares",
+              "irisin",
+              "irisout",
+              "pixellate"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "effect": [
+              0
+            ]
+          },
+          "group": "Use the picture as a sheet of paper",
+          "tab": "Other reveals",
+          "terms": [
+            [
+              "with swing",
+              "Turn the picture sideways in one second against black.",
+              "transition swing",
+              {
+                "effect": "swing"
+              }
+            ],
+            [
+              "with blinds",
+              "Reveal the scene in repeating vertical strips.",
+              "transition blinds",
+              {
+                "effect": "blinds"
+              }
+            ],
+            [
+              "with squares",
+              "Reveal the scene in a grid of growing squares.",
+              "transition squares",
+              {
+                "effect": "squares"
+              }
+            ],
+            [
+              "with irisin",
+              "Close the old picture toward the center.",
+              "transition irisin",
+              {
+                "effect": "irisin"
+              }
+            ],
+            [
+              "with irisout",
+              "Open the next picture from the center.",
+              "transition irisout",
+              {
+                "effect": "irisout"
+              }
+            ],
+            [
+              "with pixellate",
+              "Break the outgoing picture into blocks and sharpen the incoming one.",
+              "transition pixellate",
+              {
+                "effect": "pixellate"
+              }
+            ]
+          ],
+          "note": "Try `swing` for a standard turn. Look at the shelves through `blinds` and `squares`. These effects reveal pieces of a sharp drawing. `pixellate` changes the detail you can see."
+        },
+        {
+          "title": "",
+          "code": "scene bg school\n\"The teacher drew a puzzle.\"\nscene bg pond\nwith Pixellate(%time%, %steps%)\n\"The answer was a pond.\"",
+          "inputs": {
+            "time": [
+              "1.6",
+              "0.6",
+              "2.4"
+            ],
+            "steps": [
+              "5",
+              "2",
+              "7"
+            ]
+          },
+          "hint": "Advance once or edit the transition to play it.",
+          "seek": {
+            "time": [
+              0
+            ],
+            "steps": [
+              0
+            ]
+          },
+          "group": "Use the picture as a sheet of paper",
+          "tab": "Blocks",
+          "terms": [
+            [
+              "Pixellate(1.6, 5)",
+              "Give the whole effect a duration and set the number of pixelation steps on each side of the swap.",
+              "Pixellate steps blocks time pixelate"
+            ]
+          ],
+          "note": "At the midpoint the blocks reach their largest size and the image changes. Increasing the number of steps makes the largest blocks coarser. Watch how long the blackboard stays recognizable."
+        },
+        {
+          "title": "",
+          "tab": "Custom crop",
+          "group": "Keep an eye on the edge",
+          "code": "set edge = %x%\nscene bg musicroom\n\"The pianist finished the overture.\"\nscene bg theatre\nwith CropMove(1.6, \"custom\",\n    startcrop=(edge, 0.0, 0.0, 1.0),\n    startpos=(edge, 0.0),\n    endcrop=(0.0, 0.0, 1.0, 1.0),\n    endpos=(0.0, 0.0), topnew=True)\n\"The puppet stage is ready.\"",
+          "inputs": {
+            "x": [
+              "0.5",
+              "0.0",
+              "1.0"
+            ]
+          },
+          "seek": {
+            "x": [
+              0
+            ]
+          },
+          "hint": "Move the start of the opening to the middle or an edge.",
+          "note": "A zero-width strip grows to the whole image. The crop origin and its position start together so the theatre stays still. The two x values move together in this example.",
+          "terms": [
+            [
+              "startcrop, endcrop",
+              "The sampled rectangle, expressed as fractions `(x, y, width, height)`. Width and height must be nonnegative. The default crop starts at `(0, 0, 0, 1)` and ends at `(0, 0, 1, 1)`."
+            ],
+            [
+              "startpos, endpos",
+              "Place the cropped image at a relative `(x, y)`. Both positions default to the upper left."
+            ],
+            [
+              "topnew=True",
+              "The incoming picture occupies the upper layer. With `False` the crop applies to the old picture above the new one."
+            ]
+          ]
+        }
+      ],
+      "route": "stage/transitions"
+    },
+    "transforms": {
+      "title": "Scale, turn and crop a drawing",
+      "goal": "Declare a transform above the labels and put its name after `at`. A transform describes the change. The same drawing can appear elsewhere at its original size and orientation.",
+      "tip": "My envelope went all skinny! See how the round stamp turned into an egg?",
+      "notes": [
+        [
+          "Measure the source",
+          "Dot’s portraits are 512 px square. Each small object, like the sealed letter, starts on a 418 px square. Transparent margins count toward size. A cream mount marks the edges on some of the prints. Coordinates start at the top left."
+        ],
+        [
+          "How sizes combine",
+          "RenDot takes a crop or repeating cell first. Size and fit set the rectangle, maxima cap it and zoom scales it. Rotation can add padding. Anchors and offsets then place the result. Avoid assigning overlapping shorthands to the same axis."
+        ],
+        [
+          "Pictures and scenes",
+          "A texture can be cropped, repeated or panned directly. For a scene made of several nodes, put the parts inside a native clipping Control or render them to a texture in a SubViewport. To fade overlapping pieces as a unit, flatten them first."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Fade a lantern bearer",
+          "before": "scene snow\n",
+          "code": "show dot lantern at faint\npause",
+          "inputs": {
+            "opacity": [
+              "0.5",
+              "0.2",
+              "1.0",
+              "0.0"
+            ]
+          },
+          "hint": "Lower the opacity to see the snow through Dot.",
+          "note": "At zero the actor is still on stage. Use `hide dot` to remove the tag as well.",
+          "instruction": "Give `faint` a name once and apply it whenever a drawing should be translucent.",
+          "terms": [
+            [
+              "alpha",
+              "`0.0` is transparent. `1.0` is fully opaque. The default is `1.0`."
+            ]
+          ],
+          "inspect": "measure",
+          "whole": true,
+          "top": "transform faint:\n    align (0.5, 1.0)\n    alpha %opacity%\n\n"
+        },
+        {
+          "title": "Keep a fixed baseline",
+          "before": "scene orchard\n",
+          "code": "show dot acorn at small\npause",
+          "inputs": {
+            "scale": [
+              "0.7",
+              "0.4",
+              "1.0"
+            ]
+          },
+          "hint": "Compare Dot’s height with the baskets.",
+          "note": "The acorn drawing is 512 pixels tall. At `zoom 0.4` its height is about 205 pixels. The bottom center stays fixed.",
+          "instruction": "Place the anchor at the bottom center and scale both axes together.",
+          "terms": [
+            [
+              "zoom",
+              "Scale both dimensions by the same factor. `1.0` keeps the original size."
+            ]
+          ],
+          "inspect": "measure",
+          "whole": true,
+          "top": "transform small:\n    align (0.5, 1.0)\n    zoom %scale%\n\n"
+        },
+        {
+          "title": "Make a one-off transform",
+          "before": "scene school\n",
+          "code": "show dot books at Transform(rotate=%turn%, align=(0.5, 0.5))\npause",
+          "inputs": {
+            "turn": [
+              "-10",
+              "0",
+              "10"
+            ]
+          },
+          "hint": "Tip the book portrait to either side.",
+          "note": "Positive angles turn clockwise. The drawing rotates about its center. Name a transform when several lines need the same effect.",
+          "instruction": "Use a transform directly on a show line for a single placement.",
+          "terms": [
+            [
+              "Transform(child=None, **properties)",
+              "An inline placement receives its child from `show`. To wrap a particular image in a declaration, pass that child first."
+            ]
+          ],
+          "inspect": "measure",
+          "whole": true,
+          "framing": "matte"
+        },
+        {
+          "title": "xsize",
+          "group": "Horizontal axis",
+          "tab": "xsize",
+          "before": "scene post\n",
+          "code": "show envelope at look",
+          "inputs": {
+            "xsize": [
+              "220",
+              "0.5",
+              "640"
+            ]
+          },
+          "hint": "Stretch the wax seal on the envelope sideways.",
+          "note": "`xsize` sets width. In this example `0.5` means half the stage width, or 512 px. Height stays at 320 px.",
+          "instruction": "Examine one horizontal property at a time. Keep an eye on the width and the direction of the drawing.",
+          "terms": [
+            [
+              "xsize",
+              "`xsize` sets width. In this example `0.5` means half the stage width, or 512 px. Height stays at 320 px."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    ysize 320\n    xsize %xsize%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "xzoom",
+          "group": "Horizontal axis",
+          "tab": "xzoom",
+          "before": "scene studio\n",
+          "code": "show dot plane at look",
+          "inputs": {
+            "xzoom": [
+              "1.0",
+              "-1.0",
+              "0.8"
+            ]
+          },
+          "hint": "Reverse the flight of the plane.",
+          "note": "`xzoom` multiplies the common zoom on the horizontal axis. At 0.8 the plane keeps four fifths of its width. A factor of −1 flips it horizontally.",
+          "instruction": "Examine one horizontal property at a time. Keep an eye on the width and the direction of the drawing.",
+          "terms": [
+            [
+              "xzoom",
+              "`xzoom` multiplies the common zoom on the horizontal axis. At 0.8 the plane keeps four fifths of its width. A factor of −1 flips it horizontally."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    zoom 0.84\n    xzoom %xzoom%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "xtile",
+          "group": "Horizontal axis",
+          "tab": "xtile",
+          "before": "scene cabin\n",
+          "code": "show garland at look",
+          "inputs": {
+            "xtile": [
+              "1",
+              "3"
+            ]
+          },
+          "hint": "Hang one or three garlands in the cabin.",
+          "note": "`xtile` repeats the texture horizontally before zoom. One is the default. Three copies of a 418 px cell at 80% occupy about 1003 px.",
+          "instruction": "Examine one horizontal property at a time. Keep an eye on the width and the direction of the drawing.",
+          "terms": [
+            [
+              "xtile",
+              "`xtile` repeats the texture horizontally before zoom. One is the default. Three copies of a 418 px cell at 80% occupy about 1003 px."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.1)\n    zoom 0.8\n    xtile %xtile%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "xpan",
+          "group": "Horizontal axis",
+          "tab": "xpan",
+          "before": "scene library\n",
+          "code": "show bg sunflowers as mural at look",
+          "inputs": {
+            "xpan": [
+              "0",
+              "90",
+              "180"
+            ]
+          },
+          "hint": "Watch which edge the flowers leave and reappear on.",
+          "note": "`xpan` wraps a texture horizontally. A full turn is 360 degrees. At 90 the sample starts a quarter of the way across. The frame stays put.",
+          "instruction": "Examine one horizontal property at a time. Keep an eye on the width and the direction of the drawing.",
+          "terms": [
+            [
+              "xpan",
+              "`xpan` wraps a texture horizontally. A full turn is 360 degrees. At 90 the sample starts a quarter of the way across. The frame stays put."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    zoom 0.86\n    xpan %xpan%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "ysize",
+          "group": "Vertical axis",
+          "tab": "ysize",
+          "before": "scene greenhouse\n",
+          "code": "show plant at look",
+          "inputs": {
+            "ysize": [
+              "140",
+              "0.5",
+              "480"
+            ]
+          },
+          "hint": "Compare the height of the plant pot with its width.",
+          "note": "`ysize` sets height. The width stays at 320 pixels. `0.5` is 307 pixels on this stage. An integer sets a pixel count directly.",
+          "instruction": "Look at height first, then try a reflection, repetition or wrap. Each drawing starts on its own canvas.",
+          "terms": [
+            [
+              "ysize",
+              "`ysize` sets height. The width stays at 320 pixels. `0.5` is 307 pixels on this stage. An integer sets a pixel count directly."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    xsize 320\n    ysize %ysize%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "yzoom",
+          "group": "Vertical axis",
+          "tab": "yzoom",
+          "before": "scene theatre\n",
+          "code": "show dot hat at look",
+          "inputs": {
+            "yzoom": [
+              "1.0",
+              "-1.0",
+              "0.8"
+            ]
+          },
+          "hint": "Turn the paper hat upside down.",
+          "note": "`yzoom` scales only the vertical axis after the common zoom. A negative value reflects the drawing vertically.",
+          "instruction": "Look at height first, then try a reflection, repetition or wrap. Each drawing starts on its own canvas.",
+          "terms": [
+            [
+              "yzoom",
+              "`yzoom` scales only the vertical axis after the common zoom. A negative value reflects the drawing vertically."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    zoom 0.8\n    yzoom %yzoom%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "ytile",
+          "group": "Vertical axis",
+          "tab": "ytile",
+          "before": "scene tailor\n",
+          "code": "show ribbon at look",
+          "inputs": {
+            "ytile": [
+              "1",
+              "3"
+            ]
+          },
+          "hint": "Compare a single bow with a column of three.",
+          "note": "`ytile` repeats the cell downwards. The full column is placed as one drawing. The default is one copy.",
+          "instruction": "Look at height first, then try a reflection, repetition or wrap. Each drawing starts on its own canvas.",
+          "terms": [
+            [
+              "ytile",
+              "`ytile` repeats the cell downwards. The full column is placed as one drawing. The default is one copy."
+            ]
+          ],
+          "top": "image ribbon = \"ribbon.svg\"\n\ntransform look:\n    align (0.5, 0.5)\n    zoom 1.35\n    ytile %ytile%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "ypan",
+          "group": "Vertical axis",
+          "tab": "ypan",
+          "before": "scene attic\n",
+          "code": "show bg canyon as slide at look",
+          "inputs": {
+            "ypan": [
+              "0",
+              "90",
+              "180"
+            ]
+          },
+          "hint": "Move the canyon up and watch where the sky returns.",
+          "note": "`ypan` wraps the vertical sampling coordinate. A value of 180 starts halfway down the texture. Use a seamless texture for a continuous loop.",
+          "instruction": "Look at height first, then try a reflection, repetition or wrap. Each drawing starts on its own canvas.",
+          "terms": [
+            [
+              "ypan",
+              "`ypan` wraps the vertical sampling coordinate. A value of 180 starts halfway down the texture. Use a seamless texture for a continuous loop."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    zoom 0.82\n    ypan %ypan%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "size",
+          "group": "Size and sampling",
+          "tab": "size",
+          "before": "scene treehouse\n",
+          "code": "show chart at look",
+          "inputs": {
+            "size": [
+              "(360, 200)",
+              "(200, 360)",
+              "(340, 340)"
+            ]
+          },
+          "hint": "Fit the map into three different rectangles.",
+          "note": "`size` sets a width and height in pixels. Here the drawing stretches to both dimensions. Use `fit` when the proportions should stay intact.",
+          "instruction": "Compare the area assigned to a drawing with the portion of the texture it actually samples.",
+          "terms": [
+            [
+              "size",
+              "`size` sets a width and height in pixels. Here the drawing stretches to both dimensions. Use `fit` when the proportions should stay intact."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    size %size%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "xysize",
+          "group": "Size and sampling",
+          "tab": "xysize",
+          "before": "scene musicroom\n",
+          "code": "show handbell at look",
+          "inputs": {
+            "xysize": [
+              "(240, 140)",
+              "(400, 400)",
+              "(0.5, None)"
+            ]
+          },
+          "hint": "Set both dimensions of the handbell.",
+          "note": "`xysize` can combine integer pixels and proportional values. The first number controls width. The second controls height. Use `None` on an axis that should keep its natural size.",
+          "instruction": "Compare the area assigned to a drawing with the portion of the texture it actually samples.",
+          "terms": [
+            [
+              "xysize",
+              "`xysize` can combine integer pixels and proportional values. The first number controls width. The second controls height. Use `None` on an axis that should keep its natural size."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    xysize %xysize%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "fit",
+          "group": "Size and sampling",
+          "tab": "fit",
+          "before": "scene shop\n",
+          "code": "show bg harbor as print at look",
+          "inputs": {
+            "fit": [
+              "\"contain\"",
+              "\"cover\"",
+              "\"fill\""
+            ]
+          },
+          "hint": "Keep the whole harbor or fill both dimensions.",
+          "note": "`\"contain\"` keeps every edge inside the area. `\"cover\"` keeps proportions while covering the area and can extend beyond it. `\"fill\"` stretches both axes independently. With one dimension set the other follows the aspect ratio.",
+          "instruction": "Compare the area assigned to a drawing with the portion of the texture it actually samples.",
+          "terms": [
+            [
+              "fit",
+              "`\"contain\"` keeps every edge inside the area. `\"cover\"` keeps proportions while covering the area and can extend beyond it. `\"fill\"` stretches both axes independently. With one dimension set the other follows the aspect ratio."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    xysize (490, 395)\n    fit %fit%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "crop",
+          "group": "Size and sampling",
+          "tab": "crop",
+          "before": "scene bridge\n",
+          "code": "show postcard at look",
+          "inputs": {
+            "crop": [
+              "(28, 80, 160, 160)",
+              "(210, 160, 160, 160)"
+            ]
+          },
+          "hint": "Find the tower and the canoe on the postcard.",
+          "note": "`crop` takes source pixels in the order x, y, width, height. Both windows are 160 px square. The second starts farther right and lower down. The enlargement happens after the cut.",
+          "instruction": "Compare the area assigned to a drawing with the portion of the texture it actually samples.",
+          "terms": [
+            [
+              "crop",
+              "`crop` takes source pixels in the order x, y, width, height. Both windows are 160 px square. The second starts farther right and lower down. The enlargement happens after the cut."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    zoom 2.2\n    crop %crop%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "nearest",
+          "group": "Fine detail",
+          "tab": "nearest",
+          "before": "scene kitchen\n",
+          "code": "show heart at look",
+          "inputs": {
+            "nearest": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Compare the corners of a pixel heart.",
+          "note": "With `nearest True` each enlarged pixel has a sharp boundary. `False` uses filtered sampling. The difference is clearest on a small texture enlarged many times.",
+          "instruction": "Zoom in on the pixels, then compare sharp and softened edges.",
+          "terms": [
+            [
+              "nearest",
+              "With `nearest True` each enlarged pixel has a sharp boundary. `False` uses filtered sampling. The difference is clearest on a small texture enlarged many times."
+            ]
+          ],
+          "top": "image heart = \"heart.svg\"\n\ntransform look:\n    align (0.5, 0.5)\n    zoom 22.0\n    nearest %nearest%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "blur",
+          "group": "Fine detail",
+          "tab": "blur",
+          "before": "scene pond\n",
+          "code": "show dot boat at look",
+          "inputs": {
+            "blur": [
+              "0",
+              "5",
+              "14"
+            ]
+          },
+          "hint": "Focus on the folds in the paper boat.",
+          "note": "Watch the pond stay sharp while the sprite softens. A positive radius blurs the flattened stage item before the project filters. Zooming that item keeps the radius. Animate toward `0.0` to regain focus gradually. A target of `None` switches the blur off at the end of the interval.",
+          "instruction": "Zoom in on the pixels, then compare sharp and softened edges.",
+          "terms": [
+            [
+              "blur",
+              "Apply a Gaussian blur to an image, layer or 2D camera. Individual pieces of a flattened composition share this pass. GUI controls stay separate."
+            ],
+            [
+              "define config.blur_virtual_pixels = True",
+              "Use a literal Boolean at initialization. With the default `True` a radius of 8 game pixels covers 16 screen pixels at twice the game size. With `False` the same radius still covers 8 screen pixels."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 1.0)\n    blur %blur%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "additive",
+          "group": "Fine detail",
+          "tab": "additive",
+          "before": "scene sunset\n",
+          "code": "show spark at look",
+          "inputs": {
+            "additive": [
+              "0.0",
+              "0.5",
+              "1.0"
+            ]
+          },
+          "hint": "Brighten the star against the sunset.",
+          "note": "`additive` changes how much of the background shines through the added color. Zero uses ordinary alpha compositing. At one the drawing adds its light without darkening the scene.",
+          "instruction": "Zoom in on the pixels, then compare sharp and softened edges.",
+          "terms": [
+            [
+              "additive",
+              "`additive` changes how much of the background shines through the added color. Zero uses ordinary alpha compositing. At one the drawing adds its light without darkening the scene."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    additive %additive%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        },
+        {
+          "title": "rotate",
+          "group": "Turn around a point",
+          "tab": "rotate",
+          "before": "scene fair\n",
+          "code": "show dot ticket at look",
+          "inputs": {
+            "rotate": [
+              "0",
+              "45",
+              "90",
+              "-30"
+            ]
+          },
+          "hint": "Turn the fair pass clockwise.",
+          "note": "`rotate` uses degrees about the drawing’s center. A negative angle goes counterclockwise. `None` removes rotation. An explicit zero can still reserve rotation padding.",
+          "instruction": "Rotation changes the angle of a picture. Polar coordinates move its anchor around a point. In both cases positive degrees turn clockwise.",
+          "terms": [
+            [
+              "rotate",
+              "`rotate` uses degrees about the drawing’s center. A negative angle goes counterclockwise. `None` removes rotation. An explicit zero can still reserve rotation padding."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    zoom 0.73\n    rotate %rotate%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "rotate_pad",
+          "group": "Turn around a point",
+          "tab": "rotate_pad",
+          "before": "scene mailbox\n",
+          "code": "show dot wave at look",
+          "inputs": {
+            "rotate_pad": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Watch the gap between the print and the left edge.",
+          "note": "`rotate_pad True` reserves a square large enough for any turn. `False` fits the current rotated bounds, which can move an edge-aligned picture as its angle changes.",
+          "instruction": "Rotation changes the angle of a picture. Polar coordinates move its anchor around a point. In both cases positive degrees turn clockwise.",
+          "terms": [
+            [
+              "rotate_pad",
+              "`rotate_pad True` reserves a square large enough for any turn. `False` fits the current rotated bounds, which can move an edge-aligned picture as its angle changes."
+            ]
+          ],
+          "top": "transform look:\n    align (0.0, 0.5)\n    zoom 0.7\n    rotate 20\n    rotate_pad %rotate_pad%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "around",
+          "group": "Turn around a point",
+          "tab": "around",
+          "before": "scene garden\n",
+          "code": "show dot butterfly at look",
+          "inputs": {
+            "around": [
+              "(0.5, 0.5)",
+              "(0.25, 0.5)"
+            ]
+          },
+          "hint": "Choose the center of the butterfly’s circle.",
+          "note": "`around` supplies the point on the stage. A 90 degree angle places the picture’s center 140 px to its right. The original anchor stays in effect.",
+          "instruction": "Rotation changes the angle of a picture. Polar coordinates move its anchor around a point. In both cases positive degrees turn clockwise.",
+          "terms": [
+            [
+              "around",
+              "`around` supplies the point on the stage. A 90 degree angle places the picture’s center 140 px to its right. The original anchor stays in effect."
+            ]
+          ],
+          "top": "transform look:\n    anchor (0.5, 0.5)\n    zoom 0.48\n    around %around%\n    radius 140\n    angle 90\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "alignaround",
+          "group": "Turn around a point",
+          "tab": "alignaround",
+          "before": "scene woods\n",
+          "code": "show dot key at look",
+          "inputs": {
+            "alignaround": [
+              "(0.5, 0.5)",
+              "(0.25, 0.5)"
+            ]
+          },
+          "hint": "Watch which part of the key card sits on the circle.",
+          "note": "`alignaround` sets the same pair on the stage and the image anchor. At `(0.25, 0.5)` the quarter-width point of the drawing follows the path.",
+          "instruction": "Rotation changes the angle of a picture. Polar coordinates move its anchor around a point. In both cases positive degrees turn clockwise.",
+          "terms": [
+            [
+              "alignaround",
+              "`alignaround` sets the same pair on the stage and the image anchor. At `(0.25, 0.5)` the quarter-width point of the drawing follows the path."
+            ]
+          ],
+          "top": "transform look:\n    zoom 0.5\n    alignaround %alignaround%\n    radius 140\n    angle 90\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "angle",
+          "group": "Turn around a point",
+          "tab": "angle",
+          "before": "scene lavender\n",
+          "code": "show dot sketch at look",
+          "inputs": {
+            "angle": [
+              "0",
+              "90",
+              "180",
+              "270"
+            ]
+          },
+          "hint": "Move the sketch between four points of a compass.",
+          "note": "`angle` starts at the top. Positive degrees move clockwise around the center. The picture itself stays upright.",
+          "instruction": "Rotation changes the angle of a picture. Polar coordinates move its anchor around a point. In both cases positive degrees turn clockwise.",
+          "terms": [
+            [
+              "angle",
+              "`angle` starts at the top. Positive degrees move clockwise around the center. The picture itself stays upright."
+            ]
+          ],
+          "top": "transform look:\n    anchor (0.5, 0.5)\n    zoom 0.44\n    around (0.5, 0.5)\n    radius 155\n    angle %angle%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "radius",
+          "group": "Turn around a point",
+          "tab": "radius",
+          "before": "scene carriage\n",
+          "code": "show dot secret at look",
+          "inputs": {
+            "radius": [
+              "0",
+              "90",
+              "180"
+            ]
+          },
+          "hint": "Move the secret note away from the center.",
+          "note": "`radius` is the distance to the pivot in pixels. At zero the anchor is on the pivot. Increasing radius keeps the angle fixed.",
+          "instruction": "Rotation changes the angle of a picture. Polar coordinates move its anchor around a point. In both cases positive degrees turn clockwise.",
+          "terms": [
+            [
+              "radius",
+              "`radius` is the distance to the pivot in pixels. At zero the anchor is on the pivot. Increasing radius keeps the angle fixed."
+            ]
+          ],
+          "top": "transform look:\n    anchor (0.5, 0.5)\n    zoom 0.56\n    around (0.5, 0.5)\n    angle 90\n    radius %radius%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "xmaximum",
+          "group": "Limit the final dimensions",
+          "tab": "xmaximum",
+          "before": "scene station\n",
+          "code": "show railpass at Transform(\n    align=(0.5, 0.5), xmaximum=%xmaximum%)",
+          "inputs": {
+            "xmaximum": [
+              "310",
+              "180",
+              "None"
+            ]
+          },
+          "hint": "Limit the width of a train ticket.",
+          "note": "Use `xmaximum` as an inline `Transform` keyword. A maximum caps an axis without enlarging a drawing that already fits. Here the print starts at 418 × 418. `None` removes the cap.",
+          "instruction": "Set a maximum on an inline `Transform`. RenDot’s block syntax only accepts a subset of the placement keywords.",
+          "terms": [
+            [
+              "xmaximum",
+              "Use `xmaximum` as an inline `Transform` keyword. A maximum caps an axis without enlarging a drawing that already fits. Here the print starts at 418 × 418. `None` removes the cap."
+            ]
+          ],
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "ymaximum",
+          "group": "Limit the final dimensions",
+          "tab": "ymaximum",
+          "before": "scene beach\n",
+          "code": "show scallop at Transform(\n    align=(0.5, 0.5), ymaximum=%ymaximum%)",
+          "inputs": {
+            "ymaximum": [
+              "310",
+              "180",
+              "None"
+            ]
+          },
+          "hint": "Limit the shell’s height.",
+          "note": "Use `ymaximum` as an inline `Transform` keyword. A maximum caps an axis without enlarging a drawing that already fits. Here the print starts at 418 × 418. `None` removes the cap.",
+          "instruction": "Change one limit and compare the rectangle.",
+          "terms": [
+            [
+              "ymaximum",
+              "Use `ymaximum` as an inline `Transform` keyword. A maximum caps an axis without enlarging a drawing that already fits. Here the print starts at 418 × 418. `None` removes the cap."
+            ]
+          ],
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": "matte"
+        },
+        {
+          "title": "fit",
+          "group": "Limit the final dimensions",
+          "tab": "fit",
+          "before": "scene town\n",
+          "code": "show bg mill as poster at look",
+          "inputs": {
+            "fit": [
+              "\"scale-down\"",
+              "\"scale-up\""
+            ]
+          },
+          "hint": "Compare the original with a shrunken mill poster.",
+          "note": "`\"scale-down\"` can shrink to fit but never enlarges. `\"scale-up\"` can grow to cover but never shrinks. This full-size landscape extends past the stage when shrinking is disabled.",
+          "instruction": "Change one limit and compare the rectangle.",
+          "terms": [
+            [
+              "fit",
+              "`\"scale-down\"` can shrink to fit but never enlarges. `\"scale-up\"` can grow to cover but never shrinks. This full-size landscape extends past the stage when shrinking is disabled."
+            ]
+          ],
+          "top": "transform look:\n    align (0.5, 0.5)\n    xysize (360, 250)\n    fit %fit%\n\n",
+          "after": "\npause",
+          "whole": true,
+          "inspect": "placement",
+          "framing": ""
+        }
+      ]
+    },
+    "time": {
+      "title": "Time a movement",
+      "goal": "Give a drawing a starting pose and a destination. Each timed line runs after the previous one. Its first word sets the pace and the number after it is the duration in seconds. Edit a line to play it again.",
+      "tip": "I can get to the train in two seconds. Can you make me go faster? Ready, set, go!",
+      "notes": [
+        [
+          "Keep time in the right place",
+          "A `pause` inside a transform delays that drawing. The separate `pause` under `label start` holds the story so you can see the result. Both the stage and the story keep their own clocks."
+        ],
+        [
+          "What moves together",
+          "Set the starting values explicitly. An alignment moves the position and anchor together. Two properties on a timed line reach their targets together. Use separate lines or tracks when they need different durations."
+        ],
+        [
+          "Choose the tool",
+          "Use a named transform for a reusable stage motion. To animate a collection of Godot nodes, create tracks in AnimationPlayer. Put texture changes on a discrete track."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Catch the train",
+          "before": "scene station\n",
+          "code": "show dot ticket at cross(%duration%)\npause",
+          "inputs": {
+            "duration": [
+              "2.0",
+              "0.8",
+              "3.0"
+            ]
+          },
+          "hint": "Watch Dot cross the platform. Replay to time her steps.",
+          "note": "At the start, a point 5% across the drawing sits 5% across the stage. The last line changes that fraction to 88%. Only the time changes between runs. Pass `cross()` to use the default.",
+          "instruction": "Use a parameter when several entrances follow the same path at different speeds. The call supplies the duration.",
+          "terms": [
+            [
+              "linear 2.0 xalign 1.0",
+              "Move the right edge of the drawing to the right edge of the stage in two seconds."
+            ],
+            [
+              "transform name(parameter=default)",
+              "Pass the argument positionally or name it at the call site, as in `cross(seconds=0.8)`."
+            ]
+          ],
+          "top": "transform cross(seconds=2.0):\n    align (0.05, 1.0)\n    linear seconds xalign 0.88\n\n",
+          "whole": true,
+          "inspect": "motion"
+        },
+        {
+          "title": "Send a star across the sky",
+          "before": "scene sunset\n",
+          "code": "show spark at glide\npause",
+          "inputs": {
+            "curve": [
+              "linear",
+              "ease",
+              "easein",
+              "easeout",
+              "easein_back",
+              "easeout_back",
+              "ease_back",
+              "ease_quad",
+              "easein_quad",
+              "easeout_quad",
+              "ease_cubic",
+              "easein_cubic",
+              "easeout_cubic",
+              "ease_quart",
+              "easein_quart",
+              "easeout_quart",
+              "ease_quint",
+              "easein_quint",
+              "easeout_quint",
+              "ease_circ",
+              "easein_circ",
+              "easeout_circ",
+              "ease_expo",
+              "easein_expo",
+              "easeout_expo",
+              "ease_elastic",
+              "easein_elastic",
+              "easeout_elastic",
+              "ease_bounce",
+              "easein_bounce",
+              "easeout_bounce",
+              "instant"
+            ]
+          },
+          "hint": "Try `easein` and `easeout`. Which star gets halfway first?",
+          "note": "`easein` slows on arrival, `easeout` starts slowly and `ease` does both. Powers from `quad` through `quint` make the speed change steeper. `circ` and `expo` make it sharper still. `back` overshoots, `elastic` wobbles and `bounce` rebounds. `instant` jumps as soon as the short wait ends.",
+          "instruction": "Keep the same distance and time. Change just the curve, also called a warper. A quarter-second wait marks the starting point.",
+          "terms": [
+            [
+              "linear",
+              "Move an equal distance in each second.",
+              "",
+              {
+                "curve": "linear"
+              }
+            ],
+            [
+              "ease",
+              "Start gently, speed up through the middle, then slow down.",
+              "",
+              {
+                "curve": "ease"
+              }
+            ],
+            [
+              "easein",
+              "Travel quickly at first and slow down as the star arrives.",
+              "",
+              {
+                "curve": "easein"
+              }
+            ],
+            [
+              "easeout",
+              "Leave slowly and accelerate toward the finish.",
+              "",
+              {
+                "curve": "easeout"
+              }
+            ],
+            [
+              "instant",
+              "Jump to the target as this line starts. The line still occupies its full duration.",
+              "",
+              {
+                "curve": "instant"
+              }
+            ],
+            [
+              "easein_back",
+              "Near the finish, move beyond the path before settling.",
+              "",
+              {
+                "curve": "easein_back"
+              }
+            ],
+            [
+              "easeout_back",
+              "Near the start, move beyond the path before settling.",
+              "",
+              {
+                "curve": "easeout_back"
+              }
+            ],
+            [
+              "ease_back",
+              "At both ends, move beyond the path before settling.",
+              "",
+              {
+                "curve": "ease_back"
+              }
+            ],
+            [
+              "ease_quad",
+              "At both ends, use a quadratic curve.",
+              "",
+              {
+                "curve": "ease_quad"
+              }
+            ],
+            [
+              "easein_quad",
+              "Near the finish, use a quadratic curve.",
+              "",
+              {
+                "curve": "easein_quad"
+              }
+            ],
+            [
+              "easeout_quad",
+              "Near the start, use a quadratic curve.",
+              "",
+              {
+                "curve": "easeout_quad"
+              }
+            ],
+            [
+              "ease_cubic",
+              "At both ends, use a cubic curve.",
+              "",
+              {
+                "curve": "ease_cubic"
+              }
+            ],
+            [
+              "easein_cubic",
+              "Near the finish, use a cubic curve.",
+              "",
+              {
+                "curve": "easein_cubic"
+              }
+            ],
+            [
+              "easeout_cubic",
+              "Near the start, use a cubic curve.",
+              "",
+              {
+                "curve": "easeout_cubic"
+              }
+            ],
+            [
+              "ease_quart",
+              "At both ends, use a fourth power.",
+              "",
+              {
+                "curve": "ease_quart"
+              }
+            ],
+            [
+              "easein_quart",
+              "Near the finish, use a fourth power.",
+              "",
+              {
+                "curve": "easein_quart"
+              }
+            ],
+            [
+              "easeout_quart",
+              "Near the start, use a fourth power.",
+              "",
+              {
+                "curve": "easeout_quart"
+              }
+            ],
+            [
+              "ease_quint",
+              "At both ends, use a fifth power.",
+              "",
+              {
+                "curve": "ease_quint"
+              }
+            ],
+            [
+              "easein_quint",
+              "Near the finish, use a fifth power.",
+              "",
+              {
+                "curve": "easein_quint"
+              }
+            ],
+            [
+              "easeout_quint",
+              "Near the start, use a fifth power.",
+              "",
+              {
+                "curve": "easeout_quint"
+              }
+            ],
+            [
+              "ease_circ",
+              "At both ends, follow a circular arc in the timing curve.",
+              "",
+              {
+                "curve": "ease_circ"
+              }
+            ],
+            [
+              "easein_circ",
+              "Near the finish, follow a circular arc in the timing curve.",
+              "",
+              {
+                "curve": "easein_circ"
+              }
+            ],
+            [
+              "easeout_circ",
+              "Near the start, follow a circular arc in the timing curve.",
+              "",
+              {
+                "curve": "easeout_circ"
+              }
+            ],
+            [
+              "ease_expo",
+              "At both ends, change speed exponentially.",
+              "",
+              {
+                "curve": "ease_expo"
+              }
+            ],
+            [
+              "easein_expo",
+              "Near the finish, change speed exponentially.",
+              "",
+              {
+                "curve": "easein_expo"
+              }
+            ],
+            [
+              "easeout_expo",
+              "Near the start, change speed exponentially.",
+              "",
+              {
+                "curve": "easeout_expo"
+              }
+            ],
+            [
+              "ease_elastic",
+              "At both ends, oscillate like a spring.",
+              "",
+              {
+                "curve": "ease_elastic"
+              }
+            ],
+            [
+              "easein_elastic",
+              "Near the finish, oscillate like a spring.",
+              "",
+              {
+                "curve": "easein_elastic"
+              }
+            ],
+            [
+              "easeout_elastic",
+              "Near the start, oscillate like a spring.",
+              "",
+              {
+                "curve": "easeout_elastic"
+              }
+            ],
+            [
+              "ease_bounce",
+              "At both ends, make a sequence of smaller bounces.",
+              "",
+              {
+                "curve": "ease_bounce"
+              }
+            ],
+            [
+              "easein_bounce",
+              "Near the finish, make a sequence of smaller bounces.",
+              "",
+              {
+                "curve": "easein_bounce"
+              }
+            ],
+            [
+              "easeout_bounce",
+              "Near the start, make a sequence of smaller bounces.",
+              "",
+              {
+                "curve": "easeout_bounce"
+              }
+            ]
+          ],
+          "top": "transform glide:\n    anchor (0.5, 0.5)\n    pos (0.28, 0.36)\n    zoom 0.36\n    pause 0.25\n    %curve% 1.8 xpos 0.72\n\n",
+          "whole": true,
+          "inspect": "motion"
+        },
+        {
+          "title": "Appear through the trees",
+          "before": "scene woods\n",
+          "code": "show dot lantern at arrive\npause",
+          "inputs": {
+            "fade": [
+              "1.0",
+              "0.3",
+              "2.0"
+            ]
+          },
+          "hint": "Is the lantern already solid halfway through the walk?",
+          "note": "With a one-second fade the picture reaches full opacity halfway along the path. The next statement waits for the longest branch. Assigning the same property in both branches makes the result depend on which branch writes last.",
+          "instruction": "Start the walk and the fade together. Write the two `parallel` blocks next to each other and give each a different property.",
+          "terms": [
+            [
+              "parallel",
+              "Adjacent branches share a starting time and end together when all have finished."
+            ]
+          ],
+          "top": "transform arrive:\n    align (0.0, 1.0)\n    alpha 0.0\n    parallel:\n        linear 2.0 xalign 0.74\n    parallel:\n        linear %fade% alpha 1.0\n\n",
+          "whole": true,
+          "inspect": "motion"
+        },
+        {
+          "title": "Hold a bell still before it swings",
+          "before": "scene musicroom\n",
+          "code": "show handbell at swing\npause",
+          "inputs": {
+            "hold": [
+              "0.6",
+              "0.0",
+              "1.6"
+            ]
+          },
+          "hint": "Only the wait before the swing changes.",
+          "note": "Each turn has its own duration. With a 0.6 second hold the bell straightens at 1.65 seconds. With zero hold it straightens at 1.05 seconds.",
+          "instruction": "Rotate the bell first, wait, then swing it through the vertical. The second turn starts from the angle reached by the first.",
+          "terms": [
+            [
+              "pause duration",
+              "Wait inside the transform. Use seconds and keep the explicit `pause` word in a RenDot transform."
+            ]
+          ],
+          "top": "transform swing:\n    align (0.5, 0.5)\n    zoom 0.75\n    rotate -22\n    pause %hold%\n    ease 0.6 rotate 22\n    ease 0.45 rotate 0\n\n",
+          "whole": true,
+          "inspect": "motion"
+        },
+        {
+          "title": "Bounce a letter",
+          "before": "scene post\n",
+          "code": "show envelope at hop\npause",
+          "inputs": {
+            "passes": [
+              "2",
+              "1",
+              "3"
+            ]
+          },
+          "hint": "Count the landings. Each hop takes 0.72 seconds.",
+          "note": "`repeat 3` means three passes in total. Put it last inside its block. Without a count the block keeps going. Every loop needs a positive duration.",
+          "instruction": "Group a rise and a fall. Repeat this block without repeating the initial placement.",
+          "terms": [
+            [
+              "block",
+              "Group a sequence so a repeat can begin at the first line of that group."
+            ],
+            [
+              "repeat 3",
+              "Run the containing block three times in total."
+            ],
+            [
+              "repeat",
+              "Repeat until the transform ends or an enclosing deadline interrupts the block."
+            ]
+          ],
+          "top": "transform hop:\n    align (0.5, 0.78)\n    zoom 0.68\n    block:\n        easein 0.36 yoffset -155\n        easeout 0.36 yoffset 0\n        repeat %passes%\n\n",
+          "whole": true,
+          "inspect": "motion"
+        },
+        {
+          "title": "Follow a semicircle",
+          "before": "scene beach\n",
+          "code": "show scallop at arc\npause",
+          "inputs": {
+            "direction": [
+              "clockwise",
+              "counterclockwise"
+            ],
+            "turns": [
+              "0",
+              "1"
+            ]
+          },
+          "hint": "The shell stays upright. Watch whether it crosses the sky or the sand.",
+          "note": "`alignaround` supplies both the pivot on the stage and the anchor on the shell. Clockwise takes the upper route. Counterclockwise takes the lower route. The extra turn fits into the same two seconds.",
+          "instruction": "Start at the left of the pivot and end at the right. Pick a direction first. Set `circles` to one to add a full turn.",
+          "terms": [
+            [
+              "clockwise",
+              "Follow increasing angles about the pivot."
+            ],
+            [
+              "counterclockwise",
+              "Follow decreasing angles."
+            ],
+            [
+              "circles",
+              "Add full revolutions to the directed arc. The default is zero."
+            ]
+          ],
+          "top": "transform arc:\n    alignaround (0.5, 0.5)\n    zoom 0.36\n    pos (0.32, 0.5)\n    linear 2.0 pos (0.68, 0.5) %direction% circles %turns%\n\n",
+          "whole": true,
+          "inspect": "motion"
+        },
+        {
+          "title": "Stop a loop on a deadline",
+          "before": "scene greenhouse\n",
+          "code": "show plant at tremble\npause",
+          "inputs": {
+            "deadline": [
+              "1.4",
+              "0.6",
+              "2.2"
+            ]
+          },
+          "hint": "Count the swings before the pot settles.",
+          "note": "`time` is measured from the start of its containing block. At 1.4 seconds the second sway is interrupted. The final 0.4 seconds return the pot from its current angle to zero.",
+          "instruction": "Let the pot sway, then bring it back upright. Put the deadline outside the loop at the indentation of `block`.",
+          "terms": [
+            [
+              "time seconds",
+              "Limit a nested block at an absolute time on the parent clock. A block that ends early waits at the deadline."
+            ]
+          ],
+          "top": "transform tremble:\n    align (0.5, 0.71)\n    zoom 0.8\n    rotate 0\n    block:\n        linear 0.2 rotate -9\n        linear 0.4 rotate 9\n        linear 0.2 rotate 0\n        repeat\n    time %deadline%\n    ease 0.4 rotate 0\n\n",
+          "whole": true,
+          "inspect": "motion"
+        },
+        {
+          "title": "Pass a signal between handlers",
+          "before": "scene treehouse\n",
+          "code": "show dot map at unfold\npause",
+          "inputs": {
+            "return_time": [
+              "0.8",
+              "0.2",
+              "1.6"
+            ]
+          },
+          "hint": "Watch the second movement, when the map gets smaller.",
+          "note": "An `event` immediately leaves the current block. The nearest group with a matching handler takes over. After `settle` ends, `default` makes the last small adjustment once. A cycle of events has to advance time.",
+          "instruction": "When Dot appears, enlarge her map portrait, then send `settle` to the neighboring handler. It starts with the size the first handler just reached.",
+          "terms": [
+            [
+              "on show, replace",
+              "Use one handler for a new tag and a replacement."
+            ],
+            [
+              "event name",
+              "Send a named event from inside a transform."
+            ],
+            [
+              "on default",
+              "Continue after a normal handler completes."
+            ]
+          ],
+          "top": "transform unfold:\n    align (0.5, 1.0)\n    on show, replace:\n        zoom 0.36\n        ease 0.75 zoom 1.0\n        event settle\n    on settle:\n        ease %return_time% zoom 0.78\n    on default:\n        ease 0.5 zoom 0.91\n\n",
+          "whole": true,
+          "inspect": "motion"
+        },
+        {
+          "title": "Give one of two routes more weight",
+          "code": "transform flight:\n    align (0.1, 0.5)\n    choice 3:\n        ease 1.0 xalign 0.75 yoffset -60\n    choice:\n        ease 1.0 xalign 0.75 yoffset 60\n    pass\n    choice:\n        linear 0.4 rotate 10\n    choice:\n        linear 0.4 rotate -10\n\nlabel start:\n    scene studio\n    show dot plane at flight\n    pause\n    return",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "The first two branches have weights 3 and 1. The upper path gets three quarters of the total weight. The second pair gives the two angles equal weight.",
+            "`pass` keeps the adjacent groups separate. It adds no time. Use finite, nonnegative weights, with at least one positive weight per group. The stage can seek back to the same choice."
+          ],
+          "instruction": "Send a paper plane along one of two paths, then choose its final angle independently. The two decisions occur once for this appearance.",
+          "format": "steps",
+          "terms": [
+            [
+              "choice weight",
+              "Pick one adjacent branch by weight. Each omitted weight is 1."
+            ],
+            [
+              "pass",
+              "Separate adjacent choice, parallel or event groups."
+            ]
+          ]
+        },
+        {
+          "title": "Replace a picture, then remove it",
+          "code": "transform visit:\n    on show:\n        alpha 0.0\n        linear 0.6 alpha 1.0\n    on replace:\n        linear 0.2 alpha 1.0\n    on hide, replaced:\n        linear 0.35 alpha 0.0\n\nlabel start:\n    scene library\n    show dot books at visit\n    \"Just one more page.\"\n    show dot sleep at visit\n    \"Her eyes closed.\"\n    hide dot\n    \"The room is quiet.\"\n    return",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "The first display triggers `show`. A new picture with the same tag on the same layer receives `replace`. The outgoing picture can finish `replaced` over it. `start` handles entry when no matching event is available.",
+            "`hide` removes the tag from stage queries immediately. Its drawing can keep fading. Showing the tag again cancels earlier exits. Clearing the layer cancels all of them.",
+            "The game saves the handler clock for rollback and loading. A waiting group can be bounded with `time`. Keep cycles short enough to stay within the 4,096 handler dispatches allowed per sample."
+          ],
+          "instruction": "Use a single group of handlers for the lifetime of a tag. Start the exit from the pose the player sees, even when an entrance is still running.",
+          "format": "steps",
+          "terms": [
+            [
+              "on hide",
+              "Animate a departing tag."
+            ],
+            [
+              "on replaced",
+              "Finish the outgoing image during a replacement."
+            ],
+            [
+              "on start",
+              "Run a fallback on entering a group."
+            ]
+          ]
+        }
+      ]
+    },
+    "camera": {
+      "title": "Move a layer or its camera",
+      "goal": "A layer holds a set of pictures. Apply a transform to the layer to move them as a group. A camera wraps that group in another transform and can project the pictures at different depths. The dialogue window keeps its own position.",
+      "tip": "I put my nose right up to the window. Look how big my face got! Can you move the camera back a bit?",
+      "notes": [
+        [
+          "Two independent settings",
+          "`show layer master` with no transform clears the layer effect and leaves its pictures in place. A new `scene` normally clears the layer transform too. The camera stays until a bare `camera` or `camera layer_name` resets it. Saves and rollback keep elapsed time."
+        ],
+        [
+          "The stage coordinates",
+          "The origin is the top left. X increases to the right, Y down and positive Z toward the viewer. Projection is centered on the stage. A camera shift with perspective moves the view in the opposite direction. Other layers keep their own cameras."
+        ],
+        [
+          "When a plane is enough",
+          "Use projection for a cutout that should stay parallel to the screen. Use a Godot 3D world with Camera3D, Sprite3D or MeshInstance3D for tilted pictures, intersecting objects and a camera moving freely in a room."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Dim the pond and its visitor",
+          "before": "scene bg pond\n",
+          "code": "show dot boat at Transform(align=(0.29, 0.12), zoom=0.84)\nshow layer master at dusk\ndot \"My boat is still here!\"\nshow layer master\ndot \"There it is!\"",
+          "inputs": {
+            "opacity": [
+              "0.63",
+              "1.0",
+              "0.82"
+            ]
+          },
+          "hint": "Change the opacity. Click the line to clear the transform.",
+          "note": "The dialogue stays legible while the layer dims. `alpha 1.0` leaves the colors unchanged. The second line keeps the same pictures and removes the layer transform.",
+          "instruction": "Apply a single named transform to `master`. Both the water and Dot are on that layer.",
+          "terms": [
+            [
+              "show layer master",
+              "Apply an ordered list after `at`, put properties in an indented block or use the bare command to clear it."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true,
+          "top": "transform dusk:\n    alpha %opacity%\n\n"
+        },
+        {
+          "title": "Look along the canyon",
+          "before": "scene bg canyon\n",
+          "code": "show layer master:\n    align (0.5, 0.5)\n    zoom 1.35\ncamera:\n    perspective 800\n    xoffset %shift%\npause\ncamera\npause",
+          "inputs": {
+            "shift": [
+              "110",
+              "-110",
+              "0"
+            ]
+          },
+          "hint": "Compare the rocks along the edges. Click to recenter.",
+          "note": "A positive camera offset looks to the right. The rocks move left. The zoom leaves extra picture on either side. Clearing the camera keeps that zoom.",
+          "instruction": "Enlarge the landscape once, then shift the camera while keeping the zoom. With no layer name, `camera` uses `master`.",
+          "terms": [
+            [
+              "camera [layer]",
+              "Add transforms after `at`, write an inline block, or clear the named camera. Omit the layer for `master`."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true
+        },
+        {
+          "title": "Light only the scenery",
+          "before": "scene bg theatre\n",
+          "code": "show dot hat at left onlayer cast\ninvoke stage.show_layer_at(%stack%, layer=\"master\")\npause",
+          "inputs": {
+            "stack": [
+              "[low]",
+              "[]"
+            ]
+          },
+          "hint": "Compare the color of Dot’s hat against the curtain.",
+          "note": "Use a transform or an ordered list as `at_list`. The empty list clears the target. `layer` defaults to `\"master\"`. Set `camera=True` for its camera. The default is `False`.",
+          "instruction": "In GameConfig put `cast` after `master` in `stage_layers`. Send Dot to that layer so the lighting change reaches only the curtains.",
+          "terms": [
+            [
+              "stage.show_layer_at(at_list, layer=\"master\", reset=None, camera=False)",
+              "Change a layer or its camera from an expression. `[]` clears that stack."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true,
+          "top": "transform low:\n    alpha 0.61\n\n",
+          "catalog": {
+            "presentation": {
+              "stage_layers": [
+                "master",
+                "cast"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Carry a camera setting between commands",
+          "before": "scene bg station\n",
+          "code": "camera:\n    align (0.5, 0.5)\n    zoom 1.6\npause\ninvoke stage.show_layer_at([warm], reset=%reset%, camera=True)\npause",
+          "inputs": {
+            "reset": [
+              "False",
+              "True",
+              "None"
+            ]
+          },
+          "hint": "Click the platform once, then change `reset` to compare the views.",
+          "note": "`False` keeps the previous zoom, `True` starts fresh. `None` inherits for a camera and resets for a layer. In each case the new animation starts at zero. A camera can keep its framing across a scene change.",
+          "instruction": "Show the platform through a zoomed camera first. At the second pause, ask the same camera to darken the platform.",
+          "terms": [
+            [
+              "reset",
+              "Control which previously displayed properties survive a new transform."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true,
+          "top": "transform warm:\n    alpha 0.68\n\n",
+          "seek": {
+            "reset": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Set the lens",
+          "before": "scene bg school\n",
+          "code": "camera:\n    perspective %lens%\nshow handbell:\n    align (0.5, 0.5)\n    zoom 0.55\n    zpos 200\npause",
+          "inputs": {
+            "lens": [
+              "800",
+              "False",
+              "420",
+              "True"
+            ]
+          },
+          "hint": "Switch off perspective, then try a shorter focal distance.",
+          "note": "`False` turns off projection. `True` takes the configured distances. A positive number supplies just the focal distance. At 800 the scale factor is 800 ÷ (800 − 200), or about 1.33. At 420 it is about 1.91.",
+          "instruction": "Look at the school bell from different focal distances. Keep the bell 200 units in front of the wall.",
+          "terms": [
+            [
+              "perspective",
+              "Set `True`, `False`, a positive focal distance or a triple of near, focal and far distances on the camera."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true
+        },
+        {
+          "title": "Step toward the window",
+          "before": "scene bg carriage\n",
+          "code": "camera:\n    perspective 800\nshow dot scout:\n    align (0.5, 1.0)\n    zoom 0.94\n    zpos %z%\npause",
+          "inputs": {
+            "z": [
+              "0",
+              "150",
+              "240"
+            ]
+          },
+          "hint": "Compare her hat to the window frame.",
+          "note": "Positive `zpos` brings a picture closer. The same positive value on the camera moves the view farther away. The scale is focal distance divided by distance to the picture. A layer’s own depth adds to the depth of its pictures.",
+          "instruction": "Move Dot along the depth axis. The camera and the carriage both stay put.",
+          "terms": [
+            [
+              "zpos",
+              "The default is zero. Distance = focal length + camera Z − layer Z − picture Z."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true
+        },
+        {
+          "title": "Keep a distant harbor full size",
+          "before": "",
+          "code": "camera:\n    perspective 800\nscene bg harbor:\n    zpos -400\n    zzoom %compensate%\nshow dot wave at left\npause",
+          "inputs": {
+            "compensate": [
+              "False",
+              "True"
+            ]
+          },
+          "hint": "Where do the dark margins around the sea go?",
+          "note": "At a distance of 1200 the background shrinks to two thirds. `zzoom True` compensates around its center, making it fill the stage again. The camera remains active across `scene`. Dot stays at Z zero.",
+          "instruction": "Put the harbor behind a figure on the original plane. Compare the picture with and without depth compensation.",
+          "terms": [
+            [
+              "zzoom",
+              "Compensate for the picture’s own depth. The default is `False`."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true
+        },
+        {
+          "title": "Put the map on top",
+          "before": "scene bg treehouse\n",
+          "code": "camera:\n    perspective 800\n    gl_depth %depth%\nshow chart:\n    align (0.38, 0.5)\n    zoom 0.86\n    zpos 90\nshow envelope:\n    align (0.62, 0.5)\n    zpos 0\npause",
+          "inputs": {
+            "depth": [
+              "False",
+              "True"
+            ]
+          },
+          "hint": "Look at the red X. Does the envelope cover it?",
+          "note": "The default order puts the letter on top. Depth sorting draws the far plane first. Equal depths keep their original order. The sort applies to whole planes, including transparent ones. Use separate 3D geometry for objects that cross through one another.",
+          "instruction": "Show the near map first and the more distant letter second. They overlap at the center.",
+          "terms": [
+            [
+              "gl_depth",
+              "Set this camera property to `True` for far-to-near sorting on the projected layer. The default is `False`."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true
+        },
+        {
+          "title": "Test the clipping distances",
+          "before": "scene bg attic\n",
+          "code": "camera:\n    perspective True\nshow spark:\n    align (0.5, 0.5)\n    zoom 0.68\n    zpos %depth%\npause",
+          "inputs": {
+            "depth": [
+              "0",
+              "650",
+              "-250"
+            ]
+          },
+          "hint": "Move the star too close to see it, then move it away.",
+          "note": "With these settings the star at Z zero is 800 units away. Z 650 gives distance 150, too close. Z −250 puts it at 1050, farther away and still visible. At Z −500 it would be at 1300, too far. Distances equal to the limits remain visible. Put a triple on `perspective` itself to change a single camera.",
+          "instruction": "Set three positive distances in `config.perspective`. The near limit must be smaller than the far limit. Compare the star at three distances.",
+          "terms": [
+            [
+              "config.perspective",
+              "By default near is 100 and far is 100000. The focal distance is half the design width divided by the tangent of half the horizontal field of view. At 75 degrees and width 1024 this is about 667."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true,
+          "top": "define config.perspective = (200, 800, 1150)\n\n"
+        },
+        {
+          "title": "Clear the layer at a scene change",
+          "before": "scene bg studio\n",
+          "code": "show layer master:\n    alpha 0.66\npause\nscene bg shop\npause",
+          "inputs": {
+            "clear": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Click once to enter the shop. Compare the brightness of the two locations.",
+          "note": "By default replacing the scene or automatically clearing a layer also clears its transform. `False` keeps the dimming. Use `show layer master` to remove it explicitly.",
+          "instruction": "Dim the studio, then open the shop. Set the clearing rule before the first label.",
+          "terms": [
+            [
+              "config.scene_clears_layer_at_list",
+              "Clear layer transforms when the layer is cleared. The default is `True`."
+            ]
+          ],
+          "inspect": "layers",
+          "whole": true,
+          "top": "define config.scene_clears_layer_at_list = %clear%\n\n",
+          "seek": {
+            "clear": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "combine": {
+      "title": "Build a transition from two scenes",
+      "goal": "Start with the last picture the reader saw. Change the stage and place `with` after the change. A mask can decide where the next picture appears. A motion transition can match a tag in the two pictures. A sequence can pass through a third picture.",
+      "tip": "I cut a round hole in a piece of paper. Peek through it! Can you make the hole grow from the middle?",
+      "notes": [
+        [
+          "When the picture changes",
+          "A line of dialogue establishes the first frame. If you need an initial picture without a line, use `with None` to commit it. Click the scene to run the change. Edits replay only that example."
+        ],
+        [
+          "Mask channels",
+          "Use brightness for an ordered reveal and animated opacity for a moving window. RenDot keeps transparency in dissolves. The accepted `alpha` flag does not flatten the result. Leave `mipmap` unset or `False`."
+        ],
+        [
+          "Time and tags",
+          "Durations are in seconds. Use a built-in timing name such as `\"ease\"` or `\"easeout_quad\"` for a time warp. Keep the image tag and the layer the same to move an existing picture. A new tag counts as an arrival."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Open a circle of light",
+          "before": "scene bg attic\n",
+          "code": "\"Dot lifts the little round skylight.\"\nscene bg sunflowers\nwith ImageDissolve(\"iris.svg\", 1.4, %ramp%, reverse=%reverse%)\n\"A field of tiny suns!\"",
+          "inputs": {
+            "reverse": [
+              "False",
+              "True"
+            ],
+            "ramp": [
+              "8",
+              "128",
+              "1"
+            ]
+          },
+          "hint": "Watch the center first. Reverse the mask, then soften the boundary.",
+          "note": "The red channel orders the reveal. White arrives first, black last. `reverse=True` swaps that order. `ramplen` is the width of the blend in levels out of 256. The default is 8. A wider ramp softens the edge. The total time stays at 1.4 seconds. For the example file, fill a stage-sized rectangle with a radial gradient. Place white at `(512, 307)` and black at radius 600, then save it as `iris.svg`.",
+          "instruction": "Use a grayscale picture the size of the stage. The center of `iris.svg` is white. It fades to black at the corners.",
+          "terms": [
+            [
+              "ImageDissolve(image, time, ramplen=8, reverse=False)",
+              "Supply a mask image or a supported drawing, a nonnegative duration and an optional nonnegative integer ramp. `time_warp` changes the pace."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "reverse": [
+              0
+            ],
+            "ramp": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Slide an opaque sheet across a view",
+          "before": "scene bg school\n",
+          "code": "\"Let’s pull the screen across.\"\nscene bg pond\nwith AlphaDissolve(%edge%, delay=1.4)\n\"The pond stretches from bank to bank.\"",
+          "inputs": {
+            "edge": [
+              "\"sheet_left\"",
+              "\"sheet_right\""
+            ]
+          },
+          "hint": "Start the sheet on the other side to reveal the opposite bank first.",
+          "note": "For `sheet_right` inherit the first scene, set the root pivot to `(512, 307)` and scale to `(−1, 1)`. Opaque pixels show the new picture. Transparent pixels keep the old one. The mask itself stays invisible. Match `delay` to the clip. Use `reverse=True` to invert a mask that fades away.",
+          "instruction": "Create a 1024 × 614 Control scene. Add an opaque ColorRect named Paper of the same size. Give AnimationPlayer an autoplay clip from `Paper:position = (−1024, 0)` at 0 s to `(0, 0)` at 1.4 s. Register it as `sheet_left` in GameConfig → Stage Scenes.",
+          "terms": [
+            [
+              "AlphaDissolve(control, delay=1.0, reverse=False)",
+              "The first argument names the animated mask. The default delay is one second."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "edge": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Move the same tag",
+          "before": "scene bg library\n",
+          "code": "show dot books at left\n\"Dot takes a story off the shelf.\"\nshow dot read at Transform(align=(0.85, 1.0), xzoom=-1.0)\nwith MoveTransition(1.3, old=%old%, time_warp=\"%pace%\")\n\"Now she has a reading spot.\"",
+          "inputs": {
+            "old": [
+              "False",
+              "True"
+            ],
+            "pace": [
+              "linear",
+              "ease",
+              "easein_quad"
+            ]
+          },
+          "hint": "Does Dot open her book before the move or after it?",
+          "note": "`old=False` uses the incoming picture during the move. `True` carries the old picture until arrival. `time_warp` sets the pace for tags present at both ends. Without a curve the trip is linear.",
+          "instruction": "Show two expressions of the same tag. From the two positions RenDot can work out the path.",
+          "terms": [
+            [
+              "MoveTransition(delay, enter=None, leave=None, old=False, layers=[\"master\"])",
+              "Match tags on the selected layers. The first value is the duration. `enter` and `leave` specify the endpoints for unmatched tags."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "old": [
+              0
+            ],
+            "pace": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Pause between two views",
+          "before": "scene bg kitchen\n",
+          "code": "\"The loaf goes into the oven.\"\nscene bg bakery\nwith MultipleTransition([False, Dissolve(0.45),\n    Solid(\"#562d19\"), Pause(%hold%),\n    Solid(\"#562d19\"), Dissolve(0.6), True])\n\"Just in time for breakfast.\"",
+          "inputs": {
+            "hold": [
+              "0.6",
+              "0.0",
+              "1.5"
+            ]
+          },
+          "hint": "Count the quiet moment between the two dissolves.",
+          "note": "`False` stands for the old scene and `True` for the new one. Alternate frames and effects in a list of odd length. An intermediate frame can be an image name or a drawing. `Pause` holds its destination, so the brown card appears twice. The two blends together take 1.05 seconds.",
+          "instruction": "Dissolve into a brown card, hold it and dissolve into the bakery. Each step gets its own duration.",
+          "terms": [
+            [
+              "MultipleTransition(args)",
+              "Alternate frames and effects in order."
+            ],
+            [
+              "Pause(delay)",
+              "Hold the destination frame for the specified seconds. `Pause(delay=2)` and `Pause(2)` both wait two seconds."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "hold": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Move both sides of a dissolve",
+          "before": "scene bg orchard\n",
+          "code": "show dot acorn at left\n\"Autumn fills Dot’s pockets.\"\nscene bg snow\nshow dot lantern as winter at center\nwith ComposeTransition(Dissolve(0.9),\n    before=moveoutleft, after=%entrance%)\n\"Winter fills them with snow.\"",
+          "inputs": {
+            "entrance": [
+              "moveinright",
+              "moveinbottom",
+              "None"
+            ]
+          },
+          "hint": "Watch the direction of the lantern’s entrance.",
+          "note": "`before` runs on the outgoing side. `after` runs on the incoming side. They start together. The main effect sets the overall duration. Shorter branches hold their last frame. A moving branch needs the real old and new stages.",
+          "instruction": "The outgoing picture and the incoming picture each have a motion. A dissolve combines them while they move.",
+          "terms": [
+            [
+              "ComposeTransition(trans, before=None, after=None)",
+              "Combine concurrent effects on the two inputs using `trans`. Either optional input can be left alone. Actor motion in `before` or `after` needs the whole stage. For a named layer, use effects such as a dissolve without actor motion, even inside a nested composition."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "entrance": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Walk in",
+          "group": "Arrivals and departures",
+          "tab": "Walk in",
+          "before": "scene bg fair\n",
+          "code": "\"A train of painted horses is ready.\"\nshow dot ticket at center\nwith %edge%\n\"Dot has a ticket.\"",
+          "inputs": {
+            "edge": [
+              "moveinleft",
+              "moveinright",
+              "moveintop",
+              "moveinbottom"
+            ]
+          },
+          "hint": "Pick the edge Dot arrives from.",
+          "note": "The new tag starts just beyond the chosen edge and stops at its shown position. This family uses an even speed.",
+          "instruction": "Use the `in` family for a tag that appears and `out` for one that disappears. In each family the edge is part of the name. These built-in trips take half a second.",
+          "terms": [
+            [
+              "moveinleft",
+              "Enter from the left edge.",
+              "",
+              {
+                "edge": "moveinleft"
+              }
+            ],
+            [
+              "moveinright",
+              "Enter from the right edge.",
+              "",
+              {
+                "edge": "moveinright"
+              }
+            ],
+            [
+              "moveintop",
+              "Enter from the top edge.",
+              "",
+              {
+                "edge": "moveintop"
+              }
+            ],
+            [
+              "moveinbottom",
+              "Enter from the bottom edge.",
+              "",
+              {
+                "edge": "moveinbottom"
+              }
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "edge": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Ease in",
+          "group": "Arrivals and departures",
+          "tab": "Ease in",
+          "before": "scene bg studio\n",
+          "code": "\"The brushes are still in their jar.\"\nshow dot palette at center\nwith %edge%\n\"Here comes the painter.\"",
+          "inputs": {
+            "edge": [
+              "easeinleft",
+              "easeinright",
+              "easeintop",
+              "easeinbottom"
+            ]
+          },
+          "hint": "Pick the edge Dot arrives from.",
+          "note": "The new tag starts just beyond the chosen edge and stops at its shown position. This family slows at the beginning and at the end.",
+          "instruction": "Use the `in` family for a tag that appears and `out` for one that disappears. In each family the edge is part of the name. These built-in trips take half a second.",
+          "terms": [
+            [
+              "easeinleft",
+              "Enter from the left edge.",
+              "",
+              {
+                "edge": "easeinleft"
+              }
+            ],
+            [
+              "easeinright",
+              "Enter from the right edge.",
+              "",
+              {
+                "edge": "easeinright"
+              }
+            ],
+            [
+              "easeintop",
+              "Enter from the top edge.",
+              "",
+              {
+                "edge": "easeintop"
+              }
+            ],
+            [
+              "easeinbottom",
+              "Enter from the bottom edge.",
+              "",
+              {
+                "edge": "easeinbottom"
+              }
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "edge": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Walk out",
+          "group": "Arrivals and departures",
+          "tab": "Walk out",
+          "before": "scene bg mailbox\n",
+          "code": "show dot letter at center\n\"The last letter is in Dot’s hands.\"\nhide dot\nwith %edge%\n\"Off to the post office!\"",
+          "inputs": {
+            "edge": [
+              "moveoutright",
+              "moveouttop",
+              "moveoutbottom",
+              "moveoutleft"
+            ]
+          },
+          "hint": "Pick the edge Dot leaves through.",
+          "note": "Hide the tag first. RenDot keeps a copy moving toward the edge while the tag is already absent from the new scene. This family uses an even speed.",
+          "instruction": "Use the `in` family for a tag that appears and `out` for one that disappears. In each family the edge is part of the name. These built-in trips take half a second.",
+          "terms": [
+            [
+              "moveoutleft",
+              "Leave through the left edge.",
+              "",
+              {
+                "edge": "moveoutleft"
+              }
+            ],
+            [
+              "moveoutright",
+              "Leave through the right edge.",
+              "",
+              {
+                "edge": "moveoutright"
+              }
+            ],
+            [
+              "moveouttop",
+              "Leave through the top edge.",
+              "",
+              {
+                "edge": "moveouttop"
+              }
+            ],
+            [
+              "moveoutbottom",
+              "Leave through the bottom edge.",
+              "",
+              {
+                "edge": "moveoutbottom"
+              }
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "edge": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Ease out",
+          "group": "Arrivals and departures",
+          "tab": "Ease out",
+          "before": "scene bg lavender\n",
+          "code": "show dot butterfly at center\n\"The butterfly flutters away.\"\nhide dot\nwith %edge%\n\"Dot follows it home.\"",
+          "inputs": {
+            "edge": [
+              "easeoutright",
+              "easeouttop",
+              "easeoutbottom",
+              "easeoutleft"
+            ]
+          },
+          "hint": "Pick the edge Dot leaves through.",
+          "note": "Hide the tag first. RenDot keeps a copy moving toward the edge while the tag is already absent from the new scene. This family slows at the beginning and at the end.",
+          "instruction": "Use the `in` family for a tag that appears and `out` for one that disappears. In each family the edge is part of the name. These built-in trips take half a second.",
+          "terms": [
+            [
+              "easeoutleft",
+              "Leave through the left edge.",
+              "",
+              {
+                "edge": "easeoutleft"
+              }
+            ],
+            [
+              "easeoutright",
+              "Leave through the right edge.",
+              "",
+              {
+                "edge": "easeoutright"
+              }
+            ],
+            [
+              "easeouttop",
+              "Leave through the top edge.",
+              "",
+              {
+                "edge": "easeouttop"
+              }
+            ],
+            [
+              "easeoutbottom",
+              "Leave through the bottom edge.",
+              "",
+              {
+                "edge": "easeoutbottom"
+              }
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "edge": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Set the entrance and the exit",
+          "before": "scene bg musicroom\n",
+          "code": "show handbell at Transform(align=(0.78, 0.32), zoom=0.72)\n\"The concert is over.\"\nhide handbell\nshow dot clap at left\nwith MoveTransition(1.4,\n    enter=%enter%, leave=%leave%,\n    enter_time_warp=\"easein\",\n    leave_time_warp=\"easeout\")\n\"One last round of applause.\"",
+          "inputs": {
+            "enter": [
+              "offscreenleft",
+              "below"
+            ],
+            "leave": [
+              "offscreenright",
+              "above"
+            ]
+          },
+          "hint": "Swap one edge at a time. Watch the clapping hands and the bell.",
+          "note": "An entrance starts at `enter`. A departure ends at `leave`. The starting pose of a transform supplies the endpoint. Unspecified axes keep their existing placement. If the endpoint is `None`, the corresponding tag changes immediately. The two curves control arrival and departure separately.",
+          "instruction": "Hide the bell and bring Dot on as a new tag. Both changes can now happen in the same transition.",
+          "terms": [
+            [
+              "enter, enter_time_warp",
+              "Specify the source and pace for a new tag."
+            ],
+            [
+              "leave, leave_time_warp",
+              "Specify the destination and pace for a removed tag."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "enter": [
+              0
+            ],
+            "leave": [
+              0
+            ]
+          },
+          "top": "transform above:\n    ypos 0.0 yanchor 1.0\n\ntransform below:\n    ypos 1.0 yanchor 0.0\n\n"
+        },
+        {
+          "title": "Grow and shrink different tags",
+          "before": "scene bg post\n",
+          "code": "show envelope at Transform(align=(0.05, 0.16))\n\"The envelope holds a surprise.\"\nhide envelope\nshow postcard at Transform(align=(0.95, 0.16))\nwith %effect%\n\"A postcard from the lake!\"",
+          "inputs": {
+            "effect": [
+              "zoominout",
+              "zoomin",
+              "zoomout"
+            ]
+          },
+          "hint": "Try growing only the postcard, or shrinking only the envelope.",
+          "note": "`zoomin` grows the arriving tag. `zoomout` shrinks the departing one. `zoominout` does both together. A picture that keeps its tag can still change position during the effect.",
+          "instruction": "Remove the envelope and show a new tag. Watch the size of each drawing while they trade places.",
+          "terms": [
+            [
+              "zoomin",
+              "Grow new pictures.",
+              "",
+              {
+                "effect": "zoomin"
+              }
+            ],
+            [
+              "zoomout",
+              "Shrink departing pictures.",
+              "",
+              {
+                "effect": "zoomout"
+              }
+            ],
+            [
+              "zoominout",
+              "Combine the two size changes.",
+              "",
+              {
+                "effect": "zoominout"
+              }
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "effect": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Carry a map across the deck",
+          "before": "scene bg harbor\n",
+          "code": "show chart at Transform(align=(0.05, 0.16))\n\"The captain wants the map.\"\nshow chart at Transform(align=(0.95, 0.16))\nwith %effect%\n\"Here is the route.\"",
+          "inputs": {
+            "effect": [
+              "move",
+              "ease"
+            ]
+          },
+          "hint": "Watch how the map leaves the left edge and comes to rest.",
+          "note": "Both trips take half a second. `move` travels at constant speed. `ease` starts and ends slowly.",
+          "instruction": "Keep one tag in the scene and move it between two placements.",
+          "terms": [
+            [
+              "move",
+              "Keep an even speed."
+            ],
+            [
+              "ease",
+              "Smooth both ends of the movement.",
+              "",
+              {
+                "effect": "ease"
+              }
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "effect": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Jolt a tram",
+          "before": "scene bg carriage\n",
+          "code": "show dot listen at center\n\"The wheels reach a join in the track.\"\nshow dot pout at center\nwith %axis%\n\"What a bump!\"",
+          "inputs": {
+            "axis": [
+              "hpunch",
+              "vpunch"
+            ]
+          },
+          "hint": "Look at the window frames to see which way the whole picture jumps.",
+          "note": "`hpunch` shakes horizontally. `vpunch` shakes vertically. In the Stage scene select the Transition Animation player to edit the keys. Return the final position to the starting point. The template clips last 0.41 seconds.",
+          "instruction": "Play one of the Stage scene’s short, non-looping AnimationPlayer clips.",
+          "terms": [
+            [
+              "hpunch",
+              "Move the stage from side to side."
+            ],
+            [
+              "vpunch",
+              "Move the stage up and down.",
+              "",
+              {
+                "axis": "vpunch"
+              }
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "axis": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "queue": {
+      "title": "Decide when the reader can continue",
+      "goal": "Use a blocking effect when the change must finish before a line appears. Put the effect in the queue when the reader should be able to read or choose while it plays. Click the first line of each example to start the change.",
+      "tip": "I can read the next line while the snow is still falling! Try tapping really fast and see which words you get.",
+      "notes": [
+        [
+          "Where a transition runs",
+          "A `stage.transition` target can be `\"stage\"`, `\"environment\"`, `\"characters\"`, `\"layer:master\"` or a tag such as `\"actor:dot\"`. Outside master qualify it as `\"actor:cast::dot\"`. Characters includes pictures drawn as sprites. The environment target refers to a registered environment scene. Use the screen’s own animation for interface elements."
+        ],
+        [
+          "Who can skip",
+          "`always=True` overrides the transitions preference. Skipping still suppresses effects. A queue request immediately after an interrupted blocking effect is normally suppressed. `force=True` allows that request. Both options default to `False`."
+        ],
+        [
+          "How long the queue lasts",
+          "Advancing ends a whole-stage effect. A named layer can keep the original outgoing frame and elapsed time across interactions while the destination updates. A replacement request restarts that layer. Loading or rolling back restores the stage without replaying the effect."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Change just the chosen pictures",
+          "before": "scene bg orchard\n",
+          "code": "show dot acorn at left\n\"Dot finds a little acorn.\"\nscene bg attic\nshow dot read at left\nshow spark at Transform(align=(0.78, 0.18), zoom=0.43)\ninvoke stage.transition(Dissolve(1.6), target=%target%)\n\"She reads about a magic oak.\"",
+          "inputs": {
+            "target": [
+              "\"characters\"",
+              "\"stage\"",
+              "\"actor:dot\""
+            ]
+          },
+          "hint": "Watch the star and the room. The next line waits in all three cases.",
+          "note": "`\"characters\"` blends Dot and the star while the room changes immediately. `\"stage\"` blends everything. `\"actor:dot\"` blends only Dot. Use `invoke` without a result variable. For a targeted effect choose a dissolve, wipe, slide, push, crop, iris, blinds, squares, pixel or swing transition.",
+          "instruction": "Change the setting, Dot and the star together. Set a target to choose which of those pictures take 1.6 seconds to change.",
+          "terms": [
+            [
+              "stage.transition(trans, target=\"stage\")",
+              "Wait for a transition on the requested portion of the stage."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "target": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Notice an interruption",
+          "before": "scene bg snow\n",
+          "code": "\"Where does the snowy path lead?\"\nscene bg cabin\ninvoke stage.with_transition(Dissolve(%seconds%)) -> hurried\nif hurried:\n    \"You found the door already!\"\nelse:\n    \"At last, a warm fire.\"",
+          "inputs": {
+            "seconds": [
+              "2.4",
+              "1.0",
+              "3.5"
+            ]
+          },
+          "hint": "Click during the fade to take the short route.",
+          "note": "An interruption returns `True`. Completion, disabled transitions and `None` return `False`. A dictionary containing only named layers starts a queue and returns `None` without waiting.",
+          "instruction": "Assign the result of the blocking call. Advance once, wait for the fire and read the line. Replay and click again during the fade.",
+          "terms": [
+            [
+              "stage.with_transition(trans, always=False)",
+              "Wait for a whole-stage change and assign the result with `->`."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "seconds": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Read while the view changes",
+          "before": "scene bg bridge\n",
+          "code": "\"We followed the river all day.\"\nscene bg harbor\ninvoke stage.queue_transition(Dissolve(%delay%))\n\"There’s our boat!\"\n\"Do you have both tickets?\"",
+          "inputs": {
+            "delay": [
+              "2.6",
+              "1.1",
+              "4.0"
+            ]
+          },
+          "hint": "Advance again during the blend. The view finishes and the ticket question appears.",
+          "note": "The queue targets the whole stage when `layer` is omitted or `None`. Pass a layer name to target one image layer. Use a whole-stage effect for tag movement. Pass `None` as the transition to cancel a pending request.",
+          "instruction": "Queue a whole-stage blend just before the next interaction. The boat line appears as the water begins to change.",
+          "terms": [
+            [
+              "stage.queue_transition(trans, layer=None, always=False, force=False, priority=0)",
+              "Schedule a change for the next interaction. A higher or equal priority can replace an earlier request on the same layer."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "delay": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "See which request wins",
+          "before": "scene bg kitchen\n",
+          "code": "\"Who gets to choose the curtain?\"\nscene bg theatre\ninvoke stage.queue_transition(Dissolve(2.1),\n    layer=\"master\", priority=2)\ninvoke stage.queue_transition(Pixellate(2.1, 6),\n    layer=\"master\", priority=%priority%)\nset pending_effect = stage.queued_transition(\"master\")\n\"The play begins.\"",
+          "inputs": {
+            "priority": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "hint": "The first request has priority 2. Can the second replace it?",
+          "note": "At 1 the dissolve stays. At 2 the later request wins the tie. At 3 it wins outright. The script saved the pending request before the line. The preview reads `stage.ongoing_transition(\"master\")` during the effect and again at the end. An empty slot returns `None`.",
+          "instruction": "Ask for a dissolve first and a pixel effect second. Change the second priority. Watch the preview and the two readings below it.",
+          "terms": [
+            [
+              "stage.queued_transition(layer=None)",
+              "Read the pending effect before the next interaction consumes it."
+            ],
+            [
+              "stage.ongoing_transition(layer=None)",
+              "Read the effect currently playing. Omit the layer to inspect the whole stage."
+            ],
+            [
+              "priority",
+              "Each layer starts at zero. A request below the current priority cannot replace or clear that slot."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "priority": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Run two layers at once",
+          "before": "scene bg studio\n",
+          "code": "show dot plane at left onlayer cast\n\"Her drawing needs a little color.\"\nscene bg lavender\nshow dot palette at center onlayer cast\ninvoke stage.queue_transition({\n    \"master\": %effect%,\n    \"cast\": Dissolve(0.65)\n})\n\"Look at all the purple!\"",
+          "inputs": {
+            "effect": [
+              "Dissolve(1.6)",
+              "Pixellate(1.6, 4)"
+            ]
+          },
+          "hint": "Dot’s new pose should settle before the field does.",
+          "note": "A dictionary supplies one transition per named layer. In a `with` statement a dictionary of named layers also queues them. Add a `None` key to wait for a whole-stage effect as well. The stage combines the selected layers before processing the whole-stage transition.",
+          "instruction": "Add `cast` after `master` in GameConfig → Stage Layers. Give the scenery and the painter different transition lengths.",
+          "terms": [
+            [
+              "layer map",
+              "Use the same layer names as GameConfig.stage_layers."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "effect": [
+              0
+            ]
+          },
+          "catalog": {
+            "presentation": {
+              "stage_layers": [
+                "master",
+                "cast"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Group consecutive stage commands",
+          "before": "scene bg station\n",
+          "code": "\"It is time to board.\"\nset _scene_show_hide_transition = %effect%\nscene bg carriage\nshow dot ticket at left\n\"One window seat, please!\"\nset _scene_show_hide_transition = None",
+          "inputs": {
+            "effect": [
+              "Dissolve(1.3)",
+              "Pixellate(1.3, 7)",
+              "None"
+            ]
+          },
+          "hint": "Choose `None` for an immediate cut.",
+          "note": "The default is `None`. An explicit `with` wins, including `with None`. A following `window show`, `window hide` or `window auto` also takes precedence. Clear the variable when later commands should change immediately.",
+          "instruction": "Set an automatic effect just before a group of consecutive `scene`, `show` or `hide` commands. The carriage and Dot should appear in one change.",
+          "terms": [
+            [
+              "_scene_show_hide_transition",
+              "Use one automatic effect for a consecutive group of stage changes."
+            ]
+          ],
+          "inspect": "transition",
+          "whole": true,
+          "seek": {
+            "effect": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Replace or cancel a pending request",
+          "code": "label start:\n    scene bg woods\n    \"The trees are getting closer.\"\n    scene bg treehouse\n    invoke stage.queue_transition(fade,\n        layer=\"master\", priority=4)\n    invoke stage.queue_transition(None,\n        layer=\"master\", priority=4)\n    set pending = stage.queued_transition(\"master\")\n    \"The ladder is down.\"\n    return",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "The second request clears the slot. `pending` is `None` and the ladder appears at once. A cancellation at priority 3 would leave the fade in the queue.",
+            "To check a running layer in a script, evaluate `stage.ongoing_transition(\"master\")` as the reader advances through another interaction on that layer. For a live view, a screen controller can read the same service during playback."
+          ],
+          "instruction": "Before the next interaction you can withdraw a request with the same layer and a sufficient priority.",
+          "format": "steps"
+        }
+      ]
+    }
+  }
+}

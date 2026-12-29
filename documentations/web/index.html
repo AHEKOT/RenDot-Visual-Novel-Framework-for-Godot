@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="assets/books.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#133d32">
+<title>RenDot Docs</title>
+<link rel="stylesheet" href="web/book.css">
+<link rel="stylesheet" href="web/reader.css">
+</head>
+<body>
+<header>
+<button type="button" class="iconbtn hamburger" id="hamburger" aria-expanded="false" aria-label="Toggle contents" data-icon="menu"></button>
+<a class="brand" href="#start/welcome" aria-label="RenDot home">
+<svg class="logo" viewBox="0 0 52 46" fill="none" aria-hidden="true">
+<path d="M25.7 38C20 31 11 30 4 30V11c8 0 16 4 20 10zm1 0c4-5 10-8 21-8V11c-7 0-17 4-20 10z" fill="#eff5d5"/>
+<path d="M2 16v18q14-1 22 6M50 16v18q-14-1-22 6" stroke="#a8d38a" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M26 1q1 10 10 11-9 1-10 10-1-9-10-10Q25 11 26 1" fill="#ffd77b"/>
+<path d="M38 1q0 4 4 5-4 0-4 4-1-4-4-4 3-1 4-5" fill="#ffe9ad"/>
+</svg>
+<span>RenDot</span></a>
+<span class="docTitle">Documentation</span>
+<div class="tools">
+<button class="searchBtn" id="find"><span data-icon="search"></span><span class="searchLabel">Search docs</span><kbd>⌘ K</kbd></button>
+<span class="version">v{{DOCS_VERSION}}</span>
+<button class="iconbtn" id="theme" data-icon="moon" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+</div>
+</header>
+<div class="shell">
+<div id="scrim" hidden></div>
+<aside id="sidebar" aria-label="Documentation chapters">
+<nav id="nav"></nav><div class="hills"></div>
+</aside>
+<main>
+<article>
+<div class="intro">
+<div class="bookArt" aria-hidden="true"></div>
+<div id="trail"></div>
+<h1 id="title"></h1>
+<p id="desc"></p>
+</div>
+<div id="lessons"></div>
+<nav id="turn" aria-label="Previous and next lessons"></nav>
+</article>
+</main>
+</div>
+<dialog id="finder" aria-label="Search documentation">
+<div class="findfield"><span data-icon="search"></span><input id="query" type="search" autocomplete="off" placeholder="Search by topic or command…" aria-label="Search terms"><button class="iconbtn" id="dismiss" aria-label="Close search" data-icon="x"></button></div>
+<nav id="hits" aria-label="Search results"></nav>
+</dialog>
+<template id="lesson"><div class="spread">
+<section class="editor" aria-label="Interactive snippet">
+<div class="filebar">
+<span data-icon="file"></span><span>script.rds</span>
+<div class="filetools">
+<button type="button" class="reset" title="Reset this example"><span data-icon="reset"></span>Reset</button>
+<button class="iconbtn copy" title="Copy script" aria-label="Copy script" data-icon="copy"></button>
+</div>
+</div>
+<div class="lines" role="group" aria-label="RenDot script"></div>
+<div class="help"><span data-icon="pointer"></span><span class="hint" role="status"></span></div>
+</section>
+<section class="stage" aria-label="Visual novel preview">
+<div class="scene">
+<canvas class="actor" width="1024" height="614" aria-hidden="true"></canvas>
+</div>
+<div class="hud"><span class="live"><i></i><span>Loading…</span></span>
+<div><button class="iconbtn replay" title="Replay scene" aria-label="Replay scene" data-icon="replay"></button>
+<button class="iconbtn expand" title="Expand preview" aria-label="Expand preview" data-icon="full"></button></div>
+</div>
+<button type="button" class="advance" aria-label="Advance dialogue">
+<span class="box">
+<b class="name"></b>
+<span class="say" aria-live="polite"></span>
+<span class="cue" aria-hidden="true"></span>
+</span>
+</button>
+<div class="options" hidden></div>
+</section>
+</div>
+</template>
+<script src="web/icons.js"></script>
+<script type="module" src="web/reader.js"></script>
+</body>
+</html>

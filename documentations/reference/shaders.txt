@@ -1,0 +1,26 @@
+clip.gdshaderinc|art/flow|Clips an animated part to its mask. The bounds map the sample to the mask rectangle. Inversion keeps the opposite side.
+body.gdshader|art/flow|Skins the body before shading it. The contour pass uses the silhouette color. Check the outline at a bent joint.
+cloth.gdshader|art/flow|Applies lighting and edge color to the deformed fabric. The vertex stage comes from the cloth include.
+cloth.gdshaderinc|art/flow|Moves garment vertices with the character. Dynamics control the deformation. The fragment stage reads the resulting shade.
+cloth_shadow.gdshader|art/flow|Compares against the surface depth when drawing the shadow. Inspect the hem where it crosses the body.
+contact.gdshader|art/flow|Uses a silhouette to place a contact shadow. The bounds locate the source and the offset moves the shadow relative to it.
+head_features.gdshaderinc|art/flow|Reads facial feature coordinates for the current head view. Gaze, eyebrows, cheeks, eyelids and mouth feed the expression pass. Check a blink during a head turn.
+head_morph.gdshader|art/flow|Samples the head atlas by view angle. Distance fields preserve the boundaries of the face, hair, eyes and ink during interpolation.
+skin.gdshaderinc|art/flow|Reads packed vertex data from the streams texture. The first vertex and row data select the skinning inputs. Color conversion happens before the final output.
+scene_figure.gdshader|art/sprites|Tints an editor figure. Check the silhouette against the staging background before saving the pose.
+alpha_composition.gdshader|motion/combine|Combines transparent viewport frames. When masking is enabled the mask controls coverage. Inversion swaps the visible side.
+frame_blend.gdshader|motion/combine|Composites two frames, each with its own size. Progress drives the mix. Check a transparent edge to spot an incorrect alpha conversion.
+menu_motion.gdshader|gui/transition|Combines a captured frame with the live menu. The swing path turns the menu face around its axis as progress changes.
+movie_mask.gdshader|stage/movies|Reads color from the left half of a decoded frame and opacity from the red channel of the right half. Both halves use the same playback clock.
+pan.gdshader|motion/transforms|Offsets the texture samples. Additive lowers the contribution of alpha so the underlying image remains visible.
+swing.gdshaderinc|motion/combine|Projects a turning rectangle and composes its face over a backdrop. The reverse flag changes the direction of the turn. The incoming text stays readable.
+tile_frame.gdshader|motion/transforms|Repeats a source cell over a larger rectangle. The cell size sets the spacing of the repeats.
+transition.gdshader|stage/transitions|Samples outgoing and incoming frames. The effect selects the blend and progress advances it. A mask can reverse the order in which the new shot appears.
+transition_geometry.gdshaderinc|motion/combine|Interpolates crop rectangles and offsets. Tests for coverage and layer order decide which frame is visible at each point.
+viewport_frame.gdshader|world/environment|Presents an isolated viewport as a picture on the stage. Match the source extent to the viewport when filtering the world image.
+color_raster.gdshaderinc|effects/pixel|Groups color and raster operations. The sample coordinates locate the source pixel or cell. Curves, palette and LUT operations can read a second texture.
+drawing_light.gdshaderinc|effects/light|Samples neighboring pixels for edges, blur, paint and lighting. A texel is one pixel expressed in texture coordinates. Radius and direction choose which neighbors contribute.
+effects.gdshaderinc|effects/stack|Maps an effect ID to its shader. Strength is the story percentage divided by 100. The settings vector carries p0 through p2. Extra settings carry p3 through p5. A history texture records earlier frames for persistence.
+screen.gdshader|effects/stack|Reads the screen after the interface is drawn. Each pass copies the preceding result to its back buffer. Compare the day badge with stage and screen scopes.
+surface.gdshader|effects/stack|Samples a displayable, a stage or a preceding pass through the source texture. Transparent sprite edges must keep their opacity through the chain.
+video_warp.gdshaderinc|effects/video|Handles signal conversion, moving interference, compression artifacts and distorted coordinates. Region coordinates keep a sample inside its displayable. History supplies a previous picture for persistence.

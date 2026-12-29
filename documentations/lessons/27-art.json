@@ -1,0 +1,1517 @@
+{
+  "id": "art",
+  "name": "Character and scene tools",
+  "icon": "picture",
+  "pages": {
+    "connector": {
+      "title": "Connect character artwork",
+      "goal": "Open RenDot → VNCCS Connector → Settings. Check the connection and select the generation provider. No jobs run here.",
+      "tip": "Choose a tab below the Connector heading. Import Accepted in the header counts the results ready to import. The 3D background editor hides this button.",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Character Creator",
+          "code": "Character Creator",
+          "inputs": {},
+          "terms": [
+            [
+              "Character Creator",
+              "Choose a registered character and the relevant costume base."
+            ]
+          ],
+          "rows": [
+            [
+              "Stage",
+              "Use the full character reference."
+            ],
+            [
+              "Portrait",
+              "Use a reference framed for the dialogue box."
+            ]
+          ],
+          "note": "For Dot standing by the pond, use the full figure as the stage reference. For the small talking portrait, start with the same costume and an image framed around the face. Check that the hair clip appears on the same side."
+        },
+        {
+          "kind": "guide",
+          "title": "Review queue",
+          "code": "Review queue",
+          "inputs": {},
+          "terms": [
+            [
+              "Review queue",
+              "Inspect the output before adding it to the game."
+            ]
+          ],
+          "rows": [
+            [
+              "Accept",
+              "Keep this result for import."
+            ],
+            [
+              "Discard",
+              "Return to the draft."
+            ],
+            [
+              "Import Accepted",
+              "Publish reviewed assets."
+            ]
+          ]
+        }
+      ]
+    },
+    "sprites": {
+      "title": "Plan a sprite batch",
+      "goal": "Open Sprites, choose Scan Story and filter by costume. Use the In Story panel to check the dialogue for each drawing.",
+      "tip": "When a pose is saved or Advanced is active, use Sprite and Pose in the header to switch previews. Regenerate keeps the previous preview, its original prompt and its acceptance status until a replacement is ready. This also applies if a retry fails, you cancel it or you start a new batch while preparation is paused.",
+      "notes": [
+        [
+          "Which file will change?",
+          "A declared image can point to a file with a different name. For example, `image guide smile coat = \"sprites/guide/wave.png\"` uses `wave.png`. If the story also shows `guide wave`, both appearances use that file. Import Accepted leaves shared files alone. Give each appearance its own texture before replacing artwork or importing two results that target the same file."
+        ]
+      ],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "In Story",
+          "code": "In Story",
+          "inputs": {},
+          "terms": [
+            [
+              "In Story",
+              "Choose the scope of the batch."
+            ]
+          ],
+          "rows": [
+            [
+              "Draft",
+              "Work on one request."
+            ],
+            [
+              "All matches",
+              "Include every matching appearance."
+            ]
+          ],
+          "note": "If the standing pose should appear only on the stage, check the stage preview before marking it for story use. Keep the portrait reference separate."
+        },
+        {
+          "kind": "guide",
+          "title": "Generate Prepared",
+          "code": "Generate Prepared",
+          "inputs": {},
+          "terms": [
+            [
+              "Generate Prepared",
+              "Review each prepared mannequin before requesting a finished image."
+            ]
+          ],
+          "rows": [
+            [
+              "Selected",
+              "Use the chosen prepared entries."
+            ],
+            [
+              "Queue",
+              "Include all prepared requests."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "Accept All Ready",
+          "code": "Accept All Ready",
+          "inputs": {},
+          "terms": [
+            [
+              "Accept All Ready",
+              "Check the highlighted batch before accepting a group."
+            ]
+          ],
+          "rows": [
+            [
+              "Accept one",
+              "Keep only the reviewed entry."
+            ],
+            [
+              "All ready",
+              "Mark the ready group for import."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "Upscale",
+          "code": "Upscale",
+          "inputs": {},
+          "terms": [
+            [
+              "Upscale",
+              "Choose existing sprites and an output size before processing."
+            ]
+          ],
+          "rows": [
+            [
+              "One character",
+              "Restrict the selection."
+            ],
+            [
+              "All characters",
+              "Check the complete set."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "Sprites batch",
+          "code": "rendot_sprites_batch",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_sprites_batch",
+              "Read the active stage sprite batch and list sprite IDs and their status. Prepare a new batch with rendot_sprites_setup."
+            ]
+          ],
+          "group": "Related MCP operations",
+          "note": "Other fields include `offset`.",
+          "rows": [
+            [
+              "Start",
+              "Read the active batch and status of its first sprites.",
+              "{}"
+            ],
+            [
+              "Continue",
+              "Resume where a previous page returned next_offset = 10.",
+              "{\n  \"offset\": 10\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Sprites context",
+          "code": "rendot_sprites_context",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_sprites_context",
+              "Read one occurrence of a requested sprite, including its emotion, scene, marked appearance, route and surrounding story events."
+            ]
+          ],
+          "group": "Related MCP operations",
+          "note": "Required fields include `batch_id`, `id`. Other fields include `occurrence`.",
+          "rows": [
+            [
+              "First use",
+              "Read the scene around the first appearance.",
+              "{\n  \"batch_id\": \"garden\",\n  \"id\": \"guide\",\n  \"occurrence\": 0\n}"
+            ],
+            [
+              "Second use",
+              "Check the same sprite in another passage.",
+              "{\n  \"batch_id\": \"garden\",\n  \"id\": \"guide\",\n  \"occurrence\": 1\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Sprites submit",
+          "code": "rendot_sprites_submit",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_sprites_submit",
+              "Send the complete list of separate pose and facial expression prompts and start full-body stage sprite generation. Use only when the user requests generation."
+            ]
+          ],
+          "group": "Related MCP operations",
+          "note": "Required fields include `batch_id`, `items`.  The illustration uses placeholders. Supply each item from the reviewed batch.",
+          "rows": [
+            [
+              "pose",
+              "Describe the body, including the placement of each arm, elbow, hand and fingers.",
+              "{\n  \"batch_id\": \"garden\",\n  \"items\": [\n    {\n      \"id\": \"guide\",\n      \"pose\": \"<body pose>\",\n      \"emotion\": \"<expression and tags>\"\n    }\n  ]\n}\n\nitems[0].pose"
+            ],
+            [
+              "emotion",
+              "Describe the eyes, brows and mouth. After a blank line include Emotion Tags and the matching cues.",
+              "{\n  \"batch_id\": \"garden\",\n  \"items\": [\n    {\n      \"id\": \"guide\",\n      \"pose\": \"<body pose>\",\n      \"emotion\": \"<expression and tags>\"\n    }\n  ]\n}\n\nitems[0].emotion"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Sprites setup",
+          "code": "rendot_sprites_setup",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_sprites_setup",
+              "Discover stage sprite characters and references, preview candidate poses, or start a batch with chosen references directly from chat."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "project",
+              "Identify the registered characters and available costumes.",
+              "{\"action\": \"project\"}"
+            ],
+            [
+              "references",
+              "Find the visual references for this selection.",
+              "{\"action\": \"references\"}"
+            ],
+            [
+              "preview",
+              "Inspect the proposed image before deciding whether to keep it.",
+              "{\"action\": \"preview\"}"
+            ],
+            [
+              "start",
+              "Begin the selected operation after reviewing its scope.",
+              "{\"action\": \"start\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "pose": {
+      "title": "Pose a mannequin",
+      "goal": "Use the story beat to pick the pose. Check the hands and the silhouette before saving a prepared entry for review.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Pose Studio",
+          "code": "Pose Studio",
+          "inputs": {},
+          "terms": [
+            [
+              "Pose Studio",
+              "Compare the pose with the intended action."
+            ]
+          ],
+          "rows": [
+            [
+              "Solve",
+              "Inspect a candidate without saving it."
+            ],
+            [
+              "Prepare",
+              "Keep the reviewed pose in the queue."
+            ]
+          ],
+          "note": "For a wave, check the hand against the sky from the final camera. A raised wrist can look fine from the side and still cover the face in the shot. Adjust the elbow before preparing the pose."
+        },
+        {
+          "kind": "guide",
+          "title": "Sprites pose",
+          "code": "rendot_sprites_pose",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_sprites_pose",
+              "Pose Studio mannequins. Read context with geometry, solve without saving, then prepare by solution_id to save the exact preview. Use inspect for measurements. No generation or story edits."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "context",
+              "Read the lines around this appearance before choosing its expression.",
+              "{\"action\": \"context\"}"
+            ],
+            [
+              "inspect",
+              "Read the current state and identifiers before editing.",
+              "{\"action\": \"inspect\"}"
+            ],
+            [
+              "solve",
+              "Examine a candidate pose without saving it.",
+              "{\"action\": \"solve\"}"
+            ],
+            [
+              "emotions",
+              "Read the available expressions for this character.",
+              "{\"action\": \"emotions\"}"
+            ],
+            [
+              "prepare",
+              "Stage a draft for review.",
+              "{\"action\": \"prepare\"}"
+            ],
+            [
+              "status",
+              "Read the latest progress or failure details.",
+              "{\"action\": \"status\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "sides": {
+      "title": "Frame a dialogue portrait",
+      "goal": "Read the line containing the expression and check which side image appears when the character is offstage.",
+      "tip": "For a Flow portrait, map a dialogue word such as pleased to the portrait’s smile emotion with Side Emotions. Use a new identifier for the word. Existing attributes, motion names, still and null have their own meanings.",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Emotion Studio",
+          "code": "Emotion Studio",
+          "inputs": {},
+          "terms": [
+            [
+              "Emotion Studio",
+              "Keep the crop fixed while changing the face."
+            ]
+          ],
+          "rows": [
+            [
+              "Calm",
+              "Compare the resting eyes."
+            ],
+            [
+              "Surprised",
+              "Check the brows and mouth."
+            ]
+          ],
+          "note": "Compare a smile and a surprised expression on the same costume. Keep the eye line and chin position fixed so the portrait does not jump between dialogue lines."
+        },
+        {
+          "kind": "guide",
+          "title": "Sprites sides",
+          "code": "rendot_sprites_sides",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_sprites_sides",
+              "VNCCS Sides. List dialogue portraits, read context and emotions, prepare or submit simple expressions, track and review results. No pose, mannequin or tag changes."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "context",
+              "Read the lines around this appearance before choosing its expression.",
+              "{\"action\": \"context\"}"
+            ],
+            [
+              "emotions",
+              "Read the available expressions for this character.",
+              "{\"action\": \"emotions\"}"
+            ],
+            [
+              "prepare",
+              "Stage a draft for review.",
+              "{\"action\": \"prepare\"}"
+            ],
+            [
+              "submit",
+              "Send the reviewed request to the configured service.",
+              "{\"action\": \"submit\"}"
+            ],
+            [
+              "status",
+              "Read the latest progress or failure details.",
+              "{\"action\": \"status\"}"
+            ],
+            [
+              "preview",
+              "Inspect the proposed image before deciding whether to keep it.",
+              "{\"action\": \"preview\"}"
+            ],
+            [
+              "accept",
+              "Keep this result in the reviewed set.",
+              "{\"action\": \"accept\"}"
+            ],
+            [
+              "discard",
+              "Reject this result and return to the draft.",
+              "{\"action\": \"discard\"}"
+            ],
+            [
+              "import",
+              "Bring accepted output into the project.",
+              "{\"action\": \"import\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Sprites retag",
+          "code": "rendot_sprites_retag",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_sprites_retag",
+              "List and read story sprite moments, or apply unique emotion tags to the reviewed moments in the saved story. Linked show and first dialogue references are updated together."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "context",
+              "Read the lines around this appearance before choosing its expression.",
+              "{\"action\": \"context\"}"
+            ],
+            [
+              "apply",
+              "Write the reviewed tags to the matching story moments.",
+              "{\"action\": \"apply\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "backgrounds": {
+      "title": "Draw a location and variants",
+      "goal": "Keep the scene layout consistent. Decide whether a change belongs to the base or a single variant.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Regenerate",
+          "code": "Regenerate",
+          "inputs": {},
+          "terms": [
+            [
+              "Regenerate",
+              "Choose how much of the set to revisit."
+            ]
+          ],
+          "rows": [
+            [
+              "Base",
+              "Reconsider all dependent views."
+            ],
+            [
+              "Variant",
+              "Change one selected drawing."
+            ]
+          ],
+          "note": "For a rainy version of the same street, keep the base and change the weather in a variant. Compare the curb and doorway in both images. They should meet the same points under a stationary character."
+        },
+        {
+          "kind": "guide",
+          "title": "Backgrounds styles",
+          "code": "rendot_backgrounds_styles",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_backgrounds_styles",
+              "Search 2D background styles by label or prompt. Preview returns a preset's actual PNG and complete prompt for comparison or adaptation."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "preview",
+              "Inspect the proposed image before deciding whether to keep it.",
+              "{\"action\": \"preview\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Backgrounds 2d",
+          "code": "rendot_backgrounds_2d",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_backgrounds_2d",
+              "VNCCS Backgrounds → 2D. Prepare a base with its variants or select one variant. Submit separately, poll, preview, accept or discard, then import approved IDs into the game."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "inspect",
+              "Read the current state and identifiers before editing.",
+              "{\"action\": \"inspect\"}"
+            ],
+            [
+              "prepare",
+              "Stage a draft for review.",
+              "{\"action\": \"prepare\"}"
+            ],
+            [
+              "submit",
+              "Send the reviewed request to the configured service.",
+              "{\"action\": \"submit\"}"
+            ],
+            [
+              "status",
+              "Read the latest progress or failure details.",
+              "{\"action\": \"status\"}"
+            ],
+            [
+              "preview",
+              "Inspect the proposed image before deciding whether to keep it.",
+              "{\"action\": \"preview\"}"
+            ],
+            [
+              "accept",
+              "Keep this result in the reviewed set.",
+              "{\"action\": \"accept\"}"
+            ],
+            [
+              "discard",
+              "Reject this result and return to the draft.",
+              "{\"action\": \"discard\"}"
+            ],
+            [
+              "import",
+              "Bring accepted output into the project.",
+              "{\"action\": \"import\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "worlds": {
+      "title": "Register a 3D background",
+      "goal": "Inspect a prepared world and camera. Save a new view without editing the original camera.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Save View",
+          "code": "Save View",
+          "inputs": {},
+          "terms": [
+            [
+              "Save View",
+              "Use a unique name in the world catalog."
+            ]
+          ],
+          "rows": [
+            [
+              "Original",
+              "The existing camera stays intact."
+            ],
+            [
+              "Named view",
+              "Reference the saved view with camera3d."
+            ]
+          ],
+          "note": "Name the first camera counter. Frame the window and save that view as window. Use `camera3d window` while the world is active to change the shot without reloading the room."
+        },
+        {
+          "kind": "guide",
+          "title": "Backgrounds 3d",
+          "code": "rendot_backgrounds_3d",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_backgrounds_3d",
+              "Reconstruct 2D backgrounds as 3D worlds. Prepare Blender references, inspect a staged GLB, preview cameras and import the reviewed scene into Backgrounds → 3D."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "source",
+              "Identify the starting illustration.",
+              "{\"action\": \"source\"}"
+            ],
+            [
+              "prepare",
+              "Stage a draft for review.",
+              "{\"action\": \"prepare\"}"
+            ],
+            [
+              "blockout",
+              "Inspect the rough geometry before finalizing the world.",
+              "{\"action\": \"blockout\"}"
+            ],
+            [
+              "inspect",
+              "Read the current state and identifiers before editing.",
+              "{\"action\": \"inspect\"}"
+            ],
+            [
+              "preview",
+              "Inspect the proposed image before deciding whether to keep it.",
+              "{\"action\": \"preview\"}"
+            ],
+            [
+              "import",
+              "Bring accepted output into the project.",
+              "{\"action\": \"import\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "stage": {
+      "title": "Frame a scene",
+      "goal": "Open a world and a camera in Scenes. Check framing before adding the cast.",
+      "tip": "",
+      "notes": [
+        [
+          "Keep the camera while you work",
+          "Frame the shot and click Set Camera below FOV. Use WASD to move and right-drag to look around. Click Preview to return to the set camera, including its lens and framing. Reset Camera starts again from the selected world camera. Click Set Camera again to use that view for the layout. Save and Generate use the set camera even if you have moved away. A new draft uses the current view until you set the camera or save. Loading a layout restores its camera."
+        ],
+        [
+          "Prepare a CG without generating",
+          "Read the current `revision` with `status`. Send `describe` with that revision and at least one field. Use `cg` for an unused image name and `description` for the entire CG prompt. That one field contains every image assignment, character action, expression and prop instruction. Selecting a different mannequin leaves the text unchanged. An omitted field keeps its value. An empty description clears the prompt."
+        ],
+        [
+          "Check the result",
+          "RenDot trims and lowercases the CG name. Start with an ASCII letter or underscore, then use letters, digits or underscores. A stale revision or unavailable name leaves both fields unchanged. Check `cg`, `description` and `revision` in the returned stage status. Preview the shot again and save the layout to keep the draft. The name is checked again when you generate."
+        ],
+        [
+          "Leave room for a camera pan",
+          "A new draft uses the game’s design size. For a taller illustration, send `camera` with the current `revision` and optional `output_size` as [width, height] in pixels. Each value must be a whole number from 1 to 8192. Invalid dimensions leave the camera unchanged. In a 1920 × 1080 game, a 1920 × 1600 CG gives you 520 extra pixels for a vertical pan. Check the top and bottom crops before generating."
+        ],
+        [
+          "Compare preview and final dimensions",
+          "In `status`, `size` gives the preview dimensions, scaled to fit within 1920 × 1920. `output_size` gives the final CG dimensions. Connector resolution sets the generation budget. RenDot centers and crops the result to fit the chosen output size. Changing or resetting the camera keeps the dimensions. Send the game’s design size to restore the default."
+        ]
+      ],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "FOV",
+          "code": "FOV",
+          "inputs": {},
+          "terms": [
+            [
+              "FOV",
+              "Compare the same camera position with different fields of view."
+            ]
+          ],
+          "rows": [
+            [
+              "Narrower",
+              "Less of the room fits."
+            ],
+            [
+              "Wider",
+              "More of the room fits."
+            ]
+          ],
+          "note": "Frame a table with two chairs. Narrow the field of view while leaving the camera in place. If a chair leaves the shot, widen the view before placing the actors."
+        },
+        {
+          "kind": "guide",
+          "title": "Scenes stage",
+          "code": "rendot_scenes_stage",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_scenes_stage",
+              "Open a registered camera, frame the cast and preview the shot. Use describe to prepare the name and full prompt without generating."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "open",
+              "Load the selected location into the staging editor.",
+              "{\"action\": \"open\"}"
+            ],
+            [
+              "status",
+              "Check the current camera, cast colors, reference numbers, CG prompt and revision.",
+              "{\"action\": \"status\"}"
+            ],
+            [
+              "describe",
+              "Use the example with Blue first, Pink second and a single reference showing a plate of food and a fork. Replace CURRENT with the latest revision. Check the prompt in Scenes.",
+              "{\"action\": \"describe\", \"revision\": \"CURRENT\", \"cg\": \"breakfast_first_bite\", \"description\": \"Draw the character from image2 in the pose and position of the Blue mannequin in image1. Draw the character from image3 in the pose and position of the Pink mannequin in image1. Keep the camera and room from image1. The man on the left smiles with relief at the woman, left palm open, right fingertips resting on the fork handle below his plate. She smiles back, cheeks lifting, left hand on the table. Her right thumb and index finger hold the other fork against her middle finger, tines pointing left. Replace both plates and their contents in image1 with the plate of food from image4. Replace both forks with the fork from image4, preserving their positions and grips.\"}"
+            ],
+            [
+              "camera",
+              "Set the layout camera. Optional position and target are world XYZ in metres. Use rotation_deg in XYZ degrees instead of target to include roll. Optional fov is 1–179 degrees on a perspective or frustum lens. Omitted values keep their current settings. Check output_size in status.",
+              "{\"action\": \"camera\", \"revision\": \"CURRENT\", \"output_size\": [1920, 1600]}"
+            ],
+            [
+              "reset_camera",
+              "Use the starting world camera for the layout. The output dimensions stay the same.",
+              "{\"action\": \"reset_camera\", \"revision\": \"CURRENT\"}"
+            ],
+            [
+              "pick",
+              "Find the object under a normalized image coordinate.",
+              "{\"action\": \"pick\"}"
+            ],
+            [
+              "composition",
+              "Read where the subjects fall in the frame.",
+              "{\"action\": \"composition\"}"
+            ],
+            [
+              "preview",
+              "Return to the layout camera and capture a PNG with composition measurements. Set clean to true to inspect the room without the cast. Use the staged view for generation.",
+              "{\"action\": \"preview\", \"clean\": false}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "props": {
+      "title": "Place a prop",
+      "goal": "Inspect the selected mesh and its bounds. Check the prop from the final camera after moving it.",
+      "tip": "Check a new prop with both clean and staged previews. Boxes, cylinders and spheres use the same soft shading as mannequins so their tints stay visible in shadow. Original furniture keeps its materials. In the running game the world lights shade the props.",
+      "notes": [
+        [
+          "Move or rotate a whole object",
+          "Left-click a visible object directly in the shot. Clicking any part selects its whole group. In Pose, selecting a prop switches to Move. Choose Rotate to turn it. Drag an arrow to move on one axis, the center to move across the view or a ring to rotate. Toggle World and Local to change axes. Click outside the shot or press Esc to clear the selection. During a drag, Esc cancels the movement. Undo and Redo cover object transforms, mannequin edits and Set Camera within this draft. Loading another layout or changing worlds clears that history."
+        ],
+        [
+          "Keep the parts together",
+          "Give each generated prop one selectable model. If it uses multiple meshes, group them with the objects tool. Select any tine and move the fork. Its head and handle should follow. Assign a different group to the other fork. A detailed prop can be modeled from a reference image made in the source room’s art style."
+        ],
+        [
+          "Describe what replaces each shape",
+          "Include each visible replacement in the full prompt. When image4 shows the plate and fork, write “Replace both plates and their contents in image1 with the plate of food from image4. Replace both forks with the fork from image4, preserving their positions and grips.” The 3D layout keeps its original shapes."
+        ],
+        [
+          "Two forks, two different contacts",
+          "For guides without a reference, describe the final object. Replace the gray bars with two slim steel forks, each with four distinct tines. The woman’s right fingers partly cover the raised handle, tines pointing left. The other fork lies flat beside the near plate, handle under the man’s right fingertips and tines pointing right."
+        ]
+      ],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Object transform",
+          "code": "Object transform",
+          "inputs": {},
+          "terms": [
+            [
+              "Object transform",
+              "Choose a reference point before changing the draft."
+            ]
+          ],
+          "rows": [
+            [
+              "Center",
+              "Position the mesh by its bounds."
+            ],
+            [
+              "Surface",
+              "Check the support height before placing a second object."
+            ]
+          ],
+          "note": "For a cup on a table, place the base of the cup at the height of the tabletop. Check from the side. A mesh with its pivot at the center can look half buried when its pivot sits on the table."
+        },
+        {
+          "kind": "guide",
+          "title": "Scenes objects",
+          "code": "rendot_scenes_objects",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_scenes_objects",
+              "Inspect loaded meshes, group parts under a shared pivot and edit props in the draft. Positions and extents use metres."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "inspect",
+              "Use an exact loaded id. Check the mesh bounds, group and top surface. Supply at to probe a different X/Z location.",
+              "{\"action\": \"inspect\", \"id\": \"Handle\"}"
+            ],
+            [
+              "group",
+              "Supply the latest revision, a nonempty name and ids of at least two distinct loaded meshes. Reuse a name to add parts. The reply lists the group and ids. Save the layout to keep the group.",
+              "{\"action\": \"group\", \"revision\": \"CURRENT\", \"name\": \"Near fork\", \"ids\": [\"Handle\", \"Neck\", \"Head\", \"Tines\"]}"
+            ],
+            [
+              "move",
+              "Give a member id to move the whole group. Set the absolute center or a relative delta in world XYZ, never both. Optional yaw_delta turns the object around its shared center in degrees from −360 to 360. Omit it to keep the orientation.",
+              "{\"action\": \"move\", \"revision\": \"CURRENT\", \"id\": \"Handle\", \"delta\": [0.04, 0, 0], \"yaw_delta\": 15}"
+            ],
+            [
+              "hide",
+              "Exclude this prop from the shot.",
+              "{\"action\": \"hide\"}"
+            ],
+            [
+              "show",
+              "Bring a hidden prop back.",
+              "{\"action\": \"show\"}"
+            ],
+            [
+              "add",
+              "Replace CURRENT with the latest revision. Give the new prop a unique name, shape, center and full XYZ size in meters. Use equal X and Z diameters for a cylinder or sphere. The optional HTML tint defaults to adadad. This cup rests on a table one meter high.",
+              "{\"action\": \"add\", \"revision\": \"CURRENT\", \"name\": \"Mug\", \"shape\": \"cylinder\", \"center\": [1, 1.07, 0], \"size\": [0.1, 0.14, 0.1], \"tint\": \"78a9bd\"}"
+            ],
+            [
+              "duplicate",
+              "Start with a copy of the selected item.",
+              "{\"action\": \"duplicate\"}"
+            ],
+            [
+              "remove",
+              "Take the selected item out of the draft.",
+              "{\"action\": \"remove\"}"
+            ],
+            [
+              "reset",
+              "Restore the current selection.",
+              "{\"action\": \"reset\"}"
+            ],
+            [
+              "reset_all",
+              "Restore all props to their initial state.",
+              "{\"action\": \"reset_all\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "cast": {
+      "title": "Stage the cast",
+      "goal": "Choose Add Character, a costume and a reference. Position the feet first. Use Pose to adjust joints in the final view.",
+      "tip": "Read the image number and color on each character button. Use both in the full prompt below References. Check both characters’ eye lines from the final camera.",
+      "notes": [
+        [
+          "Describe the whole exchange in one prompt",
+          "Assign each mannequin to a character image first. Use colors, visible features and positions to identify people. Leave names and relationships out of the prompt. Give each character an action, gaze target and expression, including the listener. Describe contact from the character’s own left and right."
+        ],
+        [
+          "Blue · image2",
+          "Draw the character from image2 in the pose and position of the Blue mannequin in image1. The man on the left leans forward and looks into the woman’s eyes. His left palm opens mid-gesture. His right fingertips rest on the handle of the fork below his plate. His shoulders relax and he smiles with relief."
+        ],
+        [
+          "Pink · image3",
+          "Draw the character from image3 in the pose and position of the Pink mannequin in image1. The woman on the right pauses between bites. Her right thumb and index finger hold the fork handle above her plate. Her middle finger supports it from below, with the tines pointing left. Her left fingertips rest on the table. She meets his gaze, brows relaxing into a grateful smile."
+        ],
+        [
+          "Match a missing body preset",
+          "Check the age and sex returned by `list` against the costume reference. If needed, pass `sex` as the string `male` or `female` on `add` only. Other values and actions reject this field. Without it, RenDot reads the costume or character settings and falls back to female. The preset affects standing proportions and default height. An explicit `height` in metres takes precedence."
+        ],
+        [
+          "Keep the preset in a layout",
+          "Use a listed tag and the current revision in the example. Verify the returned sex and height before posing. Save and load the layout to keep the figure. Choosing a different character or costume reads that selection’s settings again. The character’s original data stays unchanged."
+        ]
+      ],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Place feet",
+          "code": "Place feet",
+          "inputs": {},
+          "terms": [
+            [
+              "Place feet",
+              "Compare two ways of moving a mannequin."
+            ]
+          ],
+          "rows": [
+            [
+              "Drag",
+              "Keep the current elevation."
+            ],
+            [
+              "Shift-click",
+              "Place the feet on the selected surface."
+            ]
+          ],
+          "note": "Place the first character on the floor next to the chair. Check the feet from a side view, then return to the saved camera to check where the eyes line up."
+        },
+        {
+          "kind": "guide",
+          "title": "Scenes cast",
+          "code": "rendot_scenes_cast",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_scenes_cast",
+              "List game characters and sprite references. Add by tag, edit by color, position feet or remove a mannequin. Height defaults to native age and sex."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "references",
+              "Find the visual references for this selection.",
+              "{\"action\": \"references\"}"
+            ],
+            [
+              "add",
+              "Add a mannequin with a preset for this draft.",
+              "{\"action\": \"add\", \"tag\": \"jamie\", \"sex\": \"male\", \"revision\": \"CURRENT\"}"
+            ],
+            [
+              "update",
+              "Use the mannequin’s current color and the latest revision. This turns it 15 degrees from its forward orientation. Write its action and expression in the complete stage description.",
+              "{\"action\": \"update\", \"color\": \"Blue\", \"revision\": \"CURRENT\", \"yaw\": 15}"
+            ],
+            [
+              "remove",
+              "Take the selected item out of the draft.",
+              "{\"action\": \"remove\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Scenes pose",
+          "code": "rendot_scenes_pose",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_scenes_pose",
+              "Inspect joints, edit the staged skeleton, measure skin-to-object distance or seat by chair id. Set table for dining and pull=true to allow chair movement. World goals use metres."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "inspect",
+              "Read the current state and identifiers before editing.",
+              "{\"action\": \"inspect\"}"
+            ],
+            [
+              "edit",
+              "Change joints on the current mannequin.",
+              "{\"action\": \"edit\"}"
+            ],
+            [
+              "measure",
+              "Check the gap between the body and the selected surface.",
+              "{\"action\": \"measure\"}"
+            ],
+            [
+              "seat",
+              "Align the mannequin with the chosen chair.",
+              "{\"action\": \"seat\"}"
+            ],
+            [
+              "reset",
+              "Restore the current selection.",
+              "{\"action\": \"reset\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "layouts": {
+      "title": "Save a composition",
+      "goal": "Save the camera, cast, props, references, one prompt and output dimensions in a layout. Review the shot before accepting a finished CG.",
+      "tip": "Set the CG name and full prompt in Scenes or use `rendot_scenes_stage` with `describe`. Choose Save As… and name the layout. Reopen it and check the shot with Preview. Verify each image number before choosing Generate.",
+      "notes": [
+        [
+          "What Generate sends",
+          "RenDot sends the full visible prompt unchanged. `image1` shows the room, props and colored mannequins from the layout camera without editing controls. Cast images follow in button order from `image2`, then any extra references. Write each color assignment yourself. A clean view is for inspection. Qwen Image 2.1 and Turbo use the standard Pose Studio LoRA. Ideogram uses its own generation settings."
+        ],
+        [
+          "Keep a detail consistent across shots",
+          "Expand References and choose Add Reference for a detail that must match across shots. Use the same plate of food while the fork moves, for example. Skip the room painting and incidental props. Mention exactly what to take from each image. A modeling guide belongs here only when the final illustration needs that detail. Check the numbers again after changing the cast or references. The text is never renumbered for you."
+        ],
+        [
+          "Check the finished illustration",
+          "Compare each face, gaze and gesture with the full prompt. Check which fingers cover each handle, where objects rest and whether all requested shapes were redrawn. Discard returns to the draft and briefly protects the character controls from a second click. Accept keeps the result local until you import it."
+        ]
+      ],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Layout",
+          "code": "Layout",
+          "inputs": {},
+          "terms": [
+            [
+              "Layout",
+              "Compare a revision with a separate alternate shot."
+            ]
+          ],
+          "rows": [
+            [
+              "Save",
+              "Update the chosen layout."
+            ],
+            [
+              "Save As",
+              "Leave the original and create a variant."
+            ]
+          ],
+          "note": "Keep the empty room as the original layout. Use Save As for a dinner arrangement with the cup and chairs. Reopen the empty room and verify that the cup disappears."
+        },
+        {
+          "kind": "guide",
+          "title": "Scene references",
+          "code": "rendot_scenes_references",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_scenes_references",
+              "Attach a consistent detail to a CG. Each entry returns its zero-based index, prompt image number and availability."
+            ]
+          ],
+          "note": "Use up to 14 cast and extra images combined. Read status after changes. With two cast members the first additional reference is image4.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Inspect the extra images in display order.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "add",
+              "Use a project path to a PNG, JPEG or WebP up to 16 MiB or supply plain PNG data in png_base64 up to 960000 characters. Choose one source. Replace CURRENT with the draft revision and use an existing image.",
+              "{\"action\": \"add\", \"revision\": \"CURRENT\", \"path\": \"res://art/breakfast.png\"}"
+            ],
+            [
+              "preview",
+              "Inspect the first reference by its zero-based index.",
+              "{\"action\": \"preview\", \"index\": 0}"
+            ],
+            [
+              "remove",
+              "Remove the first entry from this draft and check subsequent numbers in the prompt.",
+              "{\"action\": \"remove\", \"index\": 0, \"revision\": \"CURRENT\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Scenes layout",
+          "code": "rendot_scenes_layout",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_scenes_layout",
+              "Save the active scene or use save_as for a separate variant. Load restores the camera, cast, object groups, placements, references, full prompt and CG name. Scope chooses the returned story invocation. Saving never activates a layout in the game."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`. Choose scene or story scope when requesting a command.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "save",
+              "Update the selected layout.",
+              "{\"action\": \"save\"}"
+            ],
+            [
+              "save_as",
+              "Keep a second version under another name.",
+              "{\"action\": \"save_as\"}"
+            ],
+            [
+              "load",
+              "Restore the saved camera, props and cast.",
+              "{\"action\": \"load\"}"
+            ],
+            [
+              "command",
+              "Read the story command for this layout.",
+              "{\"action\": \"command\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Scenes generate",
+          "code": "rendot_scenes_generate",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_scenes_generate",
+              "Generate from the reviewed staged frame, using Connector settings. Review the result, then explicitly accept, discard or import this CG by review_id."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "group": "Related MCP operations",
+          "rows": [
+            [
+              "submit",
+              "Check the complete prompt with stage status. Use stage describe to edit it. Preview the staged frame after the last edit. Supply an unused id and the latest revision.",
+              "{\"action\": \"submit\", \"id\": \"breakfast_first_bite\", \"revision\": \"CURRENT\"}"
+            ],
+            [
+              "result",
+              "Inspect the generated illustration.",
+              "{\"action\": \"result\"}"
+            ],
+            [
+              "accept",
+              "Keep this result in the reviewed set.",
+              "{\"action\": \"accept\"}"
+            ],
+            [
+              "discard",
+              "Reject this result and return to the draft.",
+              "{\"action\": \"discard\"}"
+            ],
+            [
+              "import",
+              "Bring accepted output into the project.",
+              "{\"action\": \"import\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "model": {
+      "title": "Build a Flow costume",
+      "goal": "Inspect the registered character and compare the controls in a preview. A variation starts from an existing costume.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Costume",
+          "code": "Costume",
+          "inputs": {},
+          "terms": [
+            [
+              "Costume",
+              "Check the same pose with two outfits."
+            ]
+          ],
+          "rows": [
+            [
+              "Modify",
+              "Change the selected costume."
+            ],
+            [
+              "Variation",
+              "Create a separate derived costume."
+            ]
+          ],
+          "note": "To keep both a dry coat and a wet one, start a variation from the dry costume. Change the wet version and check the original preview before using both in a scene."
+        },
+        {
+          "kind": "guide",
+          "title": "Flow inspect",
+          "code": "rendot_flow_inspect",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_flow_inspect",
+              "List registered Flow actors or inspect one tag and its costumes, controls, motions and presets."
+            ]
+          ],
+          "group": "Related MCP operations",
+          "note": "Other fields include `tag`.",
+          "rows": [
+            [
+              "All actors",
+              "Read the registered models before choosing a tag.",
+              "{}"
+            ],
+            [
+              "One actor",
+              "Read this actor’s revision, costumes and parameter ranges.",
+              "{\n  \"tag\": \"guide\"\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Flow preview",
+          "code": "rendot_flow_preview",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_flow_preview",
+              "Render a selected model and parameter values to PNG or inspect an embedded texture."
+            ]
+          ],
+          "group": "Related MCP operations",
+          "note": "Required fields include `tag`, `costume`. Other fields include `emotion`, `motion`, `parameters`, `pose`, `texture`, `time`.",
+          "rows": [
+            [
+              "Still",
+              "Check the resting pose in the coat.",
+              "{\n  \"tag\": \"guide\",\n  \"costume\": \"coat\"\n}"
+            ],
+            [
+              "Motion",
+              "Inspect a frame half a second into the registered idle motion.",
+              "{\n  \"tag\": \"guide\",\n  \"costume\": \"coat\",\n  \"motion\": \"idle\",\n  \"time\": 0.5\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Flow create",
+          "code": "rendot_flow_create",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_flow_create",
+              "Build a new animated actor from source or rig.layers. Choose the first costume."
+            ]
+          ],
+          "group": "Related MCP operations",
+          "note": "Required fields include `tag`, `costume`. Other fields include `aliases`, `costume_emotions`, `costume_poses`, `emotions`, `motions`, `nonexclusive`, `parameter_groups`, `parameters`, `portrait_crop`, `portrait_size`, `poses`, `rig`, `side_emotions`, `side_image`, `source`, `sprites`, `textures`.",
+          "rows": [
+            [
+              "First costume",
+              "Use the selected illustration to start the coat.",
+              "{\n  \"tag\": \"guide\",\n  \"costume\": \"coat\",\n  \"source\": \"res://art/coat.png\"\n}"
+            ],
+            [
+              "Different source",
+              "Start this model with the raincoat illustration instead.",
+              "{\n  \"tag\": \"guide\",\n  \"costume\": \"rain\",\n  \"source\": \"res://art/rain.png\"\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Flow modify",
+          "code": "rendot_flow_modify",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_flow_modify",
+              "Update an existing costume, replace its rig or edit shared presets."
+            ]
+          ],
+          "group": "Related MCP operations",
+          "note": "Required fields include `tag`, `costume`, `revision`. Other fields include `aliases`, `costume_emotions`, `costume_poses`, `emotions`, `motions`, `nonexclusive`, `parameter_groups`, `parameters`, `portrait_crop`, `portrait_size`, `poses`, `rig`, `side_emotions`, `side_image`, `source`, `sprites`, `textures`. Here `r2` stands for the latest revision returned by inspection.",
+          "rows": [
+            [
+              "Current revision",
+              "Apply the proposed source change against the inspected revision.",
+              "{\n  \"tag\": \"guide\",\n  \"costume\": \"coat\",\n  \"revision\": \"r2\",\n  \"source\": \"res://art/new.png\"\n}"
+            ],
+            [
+              "Older revision",
+              "Inspect again before proposing a change to the newer model.",
+              "{\n  \"tag\": \"guide\",\n  \"costume\": \"coat\",\n  \"revision\": \"r1\",\n  \"source\": \"res://art/new.png\"\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Flow variation",
+          "code": "rendot_flow_variation",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_flow_variation",
+              "Derive an independent costume from base, optionally changing layers, controls, clips or the whole rig."
+            ]
+          ],
+          "group": "Related MCP operations",
+          "note": "Required fields include `tag`, `costume`, `base`, `revision`. Other fields include `aliases`, `costume_emotions`, `costume_poses`, `emotions`, `motions`, `nonexclusive`, `parameter_groups`, `parameters`, `portrait_crop`, `portrait_size`, `poses`, `rig`, `side_emotions`, `side_image`, `source`, `sprites`, `textures`. Here `r2` stands for the latest revision returned by inspection.",
+          "rows": [
+            [
+              "Copy",
+              "Derive another costume from coat. Later changes can be made separately.",
+              "{\n  \"tag\": \"guide\",\n  \"costume\": \"rain\",\n  \"base\": \"coat\",\n  \"revision\": \"r2\"\n}"
+            ],
+            [
+              "New art",
+              "Use another illustration for the new costume.",
+              "{\n  \"tag\": \"guide\",\n  \"costume\": \"rain\",\n  \"base\": \"coat\",\n  \"revision\": \"r2\",\n  \"source\": \"res://art/rain.png\"\n}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "hybrid": {
+      "title": "Attach a 2.5D head",
+      "goal": "Use the Kirie run directory to combine its body payload and editable head. Check the HeadPin attachment at several points in the action.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Source",
+          "code": "Source",
+          "inputs": {},
+          "terms": [
+            [
+              "Source",
+              "The selected folder determines what gets imported."
+            ]
+          ],
+          "rows": [
+            [
+              "Run directory",
+              "Use the matching body and head."
+            ],
+            [
+              "Head folder",
+              "Use the 2.5D rig alone."
+            ]
+          ],
+          "note": "Preview a slow head turn. If the neck separates, check the HeadPin attachment against the body from the same run before adjusting the costume."
+        }
+      ]
+    },
+    "flow": {
+      "title": "Direct a Flow actor",
+      "goal": "Register a model with its costume, motion names and parameter ranges. Here the guide has an idle motion and a head-turn control.",
+      "tip": "When you load a save or roll back, a hybrid actor recomputes cloth movement from the restored animation time. The save keeps the motion and its controls. It does not record each fold.",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "flow.play",
+          "code": "invoke flow.play(\"guide\", \"idle\")",
+          "inputs": {},
+          "terms": [
+            [
+              "flow.play(\"guide\", \"idle\")",
+              "Use invoke to start a motion by name."
+            ]
+          ],
+          "rows": [
+            [
+              "First call",
+              "Start idle."
+            ],
+            [
+              "Repeat",
+              "Restart the same motion."
+            ]
+          ],
+          "note": "Use the model’s registered motion name. Watch for the beginning of its loop. Calling play again starts that motion over."
+        },
+        {
+          "kind": "guide",
+          "title": "flow.set",
+          "code": "invoke flow.set(\"guide\", {\"ParamAngleX\": 12})",
+          "inputs": {},
+          "terms": [
+            [
+              "flow.set(\"guide\", {\"ParamAngleX\": 12})",
+              "Override a parameter on the actor or portrait."
+            ]
+          ],
+          "rows": [
+            [
+              "12",
+              "Turn the head."
+            ],
+            [
+              "None",
+              "Release this one parameter."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "flow.reset",
+          "code": "invoke flow.reset(\"guide\")",
+          "inputs": {},
+          "terms": [
+            [
+              "flow.reset(\"guide\")",
+              "Release all story overrides."
+            ]
+          ],
+          "rows": [
+            [
+              "Parameters",
+              "Return to the model’s controls."
+            ],
+            [
+              "Motion",
+              "Keep the current motion."
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

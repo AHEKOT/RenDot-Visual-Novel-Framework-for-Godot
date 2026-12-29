@@ -1,0 +1,532 @@
+{
+  "id": "extras",
+  "name": "Unlocks and sync",
+  "icon": "flag",
+  "pages": {
+    "endings": {
+      "title": "Remember an ending",
+      "goal": "Register IDs under Extensions in GameConfig. Here the two endings are pond and mill. The profile keeps them across rollback and new games.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "ending.pond",
+          "code": "if ending.pond:\n    \"You found this path before.\"\nelse:\n    \"Your first visit!\"\n    ending.pond.unlock",
+          "inputs": {},
+          "terms": [
+            [
+              "ending.pond",
+              "Test the flag in a condition. The compiled query is is_ending_unlocked."
+            ],
+            [
+              "is_ending_unlocked",
+              "Compiled operation for `ending.pond`. Write the ending form in a new story."
+            ]
+          ],
+          "rows": [
+            [
+              "First visit",
+              "False"
+            ],
+            [
+              "After unlocking",
+              "True"
+            ]
+          ],
+          "note": "Reach the pond twice in the same profile. The first visit unlocks this ending. The next visit takes the upper branch even if the reader started a new game."
+        },
+        {
+          "kind": "guide",
+          "title": "ending.pond.unlock",
+          "code": "ending.pond.unlock",
+          "inputs": {},
+          "terms": [
+            [
+              "ending.pond.unlock",
+              "Use a standalone command. Its compiled operation is unlock_ending."
+            ],
+            [
+              "unlock_ending",
+              "Compiled operation for `ending.pond.unlock`. Write the ending form in a new story."
+            ]
+          ],
+          "rows": [
+            [
+              "Before",
+              "Pond locked"
+            ],
+            [
+              "After",
+              "Pond unlocked"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "ending.pond.lock",
+          "code": "ending.pond.lock",
+          "inputs": {},
+          "terms": [
+            [
+              "ending.pond.lock",
+              "Reset just this flag. Its compiled operation is rendot.endings.lock."
+            ],
+            [
+              "rendot.endings.lock",
+              "Compiled operation for `ending.pond.lock`. Write the ending form in a new story."
+            ]
+          ],
+          "rows": [
+            [
+              "Pond",
+              "Locked"
+            ],
+            [
+              "Mill",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "ending.all.unlock",
+          "code": "ending.all.unlock",
+          "inputs": {},
+          "terms": [
+            [
+              "ending.all.unlock",
+              "The reserved ID all applies to the whole catalog."
+            ]
+          ],
+          "rows": [
+            [
+              "Before",
+              "One of two unlocked"
+            ],
+            [
+              "After",
+              "Two of two unlocked"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "ending.all.lock",
+          "code": "ending.all.lock",
+          "inputs": {},
+          "terms": [
+            [
+              "ending.all.lock",
+              "Clear every catalog ending flag."
+            ]
+          ],
+          "rows": [
+            [
+              "Before",
+              "Two of two unlocked"
+            ],
+            [
+              "After",
+              "Zero of two unlocked"
+            ]
+          ]
+        }
+      ]
+    },
+    "achievements": {
+      "title": "Count achievement progress",
+      "goal": "Assign a RenDotAchievements resource and add an entry named stamps with Target 3. The examples start at one stamp.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "achievement.grant",
+          "code": "invoke achievement.grant(\"stamps\")\ninvoke achievement.is_unlocked(\"stamps\") -> earned\nif earned:\n    \"Your album is full.\"",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.grant(\"stamps\")",
+              "Complete the target and unlock the entry immediately."
+            ]
+          ],
+          "rows": [
+            [
+              "Before",
+              "1 / 3"
+            ],
+            [
+              "After",
+              "3 / 3 · unlocked"
+            ]
+          ],
+          "note": "Register stamps as a counted award with a goal of three. Grant completes it immediately. For a stamp earned one at a time, use add_progress instead."
+        },
+        {
+          "kind": "guide",
+          "title": "achievement.set_progress",
+          "code": "invoke achievement.set_progress(\"stamps\", 2)",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.set_progress(\"stamps\", 2)",
+              "Raise progress to an absolute count up to the target."
+            ]
+          ],
+          "rows": [
+            [
+              "Request 2",
+              "2 / 3"
+            ],
+            [
+              "Request 0",
+              "1 / 3"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "achievement.add_progress",
+          "code": "invoke achievement.add_progress(\"stamps\", 1)",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.add_progress(\"stamps\", 1)",
+              "Increase by the specified amount. Omit it to add one."
+            ]
+          ],
+          "rows": [
+            [
+              "Add one",
+              "2 / 3"
+            ],
+            [
+              "Add two",
+              "3 / 3 · unlocked"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "achievement.record",
+          "code": "invoke achievement.record(\"stamps\", \"pond\")",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.record(\"stamps\", \"pond\")",
+              "Keep unique event IDs. Our first recorded ID is mill."
+            ]
+          ],
+          "rows": [
+            [
+              "Visit pond",
+              "2 distinct places"
+            ],
+            [
+              "Revisit mill",
+              "1 distinct place"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "achievement.progress",
+          "code": "invoke achievement.progress(\"stamps\") -> result",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.progress(\"stamps\")",
+              "Check the current count."
+            ]
+          ],
+          "group": "Read, show and clear",
+          "rows": [
+            [
+              "One stamp",
+              "1"
+            ],
+            [
+              "Completed",
+              "3"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "achievement.is_unlocked",
+          "code": "invoke achievement.is_unlocked(\"stamps\") -> available",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.is_unlocked(\"stamps\")",
+              "Read the unlock flag."
+            ]
+          ],
+          "group": "Read, show and clear",
+          "rows": [
+            [
+              "One stamp",
+              "False"
+            ],
+            [
+              "Completed",
+              "True"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "achievement.show",
+          "code": "invoke achievement.show()",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.show()",
+              "Open the gallery in the running game."
+            ]
+          ],
+          "group": "Read, show and clear",
+          "rows": [
+            [
+              "Hidden and locked",
+              "Use the locked title."
+            ],
+            [
+              "Unlocked",
+              "Show the earned title."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "achievement.clear",
+          "code": "invoke achievement.clear(\"stamps\")",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.clear(\"stamps\")",
+              "Clear the entry and its recorded events in a test profile. If the local write fails, the award stays in place and RenDot sends no reset to Steam."
+            ]
+          ],
+          "group": "Read, show and clear",
+          "rows": [
+            [
+              "Before",
+              "One event"
+            ],
+            [
+              "After",
+              "0 / 3 · no events"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "Achievements.unlocked",
+          "code": "Achievements.unlocked",
+          "inputs": {},
+          "terms": [
+            [
+              "Achievements.unlocked",
+              "Listen for an ID on unlock."
+            ]
+          ],
+          "group": "Read, show and clear",
+          "rows": [
+            [
+              "First unlock",
+              "Receive stamps."
+            ],
+            [
+              "Already unlocked",
+              "No new unlock."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "Achievements.changed",
+          "code": "Achievements.changed",
+          "inputs": {},
+          "terms": [
+            [
+              "Achievements.changed",
+              "Refresh the progress display when the catalog state changes."
+            ]
+          ],
+          "group": "Read, show and clear",
+          "rows": [
+            [
+              "Progress raised",
+              "Refresh the counter."
+            ],
+            [
+              "Entry cleared",
+              "Refresh the empty state."
+            ]
+          ]
+        }
+      ]
+    },
+    "steam": {
+      "title": "Sync achievements",
+      "goal": "Assign the provider’s IDs and enable the configured backend. A local unlock and a successful remote sync are separate outcomes.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "achievement.sync",
+          "code": "invoke achievement.sync() -> accepted\nif not accepted:\n    \"We can try again later.\"",
+          "inputs": {},
+          "terms": [
+            [
+              "achievement.sync()",
+              "Check whether the backend accepted the request. These cases make no network calls."
+            ]
+          ],
+          "rows": [
+            [
+              "Accepted",
+              "True"
+            ],
+            [
+              "Unavailable",
+              "False"
+            ]
+          ],
+          "note": "Try an offline run in a test profile. The local award can remain unlocked while the provider request fails. Keep the provider status separate from the achievement flag."
+        }
+      ]
+    },
+    "cg": {
+      "title": "Collect illustrations",
+      "goal": "Assign RenDotCGGallery under Extensions. Add the entry letter with two images in order. Its first picture is the thumbnail.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "gallery.unlock",
+          "code": "invoke gallery.unlock(\"letter\")\n\"The letter is now in your album.\"",
+          "inputs": {},
+          "terms": [
+            [
+              "gallery.unlock(\"letter\")",
+              "Save access to this entry in the player profile. If the write fails, the entry stays locked and the story stops here."
+            ]
+          ],
+          "rows": [
+            [
+              "Before",
+              "Locked"
+            ],
+            [
+              "After",
+              "Both pictures available"
+            ]
+          ],
+          "note": "Register letter with two pictures. Reach the line and open the gallery from the menu. Both pictures become available without interrupting the story to open a viewer."
+        },
+        {
+          "kind": "guide",
+          "title": "gallery.is_unlocked",
+          "code": "invoke gallery.is_unlocked(\"letter\") -> available",
+          "inputs": {},
+          "terms": [
+            [
+              "gallery.is_unlocked(\"letter\")",
+              "Check the profile before offering a gallery shortcut."
+            ]
+          ],
+          "rows": [
+            [
+              "Locked",
+              "False"
+            ],
+            [
+              "Available",
+              "True"
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "gallery.show",
+          "code": "invoke gallery.show(\"letter\")",
+          "inputs": {},
+          "terms": [
+            [
+              "gallery.show(\"letter\")",
+              "Unlock the entry and open the full-screen viewer. If the profile cannot save a new unlock, the story stops before the viewer opens."
+            ]
+          ],
+          "rows": [
+            [
+              "Open",
+              "View its variants."
+            ],
+            [
+              "Close",
+              "Resume the story."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "gallery.open",
+          "code": "invoke gallery.open()",
+          "inputs": {},
+          "terms": [
+            [
+              "gallery.open()",
+              "Open the gallery menu. Compare a manual entry with an automatic folder entry."
+            ]
+          ],
+          "rows": [
+            [
+              "Manual",
+              "Use the authored ID."
+            ],
+            [
+              "Folder scan",
+              "Use the filename stem."
+            ]
+          ]
+        }
+      ]
+    },
+    "cloud": {
+      "title": "Sync a saved profile",
+      "goal": "Check the configured provider and the direction before requesting synchronization. These examples transfer nothing.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Cloud synchronization",
+          "code": "Cloud synchronization",
+          "inputs": {},
+          "terms": [
+            [
+              "Cloud synchronization",
+              "Make a separate backup before replacing an existing copy."
+            ]
+          ],
+          "rows": [
+            [
+              "Upload",
+              "The local copy is the source."
+            ],
+            [
+              "Download",
+              "Review the remote copy before changing local data."
+            ]
+          ],
+          "note": "If the device has a later chapter than the remote copy, uploading preserves that local progress remotely. Downloading the earlier copy can replace the later progress. Compare the slot and timestamp on both sides first."
+        }
+      ]
+    }
+  }
+}

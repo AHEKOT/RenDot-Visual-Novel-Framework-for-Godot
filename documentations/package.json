@@ -1,0 +1,16 @@
+{
+  "name": "rendot-handbook",
+  "private": true,
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "serve": "python3 -m http.server 8147 --bind 127.0.0.1 --directory dist",
+    "check": "node checks/book.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.52.0"
+  },
+  "dependencies": {
+    "sirv": "3.0.2"
+  },
+  "version": "0.1.0"
+}

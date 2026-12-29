@@ -1,0 +1,414 @@
+{
+  "id": "world",
+  "name": "Worlds and cameras",
+  "icon": "picture",
+  "pages": {
+    "scene": {
+      "title": "Step into a 3D set",
+      "goal": "Build a room in Godot, give its cameras names, then choose a shot in the story. You can play an animation on a prop while the reader stays on the same line.",
+      "tip": "I put the cups on the table just once. Can you spot both of them from the window?",
+      "notes": [
+        [
+          "Set up the room",
+          "Save a `Node3D` scene with its meshes, lights and a `Camera3D`. In GameConfig open `3D Scenes and Cameras…` and use `Add Scene…`. Give the file one unique identifier such as `cafe`. An inherited `.tscn` keeps your added cameras when the original model is reimported."
+        ],
+        [
+          "Name a shot",
+          "Open the camera icon on the scene row. Check `Script name`, double-click `Alias` and enter `counter`. Use `+` to add another alias or clear a field to remove it. Choose `Apply`, save the catalog and build. Nested cameras work too. The automatic name uses the parent path to tell repeated names apart."
+        ],
+        [
+          "Make a new angle",
+          "Frame the room in the first 3D editor viewport. Use `Add Camera from View` in the catalog, adjust the camera in Godot, save the scene and reopen the list. Each room has its own names. You can use Unicode and several words for a shot. Keep `alias` and `with` out of names."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Choose the first shot",
+          "before": "",
+          "code": "scene3d cafe %view%\n\"Two cups of cocoa.\"",
+          "inputs": {
+            "view": [
+              "counter",
+              "window seat",
+              "saucers"
+            ]
+          },
+          "hint": "Pick `saucers` to look straight down at the table.",
+          "note": "`scene3d` clears the master layer and selects the named world and view. To crossfade into the room, append `with dissolve`. A regular `scene` on master returns to 2D. A different world replaces the live scene.",
+          "instruction": "Type `scene3d` and a space for the list of rooms. After the room name type another space for its views. Here all three cameras point at the same table.",
+          "terms": [
+            [
+              "scene3d WORLD VIEW [with TRANSITION]",
+              "Open a saved camera on a registered 3D scene, clearing the master foreground."
+            ]
+          ],
+          "inspect": "world"
+        },
+        {
+          "title": "Send the cake across the table",
+          "before": "",
+          "code": "scene3d bakery party\n\"Ready for cake?\"\ninvoke world3d.play(\"serve\", player=\"AnimationPlayer\", speed=%speed%)\n\"Here it comes!\"",
+          "inputs": {
+            "speed": [
+              "1.0",
+              "2.0",
+              "0.5",
+              "-1.0"
+            ]
+          },
+          "hint": "Advance once to serve. Change `speed` to replay from the appropriate end.",
+          "note": "`serve` moves the tray over two seconds. A speed of `2.0` takes one second and `0.5` takes four. A negative value plays from the end. Use a finite, nonzero speed. The cue starts at the next presentation. Two requests on the same player before that point leave only the last one. Use separate players to move two props together. Insert a `pause` after the call if timing matters.",
+          "instruction": "In Godot add an `AnimationPlayer` beneath the bakery root. Animate the tray’s X position from −2.15 to 2.15 over two seconds, name the clip `serve` and save. The player path is relative to the scene root.",
+          "terms": [
+            [
+              "world3d.play(clip, player=\"AnimationPlayer\", speed=1.0)",
+              "Play a named animation on the active set. Use a relative path such as `Kitchen/AnimationPlayer`. Calling the same player again starts a new cue."
+            ]
+          ],
+          "inspect": "world",
+          "seek": {
+            "speed": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Leave a room and return to 2D",
+          "code": "scene3d cafe counter with fade\n\"Let’s get a table.\"\nscene bg street with dissolve\n\"We took our cups outside.\"",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "Reopen `aliases/worlds.tres` to edit scene and camera names. Older projects can have direct `GameConfig.worlds_3d` registrations. Check the active catalog if a name is unknown.",
+            "For streaming, extend `res://addons/rendot/presentation/world_stage.gd`. A Views entry such as `{\"HallCam\": {\"camera\": \"HallCam\", \"region\": \"Hall\"}}` ties aliases to one region. Keep long-running animation targets on the rig so unloading a room leaves them alive.",
+            "RenDot restores the active view, look angles and animation positions. For a camera change inside the same room use `camera3d` on the next page."
+          ],
+          "instruction": "Build records the saved cameras. At play time RenDot loads sets on demand and can preload the next one.",
+          "format": "steps"
+        },
+        {
+          "title": "Place a model by its pivot",
+          "code": "extends Node3D\n\nfunc _ready() -> void:\n    var stand: Node3D = $Stand\n    stand.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(30)), Vector3(2, 0, -1))",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "The basis turns the stand 30 degrees about its local up axis. The origin places it two units right and one forward in the parent. Godot uses Y up. An unrotated camera looks along negative Z.",
+            "To change the pivot, offset the model under `Stand`. Compose a parent transform with a local transform as `parent * local`. The local operation acts first. Set the lens, near and far clipping planes on `Camera3D`.",
+            "For a flat drawing inside the set use a `Sprite3D`. For a character that stays fixed in screen space put `show` after `scene3d`."
+          ],
+          "instruction": "Import a .glb in Godot and create an inherited scene. Add a `Node3D` called `Stand` at the hinge, place the model under it and give the file a camera. Attach this script to the scene root.",
+          "format": "steps"
+        },
+        {
+          "title": "Tint a single piece of the set",
+          "code": "shader_type spatial;\nuniform sampler2D cloth : source_color;\nuniform vec4 dye : source_color = vec4(1.0, 0.6, 0.4, 1.0);\n\nvoid fragment() {\n    ALBEDO = texture(cloth, UV).rgb * dye.rgb;\n}",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "With a white texture the mesh takes the dye color. On patterned fabric the weave stays visible. Make the material unique before changing just one chair.",
+            "Use mesh UVs to sample a texture. Set shader parameters in the Inspector, or key them on the material in an animation. Choose a canvas_item shader for a flat Control or Sprite2D."
+          ],
+          "instruction": "In the inherited scene select a `MeshInstance3D` and assign a new `ShaderMaterial` to Material Override. Create a spatial shader and give the `cloth` sampler the fabric texture.",
+          "format": "steps"
+        },
+        {
+          "title": "Move the camera through a doorway",
+          "code": "regions = {\"Hall\": \"res://hall.tscn\", \"Kitchen\": \"res://kitchen.tscn\"}\nviews = {\"hall\": {\"camera\": \"HallCam\", \"region\": \"Hall\", \"preload\": [\"Kitchen\"]}}\nportals = [{\"a\": \"Hall\", \"b\": \"Kitchen\", \"box\": AABB(2, 0, 0, 0.2, 2.4, 1.6), \"gate\": \"Hinge\"}]\nroutes = {\"walk\": [\"Hall\", \"Kitchen\"]}",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "Enter the dictionaries on the rig. Supply `bounds` as a world-space AABB per region for tracking shots. The opening connects two visible regions when the hinge leaves its local identity transform. A `door` entry can name the region holding the door itself. Give each doorway its own portal, even if two doors connect the same rooms. Each opening can reveal a different room beyond the kitchen.",
+            "Animate camera transforms and their `current` properties in the `walk` clip. List the regions or camera paths to prepare under `routes`. Use an empty array for a single-room cinematic. A view command hands control back to the selected camera.",
+            "Connect mounted geometry in `region_loaded(key, instance)`. For a resource tied to a camera, enter its path in `view_resources` and request it with `stream.fetch(view_resources[key])`. This includes it in view preloads and selected exports.",
+            "The current room and visible open connections load as needed. Godot culls individual meshes. Story prediction can prepare two upcoming region sets within its lookahead. A cold load or an unexpected branch keeps the outgoing view visible until the next one is ready."
+          ],
+          "instruction": "Give a `WorldStage` rig a `Hall` and a `Kitchen`. Both room scenes must share an origin. This example assumes a door hinge called `Hinge` on the rig.",
+          "format": "steps"
+        }
+      ]
+    },
+    "camera": {
+      "title": "Change the shot",
+      "goal": "Cut between saved cameras, then let the reader turn one of them. A new shot and a fresh entrance have different effects on the foreground.",
+      "tip": "I can see the balloon! Can you get close enough to peek in the basket?",
+      "notes": [],
+      "examples": [
+        {
+          "title": "Keep the guide in the picture",
+          "before": "",
+          "code": "scene3d field hill\nshow dot scout at left\n\"Which balloon shall we try?\"\n%cut%\n\"Here’s a closer look.\"",
+          "inputs": {
+            "cut": [
+              "camera3d basket",
+              "camera3d takeoff",
+              "scene3d field basket"
+            ]
+          },
+          "hint": "Advance once. Compare `camera3d basket` and `scene3d field basket`.",
+          "note": "Both commands reach the same basket. Only `camera3d` keeps the foreground on master. It also keeps the current world, animation state and temporary layout. Append `with dissolve` to soften the cut.",
+          "instruction": "Place Dot in front of the balloon field. The camera names belong to this world. A camera cut needs an active world and a view registered in it.",
+          "terms": [
+            [
+              "camera3d VIEW [with TRANSITION]",
+              "Switch to a saved shot in the current set."
+            ]
+          ],
+          "inspect": "world",
+          "seek": {
+            "cut": [
+              0
+            ]
+          },
+          "framing": "prop"
+        },
+        {
+          "title": "Find the two cottages",
+          "before": "",
+          "code": "parallax on yaw=%yaw% pitch=%pitch%\nscene3d mill path\n\"Who lives beside the mill?\"",
+          "inputs": {
+            "yaw": [
+              "36",
+              "12",
+              "0"
+            ],
+            "pitch": [
+              "0",
+              "16"
+            ]
+          },
+          "hint": "Move to a side edge and hold. Return to the center. Enable pitch to look up or down.",
+          "note": "A 36° sweep turns up to 18° each way. Zero locks that axis. At a yaw of 360° a held edge keeps turning. Height uses a separate sweep up to 180°. The standalone command also works before the first scene and survives a trip through 2D.",
+          "instruction": "Start with a level camera. Keep the pointer inside the picture. Only the outer tenth of each side responds at the default edge setting.",
+          "terms": [
+            [
+              "parallax on [yaw=N] [pitch=N] [edge=N] [speed=N]",
+              "Change shared settings. Unspecified numbers keep their previous values."
+            ],
+            [
+              "parallax off",
+              "Center the camera and remember the numbers for a later `parallax on`."
+            ],
+            [
+              "parallax default",
+              "Drop scene and story overrides and use the project settings."
+            ]
+          ],
+          "inspect": "world"
+        },
+        {
+          "title": "Bring the sailboats into view",
+          "before": "",
+          "code": "scene3d coast pier\ninvoke world3d.parallax(32, 8, edge=%edge%, speed=%speed%)\n\"Two boats are coming home.\"",
+          "inputs": {
+            "edge": [
+              "0.2",
+              "0.6",
+              "1.0"
+            ],
+            "speed": [
+              "45",
+              "12",
+              "90"
+            ]
+          },
+          "hint": "Hold the pointer halfway from the center to the edge. Change `edge` to `1.0` and try the same spot.",
+          "note": "The edge fraction measures each half of the frame from the outside in. With `1.0` even a small displacement moves the camera. Speed changes how quickly it reaches the target angle. It must be positive.",
+          "instruction": "Change the active set only. The first two arguments are the horizontal and vertical sweeps in degrees. They last through a camera cut. A new `scene3d` applies the shared settings again.",
+          "terms": [
+            [
+              "world3d.parallax(yaw, pitch, edge=0.2, speed=45)",
+              "Set horizontal sweep 0–360°, vertical sweep 0–180°, edge above 0 up to 1, and speed in degrees per second on the active set."
+            ]
+          ],
+          "inspect": "world"
+        },
+        {
+          "title": "Keep one entrance still",
+          "code": "parallax on yaw=24 pitch=8\nscene3d field hill parallax off\ncamera3d basket\n\"The balloon is still.\"\nscene3d field takeoff\n\"Look around again.\"\nparallax off\n\"Back to the center.\"\nparallax default",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "The entrance sets a local override. Even after cutting to the basket the reader cannot turn. The next entrance restores 24° and 8°. For a smaller local sweep use `scene3d field hill parallax on yaw=10 with dissolve`.",
+            "A standalone command during a scene replaces its local override. Save, load and rollback preserve the active and shared settings. A cinematic controls its own camera.",
+            "A rig with a frustum camera behind a clipped wall can add `inset` to the view to move it forward in scene units during wide turns."
+          ],
+          "instruction": "In GameConfig open `3D Parallax`. Enabled starts off. When enabled the defaults are yaw 6°, pitch 3°, edge 0.2 and speed 45°/s. With the project switch off a custom rig can supply its own starting values.",
+          "format": "steps",
+          "terms": [
+            [
+              "scene3d WORLD VIEW parallax on|off",
+              "Override the shared numbers for this entrance. Place a transition after the options."
+            ]
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "title": "Remember where things go",
+      "goal": "Store a named arrangement of objects in a Godot world. Decide whether it lasts for one visit or for the rest of the story.",
+      "tip": "I built a bridge for my ball. If we go out and come back, will it still be there?",
+      "notes": [
+        [
+          "Save the arrangement",
+          "Open `VNCCS Connector → Scenes` and choose a registered world. Start with `New Draft` or load an existing arrangement in `Layout`. Move a mesh, change visibility or add a prop. Choose `Save As…`. Use an ASCII letter or underscore first, followed by letters, digits or underscores. To update it later, load the named layout and choose `Save`. Build the game after saving."
+        ],
+        [
+          "What reaches the reader",
+          "The saved object changes belong to that world. The original scene stays intact. The editor’s camera, mannequins, reference images and CG prompt stay in the workspace. Keep mesh paths stable. Moving a group in Scenes saves the placement of each member. A copy needs its source region loaded when it is created."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Build a bridge or a tower",
+          "before": "",
+          "code": "scene3d playroom desk\n\"Four blocks, a board and a ball.\"\ninvoke world3d.layout(%name%)\n\"Look at the blocks.\"\ncamera3d side\n\"Here’s the side view.\"\nscene3d playroom desk\n\"Back in the playroom.\"",
+          "inputs": {
+            "name": [
+              "\"bridge\"",
+              "\"tower\"",
+              "\"\""
+            ]
+          },
+          "hint": "Advance to build. Change the name, then advance twice to see how long the layout lasts.",
+          "note": "The bridge moves the cubes and raises the board. The tower stacks the cubes and hides the board. An empty name uses the original arrangement. In all three cases the side shot keeps the selection. The next entrance ends it.",
+          "instruction": "The playroom has two layouts saved in the catalog. Select one after entering the world. A name saved for another world cannot be used here.",
+          "terms": [
+            [
+              "world3d.layout(name, scope=\"scene\")",
+              "Select a saved layout by name or use `\"\"` for the original. An active 3D scene is required."
+            ]
+          ],
+          "inspect": "world",
+          "seek": {
+            "name": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Reopen the fairground",
+          "before": "",
+          "code": "scene3d fair gate\ninvoke world3d.layout(\"open\", scope=%scope%)\n\"The gates slide apart.\"\nscene bg bridge\n\"We take a little walk.\"\nscene3d fair gate\n\"Did the gates stay open?\"\ninvoke world3d.layout(\"\", scope=\"story\")\n\"Closing time.\"",
+          "inputs": {
+            "scope": [
+              "\"story\"",
+              "\"scene\""
+            ]
+          },
+          "hint": "Advance twice to return. Change the scope on the return shot to compare.",
+          "note": "With `\"story\"` the open gate and three balloons come back. With `\"scene\"` the visit ends on the bridge, so the gate closes. The final call clears any remembered selection for this world. Save, load and rollback keep both active and remembered layouts.",
+          "instruction": "Keep the layout name the same. Only its lifetime changes. Look at the gate after a trip through a 2D background.",
+          "terms": [
+            [
+              "scope=\"story\"",
+              "Remember the choice separately for this world until replaced or cleared."
+            ]
+          ],
+          "inspect": "world",
+          "seek": {
+            "scope": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "Cover a remembered layout for one visit",
+          "code": "scene3d library front\ninvoke world3d.layout(\"exam\", scope=\"story\")\n\"Rows of desks.\"\ninvoke world3d.layout(\"\")\n\"A circle for reading.\"\nscene3d library front\n\"The desks are back in rows.\"",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "The empty name has default scene scope. It restores the base meshes for the current visit while preserving `exam` in memory.",
+            "Use `invoke world3d.layout(\"\", scope=\"story\")` to remove the remembered layout as well. When an animation also moves a mesh it can keep driving the transform after a selection."
+          ],
+          "instruction": "A temporary arrangement can hide a long-term one. In this library `exam` puts desks in rows. The original scene has a reading circle.",
+          "format": "steps"
+        }
+      ]
+    },
+    "environment": {
+      "title": "Put a scene behind the cast",
+      "goal": "Give the story a native Godot scene with its own processing. It can keep snow falling behind a character or let the player touch an object while reading.",
+      "tip": "I found a star! Tap it right in the middle. Can you make it shine without turning the page?",
+      "notes": [
+        [
+          "Register the file",
+          "Save a `.tscn` and add its PackedScene under a nonempty key in `GameConfig.environment_scenes`. Use that exact key in a live `invoke`. A `Control` root mounts directly with its authored transparency. Other roots receive an isolated SubViewport with their own 2D or 3D world and cameras. A world environment keeps its opaque sky. A world mounted as an actor uses transparency."
+        ],
+        [
+          "What can cover it",
+          "The environment sits behind story layers. An opaque story image can hide it while its nodes keep processing. The built-in GUI backdrop hides when a world or environment is active or the player is embedded. Set `view_paths.stage_backdrop` relative to the UI root to choose the fallback node."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Leave the weather running",
+          "before": "",
+          "code": "invoke stage.environment(%weather%)\nshow dot wave at right\n\"See you after school!\"\nhide dot\n\"The wind keeps blowing.\"\ninvoke stage.environment(None)\nscene bg school\n\"Back inside.\"",
+          "inputs": {
+            "weather": [
+              "\"snowfall\"",
+              "\"leaves\""
+            ]
+          },
+          "hint": "Switch the scene key and watch what falls. Advance once to hide Dot.",
+          "note": "Hiding the actor leaves the weather in motion. The second advance explicitly unmounts the environment with `None` and shows the classroom. A regular `scene` change alone leaves the environment mounted. Frame animations in that environment keep their own clock across scene changes and pause with the stage.",
+          "instruction": "Both files have a `Control` root. Each draws a different landscape and moves its own particles. The story only needs to choose a registered file.",
+          "terms": [
+            [
+              "stage.environment(name, interactive=False)",
+              "Mount the registered scene behind the story. Pass `None` to remove it. Use a Boolean for `interactive`."
+            ]
+          ],
+          "inspect": "environment"
+        },
+        {
+          "title": "Let a star catch a click",
+          "before": "",
+          "code": "invoke stage.environment(\"sky\", interactive=%input%)\nshow dot lantern at left\n\"Can we light that star?\"\ninvoke stage.environment(None)\nscene bg woods\n\"Time to head home.\"",
+          "inputs": {
+            "input": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Click the big star. Then try `False` and click it again.",
+          "note": "With `True` the world handles the star press, changes its light and leaves the same line on screen. A click beside the star continues the story. With `False` a click on the star also continues. The handler belongs to the scene itself.",
+          "instruction": "The sky has a `Node2D` root. Its input handler consumes only a press inside the star. The flag lets otherwise unhandled events reach this isolated world.",
+          "terms": [
+            [
+              "interactive=True",
+              "Forward input to the isolated scene after native GUI handling. Ordinary Control input and global Input polling follow their own Godot rules."
+            ]
+          ],
+          "inspect": "environment",
+          "framing": "prop"
+        },
+        {
+          "title": "Write the hotspot in Godot",
+          "code": "extends Node2D\n\nvar lit := false\n\nfunc _input(event: InputEvent) -> void:\n    if event is InputEventMouseButton and event.pressed:\n        if event.button_index != MOUSE_BUTTON_LEFT:\n            return\n        if event.position.distance_to($Star.position) <= 108:\n            lit = not lit\n            $Star.modulate = Color.WHITE if lit else Color(\"8598af\")\n            get_viewport().set_input_as_handled()",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "The test uses viewport pixels with an untransformed parent and no camera movement. Consuming the hit prevents one press from also dismissing the line. Without a hit, leave the event alone.",
+            "Menus and dialogue controls get priority. Menu and rollback actions stay with the novel. Opening a menu suspends forwarding while the world keeps processing.",
+            "A captured drag gets its release even outside the world. Opening a menu or turning forwarding off sends a canceled release so the object can let go."
+          ],
+          "instruction": "For the same interaction create a `Node2D` with a `Sprite2D` child named `Star` at (704, 218) on a 1024 × 614 canvas. Put the origin at the upper left. Give the star a texture and a pale starting tint. Attach this script to the root.",
+          "format": "steps"
+        },
+        {
+          "title": "Keep an existing game on screen",
+          "code": "Level (Node2D)\n    Camera2D\n    Player\n    CanvasLayer\n        Story player",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "The implicit initial black surface is transparent in embedded mode. An explicit `scene black` still covers the game.",
+            "Use a `StorySession` to suspend the host, disable selected gameplay input or hide the host HUD independently. Keep a camera you want the reader to control outside Input Roots."
+          ],
+          "instruction": "For an encounter in a running platform game leave the environment unset. Add the embedded story player under a CanvasLayer so the game keeps its existing camera.",
+          "format": "steps"
+        }
+      ]
+    }
+  }
+}

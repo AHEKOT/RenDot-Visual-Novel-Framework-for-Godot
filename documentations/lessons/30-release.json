@@ -1,0 +1,609 @@
+{
+  "id": "release",
+  "name": "Testing and release",
+  "icon": "flag",
+  "pages": {
+    "start": {
+      "title": "Start at a precise point",
+      "goal": "In a debug build pass --rendot-debug=res://debug/chapter.json after Godot’s -- separator. Select exactly one target in the request.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Debug target",
+          "code": "{\n    \"label\": \"chapter_two\",\n    \"variables\": {\"trust\": 4}\n}",
+          "inputs": {},
+          "terms": [
+            [
+              "Debug target",
+              "Choose how to reach a wait. A direct start does not reconstruct skipped instructions."
+            ]
+          ],
+          "rows": [
+            [
+              "label",
+              "Bind args and kwargs on entry."
+            ],
+            [
+              "file and line",
+              "Use the first exact compiled match."
+            ],
+            [
+              "instruction",
+              "Use the instruction ID."
+            ],
+            [
+              "screen",
+              "Supply named arguments for the screen."
+            ]
+          ],
+          "note": "Save this file as res://debug/chapter.json. The label starts with trust set to 4. A branch testing `trust >= 5` stays closed. Change the value to 5 and relaunch to test the other path."
+        },
+        {
+          "kind": "guide",
+          "title": "RENDOT_USER_DIR",
+          "code": "RENDOT_USER_DIR",
+          "inputs": {},
+          "terms": [
+            [
+              "RENDOT_USER_DIR",
+              "Use an isolated directory for a fresh test profile."
+            ]
+          ],
+          "rows": [
+            [
+              "Empty directory",
+              "Begin with no saved progress."
+            ],
+            [
+              "Same directory",
+              "Retain the earlier test profile."
+            ]
+          ]
+        }
+      ]
+    },
+    "director": {
+      "title": "Preview changes with Director",
+      "goal": "Use Director to try a stage command while the story is waiting on a line of dialogue. These two examples run the commands that Director produces. You can try them here without editing your project.",
+      "tip": "I hid, and the pond was still there! Can you change the last line so the pond goes away too?",
+      "notes": [
+        [
+          "D or Close",
+          "Leave Director and return to the same point in the dialogue. Closing the panel does not write to the script."
+        ],
+        [
+          "Insert Commands into Script",
+          "In an editor run, check the command list and insert it before the current line in the .rds file. Rebuild before inserting another group. If the file has changed since the last build, Director leaves it untouched."
+        ],
+        [
+          "director_readonly",
+          "This flag is false during an editor run and true in an exported game. Use it to check whether insertion is available."
+        ],
+        [
+          "director.scene_tags",
+          "Use [\"bg\"] to offer background images under Scene. With no tag settings, all three commands are available."
+        ],
+        [
+          "director.show_tags",
+          "An empty list admits every non-scene tag. Hide lists the non-scene tags currently on stage."
+        ],
+        [
+          "director.tag_blacklist",
+          "The defaults exclude black, text, vtext and side. Tags beginning with an underscore stay hidden."
+        ],
+        [
+          "director.blacklist_prefixed_tags",
+          "If guide exists, guide_arm normally stays hidden. List it explicitly or set this flag to False."
+        ],
+        [
+          "Imported Director scripts",
+          "If a startup block copies a .rpym template to a matching .rpy, the importer uses the template when the copy is missing or identical. When they differ, choose the version to keep and edit the resulting .rds in Godot."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Change the last command",
+          "code": "scene bg pond\nshow dot happy at left\n%command%",
+          "inputs": {
+            "command": [
+              "show pip at right",
+              "hide dot",
+              "scene bg garden"
+            ]
+          },
+          "hint": "Watch the background and Dot when you change line 3.",
+          "terms": [
+            [
+              "Director",
+              "Preview the effect of a stage command at a dialogue wait."
+            ]
+          ],
+          "after": "\npause",
+          "instruction": "Add `default _director_enable = True` above your labels in a development script. Start the game and press `D` during dialogue. Choose a registered image or image asset, then use `Scene`, `Show` or `Hide`.\n\nIn the example, the first two lines set up Dot by the pond. Replace the third line and watch which parts of that picture survive.",
+          "explain": [
+            [
+              "`show pip at right`",
+              "Add Pip beside Dot. Both actors and the pond remain visible."
+            ],
+            [
+              "`hide dot`",
+              "Remove the actor with the tag dot, including the happy attribute. The pond remains."
+            ],
+            [
+              "`scene bg garden`",
+              "Clear the layer and place the garden on it. Dot disappears too."
+            ]
+          ]
+        },
+        {
+          "title": "Place a second actor",
+          "code": "scene bg pond\nshow dot happy at left\nshow pip at %place%",
+          "inputs": {
+            "place": [
+              "center",
+              "right",
+              "left"
+            ]
+          },
+          "hint": "Move Pip to the right to give Dot some space.",
+          "terms": [
+            [
+              "Show",
+              "Use the selected placement when adding a picture."
+            ],
+            [
+              "Close",
+              "Press D or use Close to return to dialogue."
+            ],
+            [
+              "Insert Commands into Script",
+              "Insert the displayed commands immediately before the current line in an editor run."
+            ]
+          ],
+          "after": "\npause",
+          "instruction": "Select Pip in Director and choose a placement for `Show`. Here, change only the word after `at`. With `left`, the two drawings overlap. With `right`, the characters stand apart.",
+          "note": "When the placement looks right, keep the line `show pip at right`. Press `D` again or use `Close` to return to the story. Use `Insert Commands into Script` first if you want to save the change.\n\nTo limit the placement menu, put `define director.transforms = [\"left\", \"right\"]` above the labels. The list accepts built-in placements and named transforms with no required arguments. An empty list omits `at`."
+        }
+      ]
+    },
+    "live": {
+      "title": "Edit the line being played",
+      "goal": "Run the project, stop on a line and open Live Script. After a short pause the dock saves the edit and compiles a new revision.",
+      "tip": "If the file changed on disk or another Script tab has unsaved changes, saving pauses. Stopping the game keeps your draft open. If you close the editor or disable the plugin before resolving the conflict, check the output for the recovery file under `.godot/rendot-draft-*`. Compare it with the saved script before copying your edits back.",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Edit current dialogue",
+          "code": "label start:\n    \"The key is blue.\"\n    \"Open the blue door.\"\n    return",
+          "inputs": {},
+          "terms": [
+            [
+              "Edit current dialogue",
+              "Watch the active line as you change its source."
+            ]
+          ],
+          "rows": [
+            [
+              "Valid edit",
+              "The source text appears during the run. Editing punctuation keeps the current speaker name and any values already drawn for the same substitutions."
+            ],
+            [
+              "Syntax error",
+              "Keep the previous successful revision and fix the diagnostic."
+            ]
+          ],
+          "note": "Play to the first line. In the Live Script dock change blue to red on that line and wait for compilation. The visible line updates. Advance and observe that the second line still says blue."
+        },
+        {
+          "kind": "guide",
+          "title": "Change structure",
+          "code": "Change structure",
+          "inputs": {},
+          "terms": [
+            [
+              "Change structure",
+              "Different edits take effect at different boundaries."
+            ]
+          ],
+          "rows": [
+            [
+              "Later statement",
+              "Read the new code as you advance."
+            ],
+            [
+              "Nested context or replay",
+              "The dock saves the edit. Return to the parent story before the running game applies it."
+            ],
+            [
+              "Initialization",
+              "Restart the story."
+            ]
+          ]
+        }
+      ]
+    },
+    "checks": {
+      "title": "Choose a check",
+      "goal": "Find out whether a problem belongs to compilation, runtime decisions or the rendered frame.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Build report",
+          "code": "label start:\n    jump gardne\n\nlabel garden:\n    \"Found it!\"\n    return",
+          "inputs": {},
+          "terms": [
+            [
+              "Build report",
+              "Read the first diagnostic with a file and line."
+            ]
+          ],
+          "rows": [
+            [
+              "Error",
+              "Resolve the blocker before Play."
+            ],
+            [
+              "Warning",
+              "Inspect the affected feature or optional dependency."
+            ]
+          ],
+          "note": "This deliberately misspelled jump illustrates a build diagnostic. Compare the target with the declared label, change gardne to garden and build again. Play from start to confirm you arrive at the new line."
+        },
+        {
+          "kind": "guide",
+          "title": "Story check",
+          "code": "Story check",
+          "inputs": {},
+          "terms": [
+            [
+              "Story check",
+              "Compare program coverage with the visual result."
+            ]
+          ],
+          "rows": [
+            [
+              "Headless",
+              "Trace branches and values. With `_dismiss_pause` set to `False`, a timed pause follows the timeout path. A hard pause with `predict=True` can still finish when image loading completes."
+            ],
+            [
+              "Rendered",
+              "Check text bounds, artwork and input."
+            ]
+          ]
+        }
+      ]
+    },
+    "cli": {
+      "title": "Build from the command line",
+      "goal": "Run one of these commands from the Godot project root. The separator `--` marks the start of arguments for the project tool. The paths and titles below are examples.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "--action create --title \"Pond\" --root res://game",
+          "code": "godot --headless --path . --script res://tools/native_project.gd -- --action create --title \"Pond\" --root res://game",
+          "inputs": {},
+          "terms": [
+            [
+              "--action create --title \"Pond\" --root res://game",
+              "Start in an empty Godot project with the add-on and tool installed."
+            ]
+          ],
+          "rows": [
+            [
+              "Free root",
+              "Create the game and register it."
+            ],
+            [
+              "Occupied root",
+              "Use a separate project."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "--action import --source /work/Pond/game --title \"Pond\" --root res://game",
+          "code": "godot --headless --path . --script res://tools/native_project.gd -- --action import --source /work/Pond/game --title \"Pond\" --root res://game",
+          "inputs": {},
+          "terms": [
+            [
+              "--action import --source /work/Pond/game --title \"Pond\" --root res://game",
+              "Pass a readable source and a fresh destination."
+            ]
+          ],
+          "rows": [
+            [
+              "success true",
+              "The operation completed."
+            ],
+            [
+              "runnable false",
+              "Review outstanding blockers."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "--action build --root res://game --output res://build-result.json",
+          "code": "godot --headless --path . --script res://tools/native_project.gd -- --action build --root res://game --output res://build-result.json",
+          "inputs": {},
+          "terms": [
+            [
+              "--action build --root res://game --output res://build-result.json",
+              "Write a machine-readable result."
+            ]
+          ],
+          "rows": [
+            [
+              "0",
+              "Completed successfully."
+            ],
+            [
+              "1",
+              "Argument, output or operation failure."
+            ],
+            [
+              "2",
+              "Build completed with blockers."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "--action clean-build --root res://game",
+          "code": "godot --headless --path . --script res://tools/native_project.gd -- --action clean-build --root res://game",
+          "inputs": {},
+          "terms": [
+            [
+              "--action clean-build --root res://game",
+              "Close running instances first. This action can remove obsolete compiled modules."
+            ]
+          ],
+          "rows": [
+            [
+              "Successful build",
+              "Remove obsolete modules."
+            ],
+            [
+              "Failed build",
+              "Resolve diagnostics first."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "ProjectService.run",
+          "code": "godot --headless --path . --script res://tools/native_project.gd -- ProjectService.run(request)",
+          "inputs": {},
+          "terms": [
+            [
+              "ProjectService.run(request)",
+              "Use the native service directly from a tool."
+            ]
+          ],
+          "rows": [
+            [
+              "Create",
+              "Receive the configuration path."
+            ],
+            [
+              "Build",
+              "Inspect the result dictionary."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "ProjectModel.register_game",
+          "code": "godot --headless --path . --script res://tools/native_project.gd -- ProjectModel.register_game",
+          "inputs": {},
+          "terms": [
+            [
+              "ProjectModel.register_game",
+              "Register the returned configuration when calling the service directly."
+            ]
+          ],
+          "rows": [
+            [
+              "CLI",
+              "Registration is automatic on create or import."
+            ],
+            [
+              "Direct caller",
+              "Register the returned game configuration."
+            ]
+          ]
+        }
+      ]
+    },
+    "export": {
+      "title": "Export from Godot",
+      "goal": "Install matching export templates and choose a platform in Project → Export. RenDot builds the registered game from the current native files.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Export preset",
+          "code": "Export preset",
+          "inputs": {},
+          "terms": [
+            [
+              "Export preset",
+              "Select the resource scope before packaging."
+            ]
+          ],
+          "rows": [
+            [
+              "All resources",
+              "Inspect the included project data."
+            ],
+            [
+              "Selected resources",
+              "Declare computed dependencies and verify the result."
+            ]
+          ],
+          "note": "Export to a clean folder and launch the build with the editor closed. Reach a line that uses a background and a voice clip. Missing media here often indicates a file that the preset did not include."
+        },
+        {
+          "kind": "guide",
+          "title": "story_media",
+          "code": "story_media",
+          "inputs": {},
+          "terms": [
+            [
+              "story_media",
+              "Supply aliases or paths for assets reached by computed commands."
+            ]
+          ],
+          "note": "Build follows literal stage and audio references, masks in `ImageDissolve` and `AlphaDissolve`, dialogue side portraits, inline images such as `{image=seal}` and registered CG Gallery images, including entries found by Auto Import Folder. List additional assets under the script path relative to Source Root. Enable Story Media Complete only once every computed choice is covered. Otherwise selected exports keep the full asset folder.",
+          "rows": [
+            [
+              "Literal reference",
+              "Build can see the name, including a mask inside a layer map. Run the exported scene and check that the mask shapes the transition.",
+              "invoke stage.queue_transition({\"master\": ImageDissolve(\"images/mask.png\", 1.0)})"
+            ],
+            [
+              "Computed choice",
+              "List the possible files for that script."
+            ]
+          ]
+        }
+      ]
+    },
+    "publish": {
+      "title": "Try the packaged game",
+      "goal": "Use the exported build on a target device. Start with a fresh profile before checking an upgrade.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Fresh install",
+          "code": "Fresh install",
+          "inputs": {},
+          "terms": [
+            [
+              "Fresh install",
+              "Try the first route without editor defaults."
+            ]
+          ],
+          "rows": [
+            [
+              "Start",
+              "Verify the first line and audio."
+            ],
+            [
+              "Choice",
+              "Reach both destinations on separate runs."
+            ]
+          ],
+          "note": "On a fresh profile choose the left path and save at the first line after the choice. Restart, load the slot and verify the same background, speaker and next line. Repeat with the right path."
+        },
+        {
+          "kind": "guide",
+          "title": "Returning player",
+          "code": "Returning player",
+          "inputs": {},
+          "terms": [
+            [
+              "Returning player",
+              "Use a separate copy of a compatible profile."
+            ]
+          ],
+          "rows": [
+            [
+              "Load",
+              "Check the restored scene and sound."
+            ],
+            [
+              "New game",
+              "Check that only intended progress survives."
+            ]
+          ]
+        }
+      ]
+    },
+    "help": {
+      "title": "Find the first broken link",
+      "goal": "Start with what the player can observe, then inspect the closest editable source.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "The screen is blank",
+          "code": "The screen is blank",
+          "inputs": {},
+          "terms": [
+            [
+              "The screen is blank",
+              "Separate startup from presentation."
+            ]
+          ],
+          "rows": [
+            [
+              "No first wait",
+              "Read build/report.json and check the entry label."
+            ],
+            [
+              "Wait present",
+              "Check the routed module and its visibility."
+            ]
+          ],
+          "note": "If the first sentence plays over a blank scene, the story has started. Check the background registration and the first scene statement. If no dialogue appears either, inspect the start label and the first build diagnostic."
+        },
+        {
+          "kind": "guide",
+          "title": "The picture is missing",
+          "code": "The picture is missing",
+          "inputs": {},
+          "terms": [
+            [
+              "The picture is missing",
+              "Check the exact name and the selected export preset."
+            ]
+          ],
+          "rows": [
+            [
+              "In editor too",
+              "Inspect the alias and file."
+            ],
+            [
+              "Only in export",
+              "Check computed media dependencies."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "A button ignores clicks",
+          "code": "A button ignores clicks",
+          "inputs": {},
+          "terms": [
+            [
+              "A button ignores clicks",
+              "Trace the event through the visible Controls."
+            ]
+          ],
+          "rows": [
+            [
+              "Covered",
+              "Set decorative overlays to Ignore."
+            ],
+            [
+              "Disabled",
+              "Read Enabled Expression and its inputs."
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

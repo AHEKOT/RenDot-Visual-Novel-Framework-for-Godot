@@ -1,0 +1,1806 @@
+{
+  "id": "flow",
+  "name": "Choices and story flow",
+  "icon": "flag",
+  "pages": {
+    "menu": {
+      "title": "Write two answers",
+      "goal": "Dot can sketch the flowers or the fence. A menu lets the reader decide what she draws. Use a shared last line to bring the two paths back together.",
+      "tip": "If you put the book on the roof, how will I reach it?",
+      "notes": [],
+      "examples": [
+        {
+          "title": "Read the indentation as a map",
+          "code": "menu:\n    \"%one%\":\n        dot \"%a%\"\n    \"%two%\":\n        dot \"%b%\"\ndot \"Want to see my picture?\"",
+          "inputs": {
+            "one": "Draw the flowers",
+            "two": "Draw the fence",
+            "a": "Three little petals left!",
+            "b": "I’ll start with the gate."
+          },
+          "hint": "Edit an answer to take its branch.",
+          "before": "scene garden\nshow dot sketch at left\n",
+          "short": "Choice blocks",
+          "instruction": "Both button captions end with a colon and sit one level inside `menu:`. Go one level deeper for each reply. Move the last sentence back to the level of `menu:` to run it after either branch.",
+          "terms": [
+            [
+              "menu:",
+              "Start a choice. Indent the captions beneath the menu and the consequences beneath each caption.",
+              "menu choice branch buttons"
+            ],
+            [
+              "\"Draw the flowers\":",
+              "Offer the quoted text as a button. The colon introduces the block to run if the reader selects it.",
+              "caption option choice"
+            ],
+            [
+              "dot \"…\"",
+              "Write the reply in the selected branch. It waits for an advance like any other dialogue line.",
+              "reply dialogue branch"
+            ]
+          ],
+          "note": "Take one branch and advance. Replay, choose the other and advance again. Both paths reach Dot’s invitation. A branch that jumps to another label or returns leaves this sequence instead.",
+          "explain": [
+            [
+              "The button is missing",
+              "Check that both captions start in the same column and end with a colon. A plain quoted line before the options can become the menu’s prompt."
+            ],
+            [
+              "The wrong reply appears",
+              "Trace the reply back to the nearest caption one level to its left. The script uses indentation to associate them, even after you rename a button."
+            ]
+          ]
+        },
+        {
+          "title": "Ask a question with the buttons",
+          "code": "menu lunch:\n    \"%question%\"\n    \"A bun\":\n        dot \"The twisty one!\"\n    \"A tart\":\n        dot \"Mine has a strawberry!\"",
+          "inputs": {
+            "question": "What’s for lunch?"
+          },
+          "instruction": "Add one sentence at the start of the menu, inside the block. Leave off its colon. This caption stays with the choices and needs no extra click.",
+          "hint": "Edit the question above the two buttons. Choose either pastry.",
+          "note": "The optional name `lunch` gives this menu a label. Use `jump lunch` to return to the question. A name starting with a dot belongs to the surrounding global label. Include at least one choice with a branch.",
+          "terms": [
+            [
+              "menu lunch:",
+              "Give the menu a jump target.",
+              "named menu label caption"
+            ]
+          ],
+          "before": "scene bakery\nshow dot giggle at left\n"
+        }
+      ]
+    },
+    "conditions": {
+      "title": "Choose a path with if",
+      "goal": "A reader chooses from a menu. A condition lets the story choose using something it already knows. Here the weather determines where Dot can draw without getting her paper wet.",
+      "tip": "When it rains, I draw indoors. My blue paint runs away in the rain.",
+      "notes": [],
+      "examples": [
+        {
+          "title": "Set the scene from a fact",
+          "code": "set raining = %wet%\nif raining:\n    scene library\nelse:\n    scene garden\nshow dot happy\ndot \"%line%\"",
+          "inputs": {
+            "wet": [
+              "False",
+              "True"
+            ],
+            "line": "My paper will stay dry here."
+          },
+          "hint": "True takes the first branch. False takes the second.",
+          "short": "If and else",
+          "instruction": "Start with a yes-or-no value. `set raining = True` records that it is raining. `False` records that it is dry. These are Boolean values, so write them without quotation marks. A quoted word would be text.\n\nWhen the story reaches `if raining:`, it tests the current value. On a rainy day it runs the first indented block and picks the library. The `else:` block supplies the alternative for a dry day.",
+          "terms": [
+            [
+              "set raining = True",
+              "Store a Boolean flag for a later test.",
+              "set boolean true",
+              {
+                "wet": "True"
+              }
+            ],
+            [
+              "if raining:",
+              "Run the indented block when the condition is true.",
+              "if condition then",
+              {
+                "wet": "True"
+              }
+            ],
+            [
+              "else:",
+              "Run the alternative when the test fails. Align this keyword with the matching if.",
+              "else false",
+              {
+                "wet": "False"
+              }
+            ],
+            [
+              "scene library",
+              "Set the library background on the rainy path.",
+              "scene background",
+              {
+                "wet": "True"
+              }
+            ],
+            [
+              "scene garden",
+              "Set the garden background on the dry path.",
+              "scene background",
+              {
+                "wet": "False"
+              }
+            ],
+            [
+              "show dot happy",
+              "Place Dot on the chosen background after the branches meet.",
+              "show sprite"
+            ]
+          ],
+          "note": "Follow the indentation down to `show dot happy`. At that point the two paths have joined. Switch the weather and compare the background, Dot’s expression and her sentence. Only the location changes because the last two statements run on either path."
+        },
+        {
+          "title": "Leave the stage alone on one path",
+          "code": "if %leave%:\n    hide dot\nelse:\n    pass\n\"%line%\"",
+          "inputs": {
+            "leave": [
+              "True",
+              "False"
+            ],
+            "line": "The bell rings."
+          },
+          "hint": "Pass leaves the scene unchanged. Both branches lead to the same narration.",
+          "before": "scene school\nshow dot bell at left\n",
+          "short": "An empty branch",
+          "instruction": "Now the scene already contains Dot. A bell rings whether she leaves or stays. On one path `hide dot` removes her sprite. On the other, everything should stay as it is.\n\nA branch introduced by a colon needs a statement. Write `pass` to mark an intentionally empty branch. It has no visible effect and completes immediately.",
+          "terms": [
+            [
+              "hide dot",
+              "Remove the sprite with the tag dot while leaving the background in place.",
+              "hide sprite",
+              {
+                "leave": "True"
+              }
+            ],
+            [
+              "pass",
+              "Supply an empty action inside a required block. It changes no values and creates no reading turn.",
+              "empty statement no operation",
+              {
+                "leave": "False"
+              }
+            ]
+          ],
+          "note": "Set the test to `False`. Dot stays in the classroom while the narrator reports the bell. With `True` she has gone by the time the same sentence appears. If the alternative will always be empty, you can also leave out the entire `else` block. Keep `pass` when you want to mark space for a future action."
+        },
+        {
+          "title": "Check a second condition",
+          "code": "set hour = %hour%\nif hour < 12:\n    scene lavender\nelif hour < 18:\n    scene sunflowers\nelse:\n    scene sunset\nshow dot scout at left\ndot \"It’s [hour] o’clock.\"",
+          "inputs": {
+            "hour": [
+              "9",
+              "12",
+              "18"
+            ]
+          },
+          "hint": "Only the first matching branch runs.",
+          "terms": [
+            [
+              "elif",
+              "Check this condition only if all the earlier tests failed."
+            ],
+            [
+              "else",
+              "Use this final path when no earlier test succeeds."
+            ]
+          ],
+          "instruction": "Try 9, 12 and 18. The first test accepts times before noon. The `elif` is only checked when it is already noon or later. At 18 both tests have failed.",
+          "note": "The scenery follows the time of day. The last two statements sit outside the branches, so Dot appears once in whichever landscape the tests chose."
+        },
+        {
+          "title": "Repeat until the pot has enough water",
+          "code": "set drops = 0\nset goal = %limit%\nset water = \"\"\nwhile drops < goal:\n    set drops += 1\n    set water += \"●\"\n    dot \"[water]   [drops] of [goal]\"\ndot \"That’s enough water!\"",
+          "inputs": {
+            "limit": [
+              "3",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          "hint": "Advance once per drop. Each pass brings the counter closer to the limit.",
+          "before": "scene greenhouse\nshow dot study at right\n",
+          "terms": [
+            [
+              "while",
+              "Run the block while its condition holds. Make sure each pass brings the loop closer to stopping."
+            ]
+          ],
+          "instruction": "The loop checks the count before each pass. Add one drop and one dot to the row, then pause for the reader. The goal controls when the loop ends.",
+          "note": "Try a goal of zero. The loop body never runs. With a positive goal, update the counter inside the loop or it can never reach the stopping condition."
+        }
+      ]
+    },
+    "options": {
+      "title": "Show an answer only when it fits",
+      "goal": "A locked gate gives the reader a different set of choices depending on what Dot brought. The story can check for a key while still leaving the final decision to the reader.",
+      "tip": "I’ve got the key, but I can still knock. Maybe somebody’s home!",
+      "notes": [
+        [
+          "Captured choices",
+          "The menu stores its arguments and eligible rows when it opens. Restore uses that snapshot. Selection appends to the current list at the saved path. Ordinary lists roll back. A profile list keeps newer entries."
+        ],
+        [
+          "Timing a demo",
+          "Auto Choice Delay is normally zero. With a positive delay, the story draws an enabled option at entry, waits and uses it only if the reader has not chosen yet. A menu or confirmation pauses the countdown. Saving keeps the index, random state and time left."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Decide which buttons to offer",
+          "code": "set has_key = %key%\nif has_key:\n    show dot key at left\nelse:\n    show dot think at left\nmenu:\n    \"Use the key\" if has_key:\n        dot \"It fits!\"\n    \"Knock\":\n        dot \"I hear footsteps.\"",
+          "inputs": {
+            "key": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "The condition after the caption controls whether that choice is offered.",
+          "before": "scene treehouse\n",
+          "short": "Menu conditions",
+          "instruction": "Put the condition after the closing quote of the choice and before its colon. In `\"Use the key\" if has_key:` the quoted part is the caption, and `if has_key` decides whether that caption belongs in the menu.\n\nRenDot checks the conditions when it reaches the menu. Only after it knows which options are available does it wait for the reader. The lines beneath a caption run when the reader selects it.",
+          "terms": [
+            [
+              "set has_key = True",
+              "Set the fact the menu will read. Change it to False to test the path without a key.",
+              "boolean inventory key",
+              {
+                "key": "True"
+              }
+            ],
+            [
+              "\"Use the key\" if has_key:",
+              "Offer the first branch when its test succeeds. The condition goes outside the quoted caption.",
+              "menu if conditional choice condition",
+              {
+                "key": "True"
+              }
+            ],
+            [
+              "\"Knock\":",
+              "Offer an unconditional alternative even when the other option is hidden.",
+              "fallback choice menu",
+              {
+                "key": "False"
+              }
+            ]
+          ],
+          "note": "A key appears in Dot’s hand only on the path that also offers “Use the key”. Even with the key, the reader can knock. Take away the key and that option is the only one left."
+        },
+        {
+          "kind": "guide",
+          "title": "story.get_menu_args",
+          "code": "menu board (\"Jobs\", note=\"Today\"):\n    \"Deliver mail\" (3, icon=\"letter\"):\n        jump post\n    \"Rest\":\n        jump home",
+          "inputs": {},
+          "terms": [
+            [
+              "story.get_menu_args()",
+              "Inspect positional and named presentation arguments during the active menu interaction."
+            ]
+          ],
+          "rows": [
+            [
+              "The menu above",
+              "[[\"Jobs\"], {\"note\": \"Today\"}]"
+            ],
+            [
+              "First item",
+              "args is [3] and kwargs is {\"icon\": \"letter\"}."
+            ],
+            [
+              "Outside the menu",
+              "[[], {}]"
+            ]
+          ],
+          "context": "Read the presentation arguments from a choice controller during the menu wait. Use `story.get_menu_args()` to obtain the list of positional arguments and the dictionary of named arguments. The item arguments are stored on their own row. The runtime consumes `screen` and `nvl` when choosing the destination module.",
+          "note": "Register a choice module with matching inputs for a custom title and note. It receives `items` automatically. Menu arguments run first, followed by item arguments and conditions. You may unpack a list with `*` and a dictionary with `**`. Duplicate keys and calls that suspend the story are invalid."
+        },
+        {
+          "title": "Keep a locked choice visible",
+          "top": "define config.menu_include_disabled = %keep%\n",
+          "code": "menu:\n    \"Board now\" if False:\n        dot \"All aboard!\"\n    \"Wait here\":\n        dot \"I’ll watch the tracks.\"",
+          "inputs": {
+            "keep": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Compare a disabled button with an absent one. Try pressing Board now.",
+          "instruction": "To show an unavailable answer, set the Boolean `config.menu_include_disabled`. The default is false. The option remains visible when enabled, but its condition still prevents selection.",
+          "note": "A fully hidden menu continues to the next statement. A menu with only visible disabled rows still waits. Leave an available way out. The runner remembers the current availability across a save or rollback.",
+          "terms": [
+            [
+              "config.menu_include_disabled",
+              "Retain false-condition choices as disabled rows.",
+              "disabled menu choice condition"
+            ]
+          ],
+          "before": "scene station\nshow dot ticket at right\n"
+        },
+        {
+          "title": "Offer each activity once",
+          "catalog": {
+            "new_game": {
+              "tried": []
+            }
+          },
+          "code": "menu fair:\n    set tried\n    \"%ride%\":\n        dot \"I can see the town!\"\n        jump fair\n    \"Win a prize\":\n        dot \"A gold star!\"\n        jump fair\ndot \"We tried everything!\"",
+          "inputs": {
+            "ride": "Ride the wheel"
+          },
+          "instruction": "Add an empty list named `tried` to New Game in `state.tres`. A menu’s `set` clause records the selected caption before the branch starts. Click through the reply to see the remaining activity.",
+          "hint": "Try both activities. When none remain, the menu falls through.",
+          "note": "Equal captions share an entry. A path such as `journal.visited[chapter]` must point to a saved list. The runner evaluates the path once after the item arguments and before testing conditions. Excluded rows skip their tests. Avoid replacing or reordering parent containers during a choice. The limit is 10,000 entries.",
+          "terms": [
+            [
+              "set tried",
+              "Exclude captions already present in the list.",
+              "menu set visited choices once"
+            ]
+          ],
+          "before": "scene fair\nshow dot star at left\n"
+        }
+      ]
+    },
+    "dynamic": {
+      "title": "Build choices from data",
+      "goal": "A menu can return a value instead of opening a branch. Pick a caption and read what comes back.",
+      "tip": "I wrote “Pond” on my ticket. The stamp on the back is a number!",
+      "notes": [
+        [
+          "story.menu",
+          "Pass up to 10,000 caption/value pairs. The defaults are `screen=\"choice\"`, `type=\"menu\"`, `args=[]`, `kwargs={}` and `interact=True`. Keep one selectable item in an interactive menu. The call captures the data once, including before saving or rolling back."
+        ],
+        [
+          "Godot module",
+          "The choice module receives `items`. Each row provides `caption`, `action`, `chosen`, `args` and `kwargs`. Caption rows have no action. Positional and named module inputs cannot replace `items`."
+        ],
+        [
+          "Page choices",
+          "Use `type=\"nvl\"` to keep page history beside the options. For one combined page use `screen=\"nvl\"` as well. Reserve the inputs `dialogue` and `items` for the player."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Separate the caption from the value",
+          "code": "invoke story.menu([(\"Pond\", %value%), (\"Mill\", 8)]) -> stop\n\"Ticket • [stop!s]\"",
+          "inputs": {
+            "value": [
+              "2",
+              "0",
+              "5"
+            ]
+          },
+          "hint": "Change the number on the pond ticket. The label stays the same.",
+          "before": "scene pond\nshow dot boat at left\n",
+          "instruction": "The player sees “Pond” and “Mill”. The second part of each pair is the result. Select a stop, then change the first number to see what goes on the ticket.",
+          "terms": [
+            [
+              "story.menu",
+              "Change the number on the pond ticket. The label stays the same."
+            ]
+          ],
+          "seek": {
+            "value": [
+              0
+            ]
+          },
+          "note": "The arrow stores the chosen value in `stop` and also updates `_return`. Zero and `False` are valid choices. Results may also be finite lists and dictionaries."
+        },
+        {
+          "title": "Wrap a selectable value",
+          "code": "invoke story.menu([\n    (\"Bedtime\", None),\n    (\"Stay\", story.choice(None)),\n    (\"Read on\", %value%)\n]) -> pages\n\"Extra pages · [pages!s]\"",
+          "inputs": {
+            "value": [
+              "2",
+              "0",
+              "5"
+            ]
+          },
+          "hint": "Choose Stay to return None. Choose Read on to return a number.",
+          "before": "scene cabin\nshow dot lantern at left\n",
+          "instruction": "The heading and the Stay button both contain `None`. Only the wrapped one is selectable. Read on returns the number of extra pages.",
+          "terms": [
+            [
+              "story.menu",
+              "A plain None is a caption. Wrapping it makes Stay selectable."
+            ],
+            [
+              "story.choice",
+              "A plain None is a caption. Wrapping it makes Stay selectable."
+            ]
+          ],
+          "seek": {
+            "value": [
+              2
+            ]
+          },
+          "note": "A blank caption is never selectable. Supply a nonempty title to `story.choice(value, *args, **kwargs)` through its outer pair. Extra arguments go to the row template. The value can be `None`."
+        },
+        {
+          "title": "Wait separately",
+          "code": "invoke story.menu([\n    (\"Send today\", %value%),\n    (\"Keep it\", 0)\n], interact=False)\ninvoke story.wait_ui() -> stamps\n\"Stamps used · [stamps!s]\"",
+          "inputs": {
+            "value": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "hint": "Choose when to send the letter. A change to the price takes the first path.",
+          "before": "scene post\nshow dot letter at right\n",
+          "instruction": "Queue the options with `interact=False`. That call returns `None` right away. The next line, `story.wait_ui()`, waits for an answer and writes it to `stamps`.",
+          "terms": [
+            [
+              "story.menu",
+              "Queue the choices, then let the wait receive the selected value."
+            ],
+            [
+              "story.wait_ui",
+              "Queue the choices, then let the wait receive the selected value."
+            ]
+          ],
+          "seek": {
+            "value": [
+              0
+            ]
+          },
+          "note": "If a dialogue line or pause receives a queued menu, choosing a row advances that interaction and discards the row value. Even a hard pause accepts an explicit choice and returns `True`. Use a separate wait when the value matters."
+        }
+      ]
+    },
+    "labels": {
+      "title": "Jump to a named place",
+      "goal": "Several paths can lead to the same place. Give that part of the story a label and each path can reach it by name, even if you move the scene to another script file.",
+      "tip": "Trace the jump with your finger. Did you get to the gate before me?",
+      "notes": [
+        [
+          "Check a computed name",
+          "For unknown input, use `story.has_label(name)` with the full name. It also checks a saved continuation from this compiled story. Passing a reference from another program returns `False`."
+        ],
+        [
+          "Follow the path",
+          "Keep a way out of a loop that jumps back to its own label. When control reaches a second label in order, its body runs too. A jump or fallthrough supplies no arguments. Every parameter at that destination needs a default."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Follow the story from its entry point",
+          "code": "jump %target%",
+          "inputs": {
+            "target": [
+              "inside",
+              "outside"
+            ]
+          },
+          "hint": "Follow the label name to find the scene you will see.",
+          "after": "\nlabel inside:\n    scene bg library\n    show dot books at right\n    dot \"I’ll put the book back.\"\n    return\nlabel outside:\n    scene bg garden\n    show dot key at left\n    dot \"I’ll check the gate.\"",
+          "whole": true,
+          "short": "Labels and jumps",
+          "instruction": "A new story begins at `label start:`. A label names a position in the script. Its name ends at the colon, and the indented statements below it describe what happens there. Give each label a unique name across the scripts in your game.\n\nBegin at the top and follow `jump inside`. Execution moves directly to `label inside:`, where the first action sets the library background. Switch the destination to `outside` and trace the new path before reading Dot’s line.",
+          "terms": [
+            [
+              "label start:",
+              "Mark where a new story begins. Indent the opening statements beneath the label.",
+              "entry point start label"
+            ],
+            [
+              "jump inside",
+              "Continue at the named label. A jump leaves no instruction to come back to this spot.",
+              "jump destination",
+              {
+                "target": "inside"
+              }
+            ],
+            [
+              "label inside:",
+              "Enter the library sequence at this position in the script.",
+              "label destination inside",
+              {
+                "target": "inside"
+              }
+            ],
+            [
+              "jump outside",
+              "Bypass the library sequence and start at the garden label.",
+              "jump outside",
+              {
+                "target": "outside"
+              }
+            ],
+            [
+              "return",
+              "Finish the story when there is no caller to resume.",
+              "top level return end"
+            ]
+          ],
+          "note": "In the garden Dot checks the gate. No part of the library sequence has run. The `scene` and `show` statements at the destination change the picture. The jump itself only changes which statement runs next.\n\nNotice the `return` at the end of the library scene. Without it, execution could continue straight into the next label in file order. Here the return ends the library path."
+        },
+        {
+          "title": "Check a name without going there",
+          "code": "if story.has_label(\"%target%\"):\n    dot \"It’s in the index.\"\nelse:\n    dot \"We haven’t written that bit yet.\"",
+          "inputs": {
+            "target": [
+              "start",
+              "picnic"
+            ]
+          },
+          "hint": "Only start is defined in this example. Checking a label does not send the reader there.",
+          "before": "scene attic\nshow dot read at left\n",
+          "short": "Look up a label",
+          "instruction": "A script sometimes gets a destination name from game data. Before using it, you can ask whether that exact label exists in the current story. `story.has_label` takes a string and returns `True` or `False`. That makes it suitable for an `if` condition.",
+          "terms": [
+            [
+              "story.has_label(\"start\")",
+              "Check whether the game contains a label with that exact name.",
+              "story.has_label existence label query",
+              {
+                "target": "start"
+              }
+            ],
+            [
+              "story.has_label(\"picnic\")",
+              "A missing name returns False. The script can choose a fallback branch.",
+              "label missing",
+              {
+                "target": "picnic"
+              }
+            ]
+          ],
+          "note": "The small story in this panel defines `start` but has no `picnic` label. Both tests leave Dot where she is. Even the successful one only selects a reply. A direct `jump` to an unknown label would instead be an error, so check the spelling and make sure the file belongs to the game."
+        },
+        {
+          "title": "Redirect an old destination",
+          "code": "jump old\nlabel pond:\n    scene pond\n    show dot boat at left\n    dot \"It floats!\"\n    return\nlabel mill:\n    scene mill\n    show dot hat at right\n    dot \"The wind nearly took my hat!\"",
+          "inputs": {
+            "target": [
+              "pond",
+              "mill"
+            ]
+          },
+          "hint": "An override redirects a named entry once. The destination must be a real label.",
+          "before": "",
+          "top": "define config.label_overrides = {\"old\": \"%target%\"}\n",
+          "terms": [
+            [
+              "config.label_overrides",
+              "Redirect a label name. The target must exist in the compiled story."
+            ]
+          ],
+          "instruction": "An older chapter pointed to a place called `old`. Redirect that name to a label you still have. Leave the jump as it is and change the entry in the dictionary.",
+          "note": "The compiler accepts a literal dictionary with nonempty names. Each destination has to be declared. RenDot looks up the name once, including when it resolves a named return address. Chaining several replacements will miss the final destination."
+        },
+        {
+          "title": "List actual declarations",
+          "code": "set names = story.labels()\nset found = \"%target%\" in names\ndot \"Is it on my list? [found!s]\"",
+          "inputs": {
+            "target": [
+              "start",
+              "gate"
+            ]
+          },
+          "hint": "The list contains declared labels. This little file declares only start.",
+          "before": "scene school\nshow dot think at right\n",
+          "terms": [
+            [
+              "story.labels",
+              "The list contains declared labels. This little file declares only start."
+            ]
+          ],
+          "instruction": "A story map needs the declared names. Look for `start` or `gate` in the array returned by `story.labels()`. The earlier example’s labels belong to another script.",
+          "note": "Local names appear in full, such as `start.roof`. An alias in an override dictionary can point to an address without adding a declaration to this list."
+        },
+        {
+          "title": "Remember a visit",
+          "code": "invoke story.mark_label_seen(\"%name%\")\nset been = story.seen_label(\"gate\")\nif been:\n    dot \"I drew a check by the gate.\"\nelse:\n    dot \"The gate is still blank.\"",
+          "inputs": {
+            "name": [
+              "gate",
+              "start"
+            ]
+          },
+          "hint": "The marker belongs to the profile. Each example has a private copy.",
+          "before": "scene bridge\nshow dot map at right\n",
+          "after": "\nreturn\nlabel gate:\n    pass",
+          "terms": [
+            [
+              "story.mark_label_seen",
+              "Add a name to the profile’s record of visited labels."
+            ],
+            [
+              "story.seen_label",
+              "Test whether a visit has been recorded."
+            ]
+          ],
+          "instruction": "Mark a destination when the reader takes a shortcut around it. Set the marker for `gate` to add a check, or mark the starting point to leave the gate blank.",
+          "note": "Entering a label also marks it as seen. `story.seen_label(name)` reads the profile. Saving, loading an older story slot and rolling back leave these marks in place."
+        },
+        {
+          "title": "Forget a visit",
+          "code": "invoke story.mark_label_unseen(\"%name%\")\nset been = story.seen_label(\"hut\")\nif been:\n    dot \"I remember this fireplace!\"\nelse:\n    dot \"Is this our first night here?\"",
+          "inputs": {
+            "name": [
+              "hut",
+              "start"
+            ]
+          },
+          "hint": "The marker belongs to the profile. Each example has a private copy.",
+          "before": "scene cabin\nshow dot lantern at right\ninvoke story.mark_label_seen(\"hut\")\n",
+          "after": "\nreturn\nlabel hut:\n    pass",
+          "terms": [
+            [
+              "story.mark_label_unseen",
+              "Forget one named visit and leave the other markers intact."
+            ],
+            [
+              "story.seen_label",
+              "Read the remaining record after a removal."
+            ]
+          ],
+          "whole": true,
+          "instruction": "Start with a visit to the hut on record. Remove `hut` to let Dot see it for the first time again. Removing `start` leaves the hut’s record alone.",
+          "note": "A later visit writes the name back. Each example starts with a fresh profile so you can try both answers."
+        },
+        {
+          "title": "Choose a local destination at run time",
+          "whole": true,
+          "inputs": {
+            "route": [
+              ".roof",
+              "start.ladder"
+            ]
+          },
+          "code": "set place = \"%route%\"\njump expression place\nlabel .roof:\n    show dot scout at left\n    dot \"I can see the river!\"\n    return\nlabel .ladder:\n    show dot cheer at left\n    dot \"One more rung!\"",
+          "instruction": "Here the destination is stored in a variable. `jump expression place` reads it. With `jump place` the engine would look for a label literally called `place`.",
+          "hint": "Select the short name or the full name to reach a different part of the treehouse.",
+          "note": "A leading dot belongs to the preceding global label. Inside `start`, `jump .roof` and `jump start.roof` both work. A different global label may have its own `.roof`. From outside, use the full name. An explicit `label start.roof:` does not create a separate `start` entry.",
+          "terms": [
+            [
+              "jump expression",
+              "Evaluate a string destination before jumping."
+            ],
+            [
+              "label .roof:",
+              "Declare a local label under the current global name.",
+              "local label fully qualified name"
+            ]
+          ],
+          "before": "scene treehouse\n"
+        }
+      ]
+    },
+    "calls": {
+      "title": "Borrow a scene and come back",
+      "goal": "A request to borrow paint could occur in several scenes. Write it once, call it from each conversation and let the story pick up where it left off. Each caller can supply a different color.",
+      "tip": "I put my finger on the page. Now I can find my spot again.",
+      "notes": [
+        [
+          "Values that wait",
+          "Arguments and defaults must be serializable story values. If the answer needs an interaction, collect it with `invoke` before the call. Use a separate variable for a result you need after the next call updates `_return`."
+        ],
+        [
+          "From a Godot controller",
+          "Use `runner.call_label(label, dismiss_screen, args, kwargs)` while the runner is waiting. The optional screen name identifies the module to close, followed by an array of positions and a dictionary of names. After returning, execution continues after that interaction."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Pass a color to a reusable scene",
+          "code": "call borrow(\"%paint%\")\ndot \"%reply%\"",
+          "inputs": {
+            "paint": [
+              "red",
+              "blue",
+              "yellow"
+            ],
+            "reply": "Thanks! I’ll wash the brush."
+          },
+          "hint": "Click after the request. The reply is above the label that just ran.",
+          "after": "\nreturn\nlabel borrow(paint):\n    dot \"Can I borrow the [paint] paint?\"",
+          "whole": true,
+          "before": "scene studio\nshow dot palette at left\n",
+          "short": "Arguments and return",
+          "instruction": "A `call` sends the story to a label and remembers the next statement at the calling site. A `return` in the borrowed scene uses that saved position. This is useful when the same short exchange needs to fit into several longer conversations.\n\nIn `call borrow(\"red\")`, the value `\"red\"` is the argument. In `label borrow(paint):`, `paint` is the parameter that holds it during the visit. The question inserts that parameter with `[paint]`.",
+          "terms": [
+            [
+              "call borrow(\"red\")",
+              "Enter borrow with a string argument and remember where to resume.",
+              "call label argument",
+              {
+                "paint": "red"
+              }
+            ],
+            [
+              "label borrow(paint):",
+              "Bind the supplied color to the parameter paint for this visit.",
+              "parameter label scope"
+            ],
+            [
+              "[paint]",
+              "Insert the current argument in Dot’s request.",
+              "interpolation parameter"
+            ],
+            [
+              "return",
+              "Resume immediately after the most recent call. Here Dot thanks the lender.",
+              "return call stack"
+            ]
+          ],
+          "note": "Select yellow. Dot asks for yellow paint at the bottom of the script. Advance once and she thanks the lender on a line nearer the top. The story has followed the saved return position. A jump to the same destination would leave no such route back."
+        },
+        {
+          "title": "Get an answer from a label",
+          "code": "call count()\ndot \"We have [_return] pencils.\"",
+          "inputs": {
+            "pencils": [
+              "3",
+              "5",
+              "8"
+            ]
+          },
+          "hint": "The caller receives the argument of return in _return.",
+          "after": "\nreturn\nlabel count():\n    return %pencils%",
+          "whole": true,
+          "before": "scene school\nshow dot sketch at right\n",
+          "short": "Return values",
+          "instruction": "An argument carries information into a call. A return value carries it back. Put a value after `return` in the called label. RenDot stores that result in `_return` when the original conversation resumes.\n\nThe empty parentheses in `count()` tell you that the caller supplies no arguments. This label returns the selected number immediately, without displaying a line.",
+          "terms": [
+            [
+              "call count()",
+              "Call a label that takes no arguments.",
+              "call no arguments"
+            ],
+            [
+              "return 5",
+              "Send a number back to the caller and resume there.",
+              "return value result",
+              {
+                "pencils": "5"
+              }
+            ],
+            [
+              "[_return]",
+              "Insert the result of the most recent completed call in a line.",
+              "_return last result"
+            ]
+          ],
+          "note": "Choose `8` and the very first caption reports eight pencils. The call and return have both run before the reader sees a line. If you need that count after another call, copy it into a variable of your own first. A later return can replace `_return`."
+        },
+        {
+          "title": "Accept a default or send a keyword",
+          "whole": true,
+          "inputs": {
+            "portion": [
+              "3",
+              "4",
+              "6"
+            ]
+          },
+          "code": "set portion = %portion%\ncall pack(\"Pip\")\ncall pack(\"Lou\", rolls=2)\ndot \"All wrapped up!\"\nreturn\nlabel pack(friend, *, rolls=portion):\n    dot \"[friend] gets [rolls] rolls.\"",
+          "instruction": "The bakery uses the same order twice. The first call leaves out `rolls`, so the baker looks at `portion` as the call begins. Lou always asks for two. Change the order for Pip, then advance once.",
+          "hint": "The star means that rolls must be passed by name when you supply it.",
+          "note": "The engine evaluates a needed default in the caller’s current state, before binding parameters. An explicit argument bypasses its default. A parameter can be read in nested calls. Returning restores its old value, or removes it if it was previously absent.",
+          "terms": [
+            [
+              "rolls=portion",
+              "Use the current portion when the order gives no number.",
+              "default parameter call time"
+            ],
+            [
+              "*, rolls",
+              "Make rolls keyword-only."
+            ]
+          ],
+          "before": "scene bakery\nshow dot giggle at left\n"
+        },
+        {
+          "title": "Call the label named on the ticket",
+          "whole": true,
+          "inputs": {
+            "stage": [
+              ".music",
+              ".play"
+            ],
+            "seats": [
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "code": "set stage = \"%stage%\"\ncall expression stage pass (%seats%) from seated\ndot \"Here are our seats!\"\nreturn\nlabel .music(count):\n    show dot bell at left\n    dot \"[count] tickets for the concert!\"\n    return\nlabel .play(count):\n    show dot ticket at right\n    dot \"[count] seats for the play!\"",
+          "hint": "Pick a show. Both ushers hand you back to the line after the call.",
+          "instruction": "A computed call needs `pass` before its arguments. Otherwise the parentheses belong to the expression. A literal call can also use the separator, as in `call play pass (3)`.",
+          "note": "The `from` clause names the place where the story resumes. Use distinct names for distinct return sites. RenDot checks the compiled program’s fingerprint when loading saves. A stable name alone cannot make an edited program accept an older save.",
+          "terms": [
+            [
+              "call expression",
+              "Evaluate the destination string and remember a return point."
+            ],
+            [
+              "pass (count)",
+              "Separate the target expression from the arguments."
+            ],
+            [
+              "from seated",
+              "Name the continuation directly after a call."
+            ]
+          ],
+          "before": "scene theatre\n"
+        },
+        {
+          "title": "Unpack a list and a dictionary",
+          "whole": true,
+          "inputs": {
+            "who": [
+              "Lou",
+              "Pip"
+            ],
+            "shade": [
+              "green",
+              "red"
+            ]
+          },
+          "code": "set guests = [\"%who%\", \"bow\", \"pin\"]\nset order = {\"ribbon\": \"%shade%\"}\ncall sew(*guests, **order)\nreturn\nlabel sew(name, /, *extras, **details):\n    set color = details[\"ribbon\"]\n    set item = extras[0]\n    dot \"A [color] [item] for [name]!\"",
+          "instruction": "The first item becomes `name`. The two spare items go into the array `extras`. The named entry goes into the dictionary `details`. Change one of the values in the order and follow it into the sentence.",
+          "hint": "Use one star to spread a list of positions and two stars for named values.",
+          "note": "Everything before `/` is positional only. A bare `*` or `*extras` starts the keyword-only part. A required value must be present exactly once. Unknown keywords need a matching parameter or `**details`.",
+          "terms": [
+            [
+              "*extras",
+              "Collect surplus positional values as an array.",
+              "args variadic"
+            ],
+            [
+              "**details",
+              "Collect surplus named values as a dictionary.",
+              "kwargs variadic"
+            ],
+            [
+              "/",
+              "End the positional-only parameters."
+            ]
+          ],
+          "before": "scene tailor\nshow dot shy at left\n"
+        }
+      ]
+    },
+    "stack": {
+      "title": "What a call remembers",
+      "goal": "Follow the return address through a call. Change one local value without overwriting the caller’s copy.",
+      "tip": "I put a bookmark in my book. Then I had to put a bookmark in my other book!",
+      "notes": [
+        [
+          "Dynamic names",
+          "Use `store.ink` or `ink` for the same value. A path like `journal.page` needs an existing dictionary. Saves and rollback keep these scopes. Use serializable data and explicit IDs for shared objects. Reloading a value tree can create separate copies."
+        ],
+        [
+          "Replacing a list",
+          "During live play, supply an array of existing labels or continuations, positionally or with `stack=`. An invalid entry rejects the entire change. An empty list abandons all pending addresses. Adding frames gives them empty scopes. Shortening the list passes old registrations to the surviving scopes. The earliest capture is restored when they return."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Count the callers",
+          "code": "call %visit%\nset depth = story.call_stack_depth()\ndot \"Home again. [depth] bookmarks.\"\nreturn\nlabel shelf:\n    call page\n    set depth = story.call_stack_depth()\n    dot \"At the shelf. [depth] bookmark.\"\n    return\nlabel page:\n    set depth = story.call_stack_depth()\n    dot \"On this page I count [depth].\"",
+          "inputs": {
+            "visit": [
+              "shelf",
+              "page"
+            ]
+          },
+          "hint": "Advance through the calls. Look for zero once Dot is home.",
+          "before": "scene library\nshow dot books at right\n",
+          "whole": true,
+          "terms": [
+            [
+              "story.call_stack_depth()",
+              "Count the calls still waiting to resume."
+            ]
+          ],
+          "instruction": "Call the shelf first and it calls the page in turn. Go straight to the page to skip one call. Count the addresses waiting for a return at each step.",
+          "note": "At zero a final `return` ends this run. A jump changes the current position without adding to this count."
+        },
+        {
+          "title": "Restore a temporary value",
+          "code": "set ink = \"red\"\ncall paint\n\"Back home • [ink]\"\nreturn\nlabel paint:\n    invoke story.dynamic(\"ink\")\n    set ink = \"%color%\"\n    \"In paint • [ink]\"",
+          "inputs": {
+            "color": [
+              "blue",
+              "gold"
+            ]
+          },
+          "hint": "Advance to return. The caller gets red back.",
+          "before": "scene studio\nshow dot palette at left\n",
+          "terms": [
+            [
+              "story.dynamic(*names, **values)",
+              "Save the old values until this call returns. Keywords also set temporary values."
+            ]
+          ],
+          "instruction": "Dot has red ink at home. Register the current value before borrowing another color. Advance once and look at the ink after `return`.",
+          "note": "Ordinary variables stay shared unless a parameter or a registration makes them local to a call. `story.dynamic(\"ink\", brush=2)` saves both old values and assigns `brush`. Registering a name twice keeps the earliest value."
+        },
+        {
+          "title": "Read and replace return addresses",
+          "code": "call visit from home\ndot \"Back at home.\"\nreturn\nlabel visit:\n    set path = story.return_stack()\n    invoke story.set_return_stack(%path%)\n    dot \"Where did I leave the flowers?\"\n    return\nlabel garden:\n    scene garden\n    show dot butterfly at left\n    dot \"Back in the garden.\"",
+          "inputs": {
+            "path": [
+              "path",
+              "[\"garden\"]"
+            ]
+          },
+          "hint": "Click to return. Keep the captured list or replace it with a declared label.",
+          "before": "scene cabin\nshow dot daisy at right\n",
+          "terms": [
+            [
+              "story.return_stack()",
+              "Get a fresh list of pending addresses."
+            ],
+            [
+              "story.set_return_stack(stack)",
+              "Validate the full list before replacing pending addresses."
+            ]
+          ],
+          "seek": {
+            "path": [
+              0
+            ]
+          },
+          "instruction": "The visit has one named return site, `home`. Save the list as `path`. Set it back unchanged or send the next return to the garden.",
+          "note": "Read the list from outermost to innermost. An unnamed call returns an opaque continuation. Keep that value intact. It belongs to this compiled program. During initialization the getter returns an empty list."
+        },
+        {
+          "title": "Skip a return",
+          "code": "call outer\nscene station\nshow dot wave at left\ndot \"Home.\"\nreturn\nlabel outer:\n    call inner\n    scene town\n    show dot map at right\n    dot \"One more stop.\"\n    return\nlabel inner:\n    if %skip%:\n        invoke story.pop_call()\n    dot \"The train’s leaving!\"",
+          "inputs": {
+            "skip": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Replay from the train, then advance. With False, the town is still on the route.",
+          "before": "scene carriage\nshow dot ticket at left\n",
+          "terms": [
+            [
+              "story.pop_call()",
+              "Discard the current return site and restore that frame’s temporary values."
+            ]
+          ],
+          "seek": {
+            "skip": [
+              0
+            ]
+          },
+          "instruction": "The train usually stops in town before going home. Pop the inner call’s address and the next `return` takes Dot straight to the station.",
+          "note": "Popping restores that frame’s dynamic variables immediately. With no waiting call it has no effect. It takes a separate `return` to move the story."
+        }
+      ]
+    },
+    "contexts": {
+      "title": "Take a detour",
+      "goal": "A short side conversation can interrupt the current scene, ask for information and hand control back. A new context gives that conversation its own sequence of calls while RenDot keeps the original scene ready to resume.",
+      "tip": "You look for the bag. I’ll hold our place.",
+      "notes": [
+        [
+          "Passing arguments",
+          "Use `story.call_in_new_context(label, *args, **kwargs)`. Evaluation occurs before entry. Normal label parameters receive serializable values. The child gets fresh calls, a separate wait and its own return value. Save, load and rollback become available again on return."
+        ],
+        [
+          "Which layers stay visible",
+          "The default `_clear_layers=True` clears the layers named by `config.context_clear_layers` for this visit. Initially those are `screens`, `top` and `bottom`. Pass `False` to keep them or supply a list of layer names. The child owns input, including while a retained parent screen is visible."
+        ],
+        [
+          "How deep",
+          "Nested contexts and replays share a limit of 32. A separate Godot panel that only shows information can stay in the current context."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Let the side conversation supply a clue",
+          "code": "invoke story.call_in_new_context(\"look\") -> spot\ndot \"I’ll check [spot].\"",
+          "inputs": {
+            "spot": [
+              "under the bench",
+              "behind the gate",
+              "by the tree"
+            ]
+          },
+          "hint": "Advance once to leave the nested conversation.",
+          "after": "\nreturn\nlabel look():\n    scene town\n    show lou at right\n    lou \"I left my bag %spot%.\"\n    return \"%spot%\"",
+          "whole": true,
+          "before": "scene garden\nshow dot listen at left\n",
+          "short": "A separate context",
+          "instruction": "The outer scene starts in the garden. At `invoke story.call_in_new_context(\"look\") -> spot` RenDot suspends that scene and enters `label look:` with its own call stack. The stack is the list of places that pending calls will return to.\n\nInside `look`, the speaker describes where the bag was left. The quoted location after `return` is the information to bring back. The arrow assigns it to `spot` in the original scene, where Dot inserts it into her reply.",
+          "terms": [
+            [
+              "invoke story.call_in_new_context(\"look\") -> spot",
+              "Pause the parent scene, run look on a fresh call stack and assign the result on return.",
+              "context invoke new context story.call_in_new_context"
+            ],
+            [
+              "return \"by the tree\"",
+              "End this nested conversation with a location as its result.",
+              "return context result",
+              {
+                "spot": "by the tree"
+              }
+            ],
+            [
+              "[spot]",
+              "Display the value received when the parent resumes.",
+              "context result interpolation"
+            ]
+          ],
+          "note": "Choose “by the tree”. Lou answers in town. Advance once. The garden and Dot come back together, and the line after `invoke` uses the location Lou gave you.",
+          "explain": [
+            [
+              "When to use a regular call",
+              "Use `call` for an exchange that belongs to the current scene. It remembers a return address and can leave changes to the stage in place."
+            ],
+            [
+              "What a context restores",
+              "A new context restores the parent’s stage, screens and playback when it returns. Ordinary story variable changes can survive the visit, so use a return value when you want the answer to be easy to trace."
+            ]
+          ],
+          "catalog": {
+            "lou": {
+              "display_name": "Lou"
+            }
+          }
+        },
+        {
+          "title": "Restore a context variable",
+          "code": "set ink = \"red\"\ninvoke story.call_in_new_context(\"write\")\nset depth = story.context_nesting_level()\ndot \"Back to [ink]. Level [depth].\"\nreturn\nlabel write:\n    scene studio\n    show dot palette at left\n    invoke story.context_dynamic(\"ink\")\n    set ink = \"%color%\"\n    set depth = story.context_nesting_level()\n    dot \"I’ll try [ink]. Level [depth]!\"",
+          "inputs": {
+            "color": [
+              "blue",
+              "green"
+            ]
+          },
+          "hint": "Change the ink in the inner context. Click to compare the outer color.",
+          "before": "scene post\nshow dot letter at right\n",
+          "terms": [
+            [
+              "story.context_dynamic",
+              "Register temporary names until the context ends."
+            ],
+            [
+              "story.context_nesting_level()",
+              "Count the active layers of nested execution."
+            ]
+          ],
+          "whole": true,
+          "instruction": "Try a different ink in the workshop. `story.context_dynamic(\"ink\")` saves the old value for the entire visit, including further calls inside it. If a label parameter already hides that value, leaving the visit restores the value from before the call.",
+          "note": "The outermost story has depth zero. In the studio the depth is one. The engine restores temporary names, including dotted fields in existing dictionaries, at context exit. Pass names positionally, then assign the values on separate lines. Keyword assignments are rejected here."
+        },
+        {
+          "title": "Leave by another door",
+          "inputs": {
+            "leave": [
+              "True",
+              "False"
+            ]
+          },
+          "code": "invoke story.call_in_new_context(\"check\")\ndot \"We can stay a little longer.\"\nreturn\nlabel check:\n    dot \"Is that our train?\"\n    if %leave%:\n        invoke story.jump_out_of_context(\"platform\")\n    return\nlabel platform:\n    scene station\n    show dot ticket at left\n    dot \"Run! It’s ours!\"",
+          "whole": true,
+          "seek": {
+            "leave": [
+              0
+            ]
+          },
+          "instruction": "The check can finish in two ways. A return resumes the walk. A jump out abandons that wait and continues at a label in the parent story.",
+          "hint": "Change True to False to stay on the walk. Replay to start with the question.",
+          "note": "Use one destination name inside a child context, with no result arrow. If no parent exists, the call fails.",
+          "terms": [
+            [
+              "story.jump_out_of_context(label)",
+              "Resume the parent at the given label after restoring local values."
+            ]
+          ],
+          "before": "scene bridge\nshow dot scout at right\n"
+        },
+        {
+          "title": "Keep a discovery after clearing the scene",
+          "inputs": {
+            "count": [
+              "3",
+              "5",
+              "7"
+            ]
+          },
+          "code": "set shells = 0\ninvoke story.call_in_new_context(\"hunt\")\ndot \"Back on the beach.\"\nreturn\nlabel hunt:\n    set shells = %count%\n    dot \"I found [shells]!\"\n    invoke story.reset_all_contexts()\n    scene harbor\n    show dot boat at left\n    dot \"I brought all [shells] with me.\"",
+          "whole": true,
+          "instruction": "The shell count is an ordinary variable. Clear the running contexts after collecting it. The next instruction puts Dot in the harbor. The return to the beach is gone.",
+          "hint": "Pick a count. Advance once and check the number in the harbor.",
+          "note": "Call the reset on its own line. It clears the stage, screen instances, playback, pending calls, dialogue history and rollback points. Dynamic values and parameters revert. Other variables and the persistent profile remain. Inside a replay it clears only the replay’s contexts.",
+          "terms": [
+            [
+              "story.reset_all_contexts()",
+              "Clear the suspended execution and continue with the next statement."
+            ]
+          ],
+          "before": "scene beach\nshow dot shell at left\n"
+        }
+      ]
+    },
+    "interaction": {
+      "title": "Let the reader type",
+      "goal": "A menu works when you can write all the answers ahead of time. A bookplate needs the reader’s own spelling. Ask for text, wait for the answer and keep it in a variable that later dialogue can use.",
+      "tip": "Try a name with a space. I’ll squeeze it all onto the bookplate!",
+      "notes": [
+        [
+          "Practice inputs",
+          "These short previews accept up to twenty plain characters. Keep opening braces and square brackets out of the practice text. Those limits belong to the examples. Set your own limits for real labels."
+        ],
+        [
+          "Passing arguments",
+          "Supply the prompt as a string, positionally or by name. The remaining positions in order are `default=\"\"`, `allow=None`, `exclude=\"{}\"`, `length=None`, `with_none=None`, `pixel_width=None`, `screen=\"input\"`, `mask=None`, `copypaste=True`, `multiline=False`. Pass module arguments by name. Each argument can be supplied once."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "From a question to a signed book",
+          "code": "invoke story.input(\"%prompt%\", default=\"%name%\") -> owner\ndot \"This copy belongs to [owner].\"",
+          "inputs": {
+            "prompt": "Who should I sign this for?",
+            "name": "Robin"
+          },
+          "hint": "The default fills the box. The reader’s answer becomes owner.",
+          "before": "scene library\nshow dot books at left\n",
+          "short": "Text input",
+          "instruction": "Use `invoke` when a story service can pause the script for an interaction. The first argument of `story.input` is the question the reader sees. The named argument `default` supplies the starting contents of the field. The reader is free to replace them.\n\nThe arrow in `-> owner` names the destination for the answer. The script stops at the input until the reader submits the form. Only then does Dot’s line run and look up `[owner]`.",
+          "terms": [
+            [
+              "invoke story.input(\"…\") -> owner",
+              "Display a text prompt and store the submitted string in owner.",
+              "input entry name invoke story.input form"
+            ],
+            [
+              "default=\"Robin\"",
+              "Prefill the input. The reader can accept the starting value or replace it.",
+              "default input field initial text"
+            ],
+            [
+              "[owner]",
+              "Insert the name received from the form into the dedication.",
+              "interpolation response"
+            ]
+          ],
+          "note": "Leave the default as Robin and type Lee in the picture. Press Done. Dot signs the book for Lee. Edit the default to change what the next reader sees before typing. A blank answer is a string too. The story can check that string and supply a fallback."
+        },
+        {
+          "title": "Was that a click or a timeout?",
+          "code": "invoke story.pause(3.0, hard=%hard%) -> clicked\nif clicked:\n    show dot cheer at right\n    dot \"You caught me!\"\nelse:\n    show dot sleep at right\n    dot \"Just five more minutes…\"",
+          "inputs": {
+            "hard": [
+              "False",
+              "True"
+            ]
+          },
+          "hint": "Replay, then click before three seconds pass. Use True to wait for the timer.",
+          "instruction": "A question can have a time limit. Here a click returns `True` and wakes Dot up. If the timer finishes first, the result is `False`.",
+          "note": "The arguments are `delay=None`, `predict=False`, `hard=False` and `modal=True`. No delay waits indefinitely. A delay of zero ends on the next active frame. A hard pause ignores ordinary clicks. Skipping or a completed texture queue with prediction enabled ends the wait with `False`. Set `modal=False` to keep counting under a modal story panel. The game menu still suspends the timer.",
+          "terms": [
+            [
+              "story.pause",
+              "Wait for a click, a timeout or the end of prediction."
+            ]
+          ],
+          "before": "scene attic\nshow dot pout at right\n"
+        },
+        {
+          "kind": "guide",
+          "title": "Get an answer from a Godot scene",
+          "code": "invoke story.interact(\"lock\", {\"pins\": 3}) -> open\nif open:\n    \"The catch clicks.\"\nelse:\n    \"The box stays shut.\"",
+          "inputs": {},
+          "terms": [
+            [
+              "story.interact(\"lock\", {\"pins\": 3})",
+              "Register an interaction scene called lock. Pass the payload to its begin method and use an arrow target for the answer."
+            ]
+          ],
+          "rows": [
+            [
+              "Open the lock",
+              "In begin(payload, restored_state), use payload.pins to draw three pins. If a saved state is present, restore the pins from it."
+            ],
+            [
+              "Return a result",
+              "Emit completed.emit(true) when the pins align. Return false for an unsuccessful attempt. The next line can test the stored answer."
+            ],
+            [
+              "Save in progress",
+              "Return a serializable dictionary from capture_state(). A load requires the same state_version."
+            ]
+          ],
+          "instruction": "Add a PackedScene under the key `lock` in GameConfig → Interaction Scenes. Let its root extend `res://addons/rendot/presentation/story_interaction.gd`. This example expects a Boolean answer."
+        },
+        {
+          "title": "allow",
+          "inputs": {
+            "allow": [
+              "\"PQR\"",
+              "\"123\"",
+              "\"\"",
+              "None"
+            ]
+          },
+          "code": "invoke story.input(\"Seat code\", allow=%allow%) -> seat\ndot \"My seat is [seat]!\"",
+          "hint": "Try P2R. The preview has typed it for you.",
+          "note": "The first list accepts PR, the second accepts 2. An empty string or `None` allows any character except those on the exclusion list. The default excludes the two braces.",
+          "terms": [
+            [
+              "allow",
+              "Try P2R. The preview has typed it for you."
+            ]
+          ],
+          "typing": "P2R",
+          "group": "Filter the answer",
+          "tab": "allow",
+          "before": "scene station\nshow dot ticket at right\n",
+          "instruction": "Change a rule and watch the same keystrokes pass through the input control again. You can also replace the answer yourself. Press Done to see the string the label receives."
+        },
+        {
+          "title": "exclude",
+          "inputs": {
+            "exclude": [
+              "\"!\"",
+              "\"e\"",
+              "None"
+            ]
+          },
+          "code": "invoke story.input(\"Cake tag\", exclude=%exclude%) -> tag\ndot \"I wrote [tag] on the cake.\"",
+          "hint": "Try Bee! and see which letters make it onto the cake.",
+          "note": "Remove the exclamation mark, both copies of e, or neither. An exclusion wins even when the same letter also occurs in `allow`.",
+          "terms": [
+            [
+              "exclude",
+              "Try Bee! and see which letters make it onto the cake."
+            ]
+          ],
+          "typing": "Bee!",
+          "group": "Filter the answer",
+          "tab": "exclude",
+          "before": "scene bakery\nshow dot giggle at left\n"
+        },
+        {
+          "title": "length",
+          "inputs": {
+            "length": [
+              "3",
+              "5",
+              "0",
+              "None"
+            ]
+          },
+          "code": "invoke story.input(\"Boat name\", length=%length%) -> boat\ndot \"I name this boat [boat]!\"",
+          "hint": "Try Minnow. Change the length and check the last letter that fits.",
+          "note": "Use a nonnegative integer. Three gives Min and five gives Minno. Both zero and `None` lift the limit. Select some letters in the middle and replace them. A full field keeps its unselected suffix.",
+          "terms": [
+            [
+              "length",
+              "Try Minnow. Change the length and check the last letter that fits."
+            ]
+          ],
+          "typing": "Minnow",
+          "group": "Filter the answer",
+          "tab": "length",
+          "before": "scene harbor\nshow dot boat at left\n"
+        },
+        {
+          "title": "Fit a printed label",
+          "inputs": {
+            "pixel_width": [
+              "42",
+              "76",
+              "0",
+              "None"
+            ]
+          },
+          "code": "invoke story.input(\"Hat label\", pixel_width=%pixel_width%) -> tag\ndot \"My hat says [tag].\"",
+          "hint": "The label starts with WiWiWiWi. Try all W letters, then all i letters.",
+          "note": "The Godot field measures the displayed string in its own font. A change that goes over the limit is refused as a unit. Each line has its own width. A masked field measures the mask characters. Use a finite nonnegative width. Zero and `None` lift the limit.",
+          "terms": [
+            [
+              "pixel_width",
+              "The label starts with WiWiWiWi. Try all W letters, then all i letters."
+            ]
+          ],
+          "typing": "WiWiWiWi",
+          "before": "scene tailor\nshow dot hat at right\n"
+        },
+        {
+          "title": "Hide the letters while typing",
+          "inputs": {
+            "mask": [
+              "\"*\"",
+              "None"
+            ]
+          },
+          "code": "invoke story.input(\"Pretend password\", default=\"Oak\", mask=%mask%) -> word\ndot \"The club word is [word]!\"",
+          "hint": "Use a made-up club word. Submit to see the unmasked result.",
+          "note": "Godot repeats one mask character in its LineEdit. The browser displays its own password dots. The result remains readable. Keep real secrets out of story variables and saves.",
+          "terms": [
+            [
+              "mask",
+              "Use a made-up club word. Submit to see the unmasked result."
+            ]
+          ],
+          "before": "scene treehouse\nshow dot secret at left\n"
+        },
+        {
+          "title": "Clipboard access",
+          "inputs": {
+            "copypaste": [
+              "False",
+              "True"
+            ]
+          },
+          "code": "invoke story.input(\"Address\", default=\"Rose Street\", copypaste=%copypaste%) -> address\ndot \"This goes to [address].\"",
+          "hint": "Try to paste a pretend address, then enable clipboard editing.",
+          "note": "The default is `True`. In Godot, disabling clipboard editing also disables the context menu, keyboard shortcuts, middle-button pasting and selection dragging for the field.",
+          "terms": [
+            [
+              "copypaste",
+              "Try to paste a pretend address, then enable clipboard editing."
+            ]
+          ],
+          "group": "Edit a note",
+          "tab": "Clipboard access",
+          "before": "scene post\nshow dot letter at right\n",
+          "instruction": "An address fits on one line. A message may need two. Use the first field to try pasting text and the next to write on two lines."
+        },
+        {
+          "title": "Line breaks",
+          "inputs": {
+            "multiline": [
+              "True",
+              "False"
+            ]
+          },
+          "code": "invoke story.input(\"Message\", default=\"Dear Pip,\", multiline=%multiline%) -> message\ndot \"[message]\"",
+          "hint": "Use Shift+Enter to insert a line break. Enter submits the message.",
+          "note": "The default single line uses a LineEdit. Multiline uses the built-in TextEdit. Keep `screen=\"input\"` with no mask or extra module arguments. The saved interaction keeps the draft.",
+          "terms": [
+            [
+              "multiline",
+              "Use Shift+Enter to insert a line break. Enter submits the message."
+            ]
+          ],
+          "group": "Edit a note",
+          "tab": "Line breaks",
+          "before": "scene beach\nshow dot shell at left\n"
+        },
+        {
+          "kind": "guide",
+          "title": "screen",
+          "code": "screen",
+          "inputs": {},
+          "terms": [
+            [
+              "screen",
+              "Register any replacement module in Godot and provide its input controls."
+            ]
+          ],
+          "group": "Input options",
+          "rows": [
+            [
+              "\"input\"",
+              "Use the standard module.",
+              "invoke story.input(\"Name\", screen=\"input\") -> answer"
+            ],
+            [
+              "\"signature\"",
+              "Use a registered signature module.",
+              "invoke story.input(\"Name\", screen=\"signature\") -> answer"
+            ]
+          ],
+          "instruction": "For a custom field, register a Godot UI module named `signature` that accepts the prompt. Give its native input widget the ID `input`. The request’s options take precedence over widget defaults. RenDot can use its fallback panel for the standard input role. A missing custom module stops the call."
+        },
+        {
+          "kind": "guide",
+          "title": "show_ arguments",
+          "code": "show_ arguments",
+          "inputs": {},
+          "terms": [
+            [
+              "show_ arguments",
+              "The selected custom module receives the argument without the show_ prefix."
+            ]
+          ],
+          "group": "Input options",
+          "rows": [
+            [
+              "\"blue\"",
+              "The ink argument is blue.",
+              "invoke story.input(\"Name\", screen=\"signature\", show_ink=\"blue\") -> answer"
+            ],
+            [
+              "\"green\"",
+              "The ink argument is green.",
+              "invoke story.input(\"Name\", screen=\"signature\", show_ink=\"green\") -> answer"
+            ]
+          ],
+          "instruction": "Declare `ink` on that module and read its value when applying the text color. RenDot removes the `show_` prefix and supplies the rest of the name alongside `prompt`. The prompt belongs to the call and cannot be replaced with `show_prompt`."
+        },
+        {
+          "kind": "guide",
+          "title": "with_none",
+          "code": "with_none",
+          "inputs": {},
+          "terms": [
+            [
+              "with_none",
+              "This switch matters when adapting older input calls."
+            ]
+          ],
+          "group": "Input options",
+          "note": "Leave this optional argument unset for a normal request. If a visible transition is needed, put it explicitly in the story.",
+          "rows": [
+            [
+              "None",
+              "Use the default request.",
+              "invoke story.input(\"Name\", with_none=None) -> answer"
+            ],
+            [
+              "False",
+              "No extra transition checkpoint.",
+              "invoke story.input(\"Name\", with_none=False) -> answer"
+            ],
+            [
+              "True",
+              "Unsupported. Adapt the checkpoint explicitly before using this call.",
+              "invoke story.input(\"Name\", with_none=True) -> answer"
+            ]
+          ]
+        },
+        {
+          "title": "Supply a fallback name",
+          "inputs": {
+            "off": [
+              "True",
+              "False"
+            ]
+          },
+          "top": "define config.disable_input = %off%\n",
+          "code": "invoke story.input(\"Pilot\", default=\"Sky\") -> pilot\nif pilot == \"\":\n    set pilot = \"Dot\"\ndot \"Captain [pilot], ready for takeoff!\"",
+          "hint": "Set False to open the field. Delete the name and submit the empty answer.",
+          "instruction": "When input is disabled, the call returns its original default immediately. No field opens, no filter runs and no input checkpoint is made. The arguments must still be valid.",
+          "note": "Use this path for a game that supplies a player name automatically. When the field opens, the reader can keep Sky, type a different name or erase it to get Dot.",
+          "terms": [
+            [
+              "config.disable_input",
+              "Bypass the interaction and return the unfiltered default."
+            ]
+          ],
+          "before": "scene sunflowers\nshow dot plane at left\n"
+        }
+      ]
+    },
+    "replay": {
+      "title": "Replay a scene",
+      "goal": "Play a memory without losing the current story. A replay gets a new copy of the starting state and shares the reader’s profile.",
+      "tip": "My diary says I had two shells. I have seven now! Can I visit the day I had two?",
+      "notes": [
+        [
+          "Prepare a replay",
+          "Apply fresh story defaults, then `config.replay_scope`, then the values passed as `scope`. The default project scope is `{\"_game_menu_screen\": \"preferences\"}`. Use serializable data. A key such as `crew.pilot` needs an existing parent dictionary."
+        ],
+        [
+          "Protected names",
+          "Keep `persistent`, `store`, `main_menu` and `_in_replay` out of the replay’s top-level replacements. Never replace the entire `config`, `gui` or `preferences` dictionary. Keep `config.no_replay_seen` Boolean and `_game_menu_screen` a module name or `None`."
+        ],
+        [
+          "Gallery buttons",
+          "For a spoiler lock, disable the Godot button until the destination label has been seen. If `config.label_overrides` redirects `old` to `pond`, check `story.seen_label(\"pond\")`. A button-triggered replay uses `config.enter_replay_transition` and `config.exit_replay_transition`. The direct story call above skips those button transitions."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Send the old number into the memory",
+          "code": "set shells = 7\ninvoke story.call_replay(\"shore\", scope={\"shells\": %past%})\ndot \"Today I have [shells].\"\nreturn\nlabel shore:\n    scene beach\n    show dot shell at left\n    dot \"I found [shells] shells!\"",
+          "whole": true,
+          "inputs": {
+            "past": [
+              "2",
+              "4",
+              "6"
+            ]
+          },
+          "hint": "Change the count on the beach. Advance to come back to the desk.",
+          "instruction": "Start a memory with a label that sets up its own picture. In the memory, `shells` comes from the dictionary. The desk and the seven shells have been saved for the return.",
+          "note": "The caller receives `None`. Its history, pictures, screens, playback and rollback positions come back. Ordinary changes in the memory disappear. Persistent unlocks and reader preferences carry over. Saving and loading slots are unavailable inside the replay.",
+          "terms": [
+            [
+              "story.call_replay(label, scope={})",
+              "Run a fresh copy of the story at a named label. Apply the supplied values on entry."
+            ]
+          ],
+          "before": "scene attic\nshow dot read at left\n"
+        },
+        {
+          "title": "Choose the end of a memory",
+          "whole": true,
+          "code": "invoke story.call_replay(\"show\")\ndot \"Now we’re back at school.\"\nreturn\nlabel show:\n    scene theatre\n    show dot hat at left\n    dot \"And that’s the end of the play!\"\n    if %stop%:\n        invoke story.end_replay()\n    show dot clap at left\n    dot \"One more bow!\"",
+          "inputs": {
+            "stop": [
+              "True",
+              "False"
+            ]
+          },
+          "seek": {
+            "stop": [
+              0
+            ]
+          },
+          "hint": "Use False to stay for the bow. Replay to start at the end of the play.",
+          "instruction": "Stop at the curtain call or let the label reach its own `return`. During the ordinary story, `story.end_replay()` lets the following statement run.",
+          "note": "During replay, `_in_replay` is the name of the entry label. The rest of the time it is `None`. Use this value when a shared scene needs a special exit or an extra line.",
+          "terms": [
+            [
+              "story.end_replay()",
+              "End the active memory and resume its caller."
+            ],
+            [
+              "_in_replay",
+              "Read the entry label, or None during normal play."
+            ]
+          ],
+          "before": "scene school\nshow dot wave at right\n"
+        },
+        {
+          "title": "Decide whether a replay counts as a visit",
+          "top": "define config.no_replay_seen = %keep%\n",
+          "inputs": {
+            "keep": [
+              "True",
+              "False"
+            ]
+          },
+          "code": "invoke story.call_replay(\"picnic\")\nset seen = story.seen_label(\"picnic\")\ndot \"Is the picnic checked off? [seen!s]\"\nreturn\nlabel picnic:\n    scene orchard\n    show dot daisy at right\n    set record = story.is_seen_allowed()\n    dot \"Count this visit? [record!s]\"",
+          "hint": "Advance from the orchard to see whether the picnic received a check mark.",
+          "instruction": "A gallery tour might give away a place the reader has never visited. Choose `True` to suppress automatic seen markers during a replay. The default `False` lets the engine record the visit.",
+          "note": "A replay has its own rollback timeline. The current seen policy is separate from an explicit change to the persistent profile.",
+          "terms": [
+            [
+              "config.no_replay_seen",
+              "Suppress automatic seen markers during replay."
+            ],
+            [
+              "story.is_seen_allowed()",
+              "Check whether automatic read markers may be written now."
+            ]
+          ],
+          "before": "scene treehouse\nshow dot sketch at left\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "title": "From launch to exit",
+      "goal": "Choose what runs once at launch, what runs each time the title returns and what must finish before the application closes. Try startup and exit in a running copy of your game.",
+      "tip": "I want my little drawing to come up just once. If I go back to the menu, can we skip it?",
+      "notes": [
+        [
+          "Startup order",
+          "Prepare resources and story defaults before the first interaction. Run the launch sequence once, then menu setup, the title menu and the selected story. Keep setup that should repeat out of the launch sequence."
+        ],
+        [
+          "Loading",
+          "A validated slot may run `before_load` in a child context. Return to apply the saved state. The old ordinary values are replaced. The optional `after_load` label then runs and returns to the restored interaction. Neither label may require arguments. Use `story.block_rollback()` after an irreversible state conversion. Slot inspection and rollback skip both hooks."
+        ]
+      ],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Show a launch card once",
+          "code": "label splashscreen:\n    scene black\n    show text \"Paper Boat Club\" with dissolve\n    pause 1\n    hide text with dissolve\n    return",
+          "inputs": {},
+          "terms": [
+            [
+              "splashscreen",
+              "Put the launch sequence in scripts/intro.rds. Return to hand off to the menu."
+            ]
+          ],
+          "rows": [
+            [
+              "Once per launch",
+              "Start the game from stopped. The card dissolves in and stays for one second unless dismissed."
+            ],
+            [
+              "On a return to the title",
+              "The launch card is skipped. Opening preferences at the title and closing them also leaves the startup sequence alone."
+            ]
+          ],
+          "note": "For a movie, replace the title card with `invoke media.cutscene(\"intro.ogv\")`. A new launch plays the intro once. The handoff clears the stage, screens, character attributes and music before the next menu hook. Set the end-splash transition in playback settings.",
+          "instruction": "The first screen can appear before any story code runs. Choose a static picture in Godot’s Project Settings → Application → Boot Splash. For a timed sequence, add a top-level label in `scripts/intro.rds`. RenDot also recognizes it in other story files."
+        },
+        {
+          "kind": "guide",
+          "title": "Prepare the title every time it opens",
+          "code": "label before_main_menu:\n    scene orchard\n    return",
+          "inputs": {},
+          "terms": [
+            [
+              "before_main_menu",
+              "Run setup just before the title menu."
+            ]
+          ],
+          "rows": [
+            [
+              "First visit",
+              "The launch card finishes, then the orchard appears."
+            ],
+            [
+              "After the ending",
+              "A top-level return finishes the story. On the next normal title visit this setup runs again."
+            ],
+            [
+              "Play or load",
+              "Starting a new game enters start by default. Loading a slot restores the saved interaction."
+            ]
+          ],
+          "instruction": "Register the orchard background first. Use this label for a recurring title backdrop. Edit the `main_menu` Control in `game/gui/menus.tscn` to arrange the Godot buttons above it.",
+          "note": "If you supply a `main_menu` label, that label replaces the normal title panel. Returning from it starts the game. Reserve it for a scripted title sequence. For a normal interface, keep the native menu scene."
+        },
+        {
+          "kind": "guide",
+          "title": "Send a result back to the host",
+          "code": "label prize:\n    invoke story.exit(\"ribbon\")",
+          "inputs": {},
+          "terms": [
+            [
+              "story.exit(value)",
+              "Finish the current execution with zero or one positional value and no arrow target."
+            ]
+          ],
+          "rows": [
+            [
+              "Embedded story",
+              "The host receives the string ribbon. The default result is None."
+            ],
+            [
+              "Inside a regular call",
+              "The pending calls do not resume."
+            ],
+            [
+              "Inside a child context",
+              "The child finishes and gives its parent a serializable result."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "Return to the title",
+          "code": "invoke story.full_restart(transition=None, save=False)",
+          "inputs": {},
+          "terms": [
+            [
+              "story.full_restart()",
+              "Restart through the player. The save option requests an exit save."
+            ]
+          ],
+          "rows": [
+            [
+              "transition=False",
+              "Use the configured end-game transition. This is the default."
+            ],
+            [
+              "transition=None",
+              "Return immediately. You can also supply a supported menu transition."
+            ],
+            [
+              "save=True",
+              "Request an exit save in the configured slot. Pass this parameter by name. Its default is False."
+            ]
+          ],
+          "instruction": "Use a restart when the reader wants a new run. It bypasses the ordinary confirmation and leaves the application open.",
+          "note": "The next story starts with fresh variables. Profile unlocks survive and the launch card stays skipped."
+        },
+        {
+          "kind": "guide",
+          "title": "Close the game",
+          "code": "invoke story.quit(relaunch=False, status=0, save=True)",
+          "inputs": {},
+          "terms": [
+            [
+              "story.quit(save=True)",
+              "Request application exit. Use the configured quit slot to keep a last place."
+            ]
+          ],
+          "rows": [
+            [
+              "Standalone application",
+              "Exit with the requested status. A supported exported build can ask Godot to restart on exit. The editor does not relaunch."
+            ],
+            [
+              "Embedded story",
+              "The host receives the exit request and owns its application window."
+            ],
+            [
+              "Quit label",
+              "A top-level label named quit runs in a separate context after the optional slot save. Return from it to finish closing and write profile data."
+            ]
+          ],
+          "instruction": "A direct quit bypasses the usual prompt. Supply a Boolean for `relaunch`, an integer for `status` and a Boolean for `save`. Their defaults are `False`, `0` and `False`."
+        },
+        {
+          "kind": "guide",
+          "title": "Confirm a normal quit",
+          "code": "set _confirm_quit = False",
+          "inputs": {},
+          "terms": [
+            [
+              "_confirm_quit",
+              "The ordinary Quit action reads this flag during play. A direct story.quit call bypasses the prompt."
+            ]
+          ],
+          "group": "Leaving the story",
+          "rows": [
+            [
+              "True",
+              "Ask before quitting during a game. This is the default."
+            ],
+            [
+              "False",
+              "Leave without a second question."
+            ]
+          ],
+          "instruction": "The ordinary window-close request follows `config.quit_action`. The default quit action consults `_confirm_quit` during play. A host may provide its own confirmation for an embedded story."
+        },
+        {
+          "kind": "guide",
+          "title": "Write a final slot",
+          "code": "set _quit_slot = \"resume\"\ninvoke story.quit(save=True)",
+          "inputs": {},
+          "terms": [
+            [
+              "_quit_slot",
+              "Only the active primary story writes the exit save. A failed write stops the exit."
+            ]
+          ],
+          "group": "Leaving the story",
+          "rows": [
+            [
+              "None",
+              "Leave the slot unset for no named exit save. This is the default."
+            ],
+            [
+              "\"resume\"",
+              "Write that slot on a saving exit. Loading it continues after the command."
+            ]
+          ],
+          "note": "Only a running primary story writes the exit slot. The title, nested contexts and replays cannot overwrite it. A failed slot write stops the exit."
+        },
+        {
+          "title": "Animate a logo in Godot",
+          "code": "Splash (Control)\n├── Logo (TextureRect)\n└── AnimationPlayer",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "Attach res://addons/rendot/presentation/animation_interaction.gd to the root. Assign Animation Player in the Inspector.",
+            "Animate the logo’s opacity. Select the finite, non-looping animation as Clip.",
+            "Enable Advance On Input, which starts off. Add markers at the important beats. Advancing seeks to the next marker and finishes after the last one."
+          ],
+          "instruction": "In GameConfig assign a Splash Scene to take the place of the scripted launch card. The menu hooks still run when the animation finishes.",
+          "format": "steps",
+          "terms": [
+            [
+              "splash_scene",
+              "Play a Godot timeline before the native title menu."
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

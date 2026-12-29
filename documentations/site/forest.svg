@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" preserveAspectRatio="none">
+  <defs>
+    <path id="pine" d="M0 0-4 23-9 34-5 32-10 46-16 55-9 52-13 63-23 78-16 75-14 74-20 87-28 97-19 95-31 116-23 113-29 126-39 140-29 138-35 150-48 169-24 164-1 159 18 164 44 169 29 144 34 146 26 134 23 127 33 130 22 111 20 105 27 108 17 88 24 91 14 74 19 77 11 60 10 54 16 57 6 34 10 37 4 22Z"/>
+    <g id="stand">
+      <use href="#pine" transform="translate(0 46) scale(.74)"/>
+      <use href="#pine" transform="translate(37 68) scale(.61)"/>
+      <use href="#pine" x="76"/>
+      <use href="#pine" transform="translate(118 55) scale(.69)"/>
+      <use href="#pine" transform="translate(159 39) scale(.8)"/>
+      <use href="#pine" transform="translate(204 83) scale(.5)"/>
+      <use href="#pine" transform="translate(230 64) scale(.65)"/>
+    </g>
+    <radialGradient id="glow">
+      <stop stop-color="#ffdf86" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ffdf86" stop-opacity="0"/>
+    </radialGradient>
+    <g id="firefly">
+      <circle r="14" fill="url(#glow)"/>
+      <circle r="2.3" fill="#ffe499"/>
+    </g>
+  </defs>
+  <g fill="#113833">
+    <use href="#stand" transform="translate(-64 32) skewY(22) scale(1.08 .98)"/>
+    <use href="#stand" transform="translate(177 126) skewY(15) scale(.73 .58)"/>
+    <use href="#stand" transform="translate(362 213) skewY(6) scale(.42 .34)"/>
+    <use href="#stand" transform="translate(1354 28) skewY(-17) scale(.95)"/>
+    <use href="#stand" transform="translate(1164 128) skewY(-15) scale(.79 .65)"/>
+    <path d="M0 135C165 208 291 237 444 252S732 280 978 214Q1230 180 1440 106V300H0Z"/>
+  </g>
+  <g fill="#0a2927">
+    <use href="#stand" transform="translate(-34 85) skewY(18) scale(1.16)"/>
+    <use href="#stand" transform="translate(195 185) skewY(13) scale(.88 .7)"/>
+    <use href="#stand" transform="translate(387 243) skewY(6) scale(.52 .42)"/>
+    <use href="#stand" transform="translate(547 261) skewY(-6) scale(.35 .27)"/>
+    <use href="#stand" transform="translate(632 240) skewY(-12) scale(.46 .34)"/>
+    <use href="#stand" transform="translate(747 209) skewY(-11) scale(.65 .47)"/>
+    <use href="#stand" transform="translate(901 161) skewY(-4) scale(.6 .48)"/>
+    <use href="#stand" transform="translate(1039 152) skewY(-3) scale(.68 .55)"/>
+    <use href="#stand" transform="translate(1194 113) skewY(-12) scale(.85 .7)"/>
+    <use href="#stand" transform="translate(1335 68) skewY(-16) scale(1.35 1.22)"/>
+    <path d="M0 209C174 246 376 299 606 276S869 205 1087 212Q1271 200 1440 148V300H0Z"/>
+  </g>
+  <use href="#firefly" transform="translate(88 177) scale(.73)"/>
+  <use href="#firefly" transform="translate(318 208) scale(.45)"/>
+  <use href="#firefly" transform="translate(356 184) scale(.72)"/>
+  <use href="#firefly" transform="translate(700 172) scale(.5)"/>
+  <use href="#firefly" transform="translate(810 203) scale(.85)"/>
+  <use href="#firefly" transform="translate(841 182) scale(.42)"/>
+  <use href="#firefly" transform="translate(1294 165) scale(.7)"/>
+  <use href="#firefly" transform="translate(1378 109) scale(.53)"/>
+</svg>

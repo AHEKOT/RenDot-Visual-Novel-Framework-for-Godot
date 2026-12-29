@@ -1,0 +1,493 @@
+{
+  "id": "tools",
+  "name": "Development MCP",
+  "icon": "file",
+  "pages": {
+    "project": {
+      "title": "Inspect and build a project",
+      "goal": "Inspect first. Use the current settings revision for changes, then build from saved files.",
+      "tip": "The editor allows up to 180 seconds for each development tool call. Your client may stop waiting sooner. A disconnected call can still finish a write. Inspect the project or script again before retrying.",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Project inspect",
+          "code": "rendot_project_inspect",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_project_inspect",
+              "Inspect the registered game, setup status, enabled MCP integrations and game or playback settings."
+            ]
+          ],
+          "note": "The selector shows one request field. Choose additional fields for the selected operation.",
+          "rows": [
+            [
+              "game",
+              "Inspect project identity and game configuration.",
+              "{\"scope\": \"game\"}"
+            ],
+            [
+              "playback",
+              "Focus on reading, audio and save preferences.",
+              "{\"scope\": \"playback\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Project create",
+          "code": "rendot_project_create",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_project_create",
+              "Create and register a blank RenDot game in an empty Godot project. Poll project inspect for the result."
+            ]
+          ],
+          "note": "Supply a nonempty `title`. The optional `root` defaults to `res://game` and must name a new folder. Poll `rendot_project_inspect` until `setup_running` is false. Godot finishes scanning the new files before setup ends. Check `last_setup.success` and read `last_setup.message` before opening the script.",
+          "rows": [
+            [
+              "Default folder",
+              "Register Pond in the default game directory.",
+              "{\n  \"title\": \"Pond\"\n}"
+            ],
+            [
+              "Choose root",
+              "Create the game under the chosen empty root.",
+              "{\n  \"title\": \"Pond\",\n  \"root\": \"res://pond\"\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Project settings",
+          "code": "rendot_project_settings",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_project_settings",
+              "Update validated RenDot game or playback fields using the settings revision from project inspect."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `scope`, `revision`, `fields`.",
+          "rows": [
+            [
+              "game",
+              "Use the latest revision and supply only the intended game fields.",
+              "{\"scope\": \"game\"}"
+            ],
+            [
+              "playback",
+              "Use the latest revision and supply only the intended playback fields.",
+              "{\"scope\": \"playback\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Project register",
+          "code": "rendot_project_register",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_project_register",
+              "Register a character alias or an existing PackedScene for the RenDot stage or an interaction. Existing entries are protected."
+            ]
+          ],
+          "note": "Supply `kind`, `name` and the latest `revision` from Project inspect. Use `characters_revision` for a character. For either scene kind, include `path` to a saved project-local `.tscn` file. An interaction requires a root script that extends `res://addons/rendot/presentation/story_interaction.gd`. A plain Control returns `INVALID_SCENE` and leaves the registration unchanged.",
+          "rows": [
+            [
+              "character",
+              "Register a speaker alias.",
+              "{\"kind\": \"character\"}"
+            ],
+            [
+              "stage_scene",
+              "Bind an actor to an existing PackedScene.",
+              "{\"kind\": \"stage_scene\"}"
+            ],
+            [
+              "interaction_scene",
+              "Register a resumable puzzle. Replace the revision with the value from your game.",
+              "{\"kind\": \"interaction_scene\", \"name\": \"lock\", \"path\": \"res://game/lock.tscn\", \"revision\": \"<game revision>\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Project build",
+          "code": "rendot_project_build",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_project_build",
+              "Build and publish the registered game from saved story files."
+            ]
+          ],
+          "note": "",
+          "rows": [
+            [
+              "Saved file",
+              "Publish the story as it appears on disk.",
+              "{}"
+            ],
+            [
+              "Unsaved edit",
+              "The edit is still in the buffer. Save the checked revision before rebuilding.",
+              "{}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "script": {
+      "title": "Preview a script change",
+      "goal": "Read the current draft, then check an exact replacement against its revision. Apply and save are separate operations.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Script inspect",
+          "code": "rendot_script_inspect",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_script_inspect",
+              "Read a .rds file or label, find symbols and story links, or list Script Elements. Uses the open editor draft when present."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "rows": [
+            [
+              "read",
+              "Read the current script text and revision.",
+              "{\"action\": \"read\"}"
+            ],
+            [
+              "symbols",
+              "Find an identifier by its role.",
+              "{\"action\": \"symbols\"}"
+            ],
+            [
+              "graph",
+              "Trace links between labels.",
+              "{\"action\": \"graph\"}"
+            ],
+            [
+              "elements",
+              "List supported insertions at the caret.",
+              "{\"action\": \"elements\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Script check",
+          "code": "rendot_script_check",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_script_check",
+              "Compile the current RenDot source and editor drafts without publishing a build. Returns diagnostics with file and line."
+            ]
+          ],
+          "note": "Other fields include `limit`, `offset`.",
+          "rows": [
+            [
+              "First page",
+              "Read the first five diagnostics.",
+              "{\n  \"limit\": 5,\n  \"offset\": 0\n}"
+            ],
+            [
+              "Next page",
+              "Read five more diagnostics if more are available.",
+              "{\n  \"limit\": 5,\n  \"offset\": 5\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Script preview",
+          "code": "rendot_script_preview",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_script_preview",
+              "Compile a proposed revision-checked exact text replacement or Script Element insertion and show the affected text."
+            ]
+          ],
+          "note": "Required fields include `path`, `revision`. Other fields include `element`, `line`, `new_text`, `old_text`, `values`. Here `r2` stands for the latest revision returned by inspection.",
+          "rows": [
+            [
+              "Current revision",
+              "Check the change without writing it.",
+              "{\n  \"path\": \"res://game/scripts/start.rds\",\n  \"revision\": \"r2\",\n  \"old_text\": \"dot \\\"Hi!\\\"\",\n  \"new_text\": \"dot \\\"Hello!\\\"\"\n}"
+            ],
+            [
+              "Stale revision",
+              "Read the latest revision and check the change again.",
+              "{\n  \"path\": \"res://game/scripts/start.rds\",\n  \"revision\": \"r1\",\n  \"old_text\": \"dot \\\"Hi!\\\"\",\n  \"new_text\": \"dot \\\"Hello!\\\"\"\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Script apply",
+          "code": "rendot_script_apply",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_script_apply",
+              "Apply a checked .rds replacement or Script Element insertion. Open scripts receive one Undo step in their buffer. Closed scripts are saved with a source revision check."
+            ]
+          ],
+          "note": "Required fields include `path`, `revision`. Other fields include `element`, `line`, `new_text`, `old_text`, `values`. Here `r2` stands for the latest revision returned by inspection. For a closed script, RenDot checks the edit against the saved versions of other files. An open script can use other drafts during preview.",
+          "rows": [
+            [
+              "Current revision",
+              "Apply the checked change to the editor draft.",
+              "{\n  \"path\": \"res://game/scripts/start.rds\",\n  \"revision\": \"r2\",\n  \"old_text\": \"dot \\\"Hi!\\\"\",\n  \"new_text\": \"dot \\\"Hello!\\\"\"\n}"
+            ],
+            [
+              "Stale revision",
+              "Read the latest revision and check the change again.",
+              "{\n  \"path\": \"res://game/scripts/start.rds\",\n  \"revision\": \"r1\",\n  \"old_text\": \"dot \\\"Hi!\\\"\",\n  \"new_text\": \"dot \\\"Hello!\\\"\"\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Script save",
+          "code": "rendot_script_save",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_script_save",
+              "Save one checked .rds editor buffer without saving other tabs."
+            ]
+          ],
+          "note": "Required fields include `path`, `revision`.  Here `r2` stands for the latest revision returned by inspection.",
+          "rows": [
+            [
+              "Current revision",
+              "Write the checked draft to its file. If it jumps to a label that exists only in another tab’s draft, save that label first.",
+              "{\n  \"path\": \"res://game/scripts/start.rds\",\n  \"revision\": \"r2\"\n}"
+            ],
+            [
+              "Stale revision",
+              "Read the latest revision and check the change again.",
+              "{\n  \"path\": \"res://game/scripts/start.rds\",\n  \"revision\": \"r1\"\n}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "play": {
+      "title": "Control a playtest",
+      "goal": "Use a muted isolated run. Identify its session, player and current interaction before choosing a reply.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Playtest start",
+          "code": "rendot_playtest_start",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_playtest_start",
+              "Start one muted, isolated Godot playtest at a RenDot label, exact compiled file/line, instruction or screen. Poll playtest inspect to locate its player."
+            ]
+          ],
+          "note": "Other fields include `entry`.",
+          "rows": [
+            [
+              "Default",
+              "Start at the start label.",
+              "{}"
+            ],
+            [
+              "Named label",
+              "Start at the compiled pond label.",
+              "{\n  \"entry\": {\n    \"label\": \"pond\"\n  }\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Playtest inspect",
+          "code": "rendot_playtest_inspect",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_playtest_inspect",
+              "List running RenDot players or inspect a specific session: snapshot, screenshot, features or a read-only registered feature. Snapshot can read comma-separated watch paths."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "rows": [
+            [
+              "list",
+              "Choose a target from the available entries.",
+              "{\"action\": \"list\"}"
+            ],
+            [
+              "snapshot",
+              "Read the active wait, watched values and choices. The choices include any queued menu over the wait. Check each row’s selectable flag.",
+              "{\"action\": \"snapshot\"}"
+            ],
+            [
+              "screenshot",
+              "Capture the current player view.",
+              "{\"action\": \"screenshot\"}"
+            ],
+            [
+              "features",
+              "Discover registered debug actions.",
+              "{\"action\": \"features\"}"
+            ],
+            [
+              "feature",
+              "Target one registered feature.",
+              "{\"action\": \"feature\"}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Playtest control",
+          "code": "rendot_playtest_control",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_playtest_control",
+              "Control a specific RenDot session. Actions: pause, step, continue, advance, choose, breakpoint, stop or feature. Dialogue input needs the current interaction token; a breakpoint needs a relative compiled file, line and enabled flag."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`, `session`, `player`.",
+          "rows": [
+            [
+              "pause",
+              "Suspend story execution.",
+              "{\"action\": \"pause\"}"
+            ],
+            [
+              "step",
+              "Execute one debug step.",
+              "{\"action\": \"step\"}"
+            ],
+            [
+              "continue",
+              "Resume execution until the next stop.",
+              "{\"action\": \"continue\"}"
+            ],
+            [
+              "advance",
+              "Use the current snapshot token to advance dialogue. After a Live Script edit takes effect, read a new snapshot before advancing or choosing.",
+              "{\"action\": \"advance\", \"interaction\": \"<snapshot token>\"}"
+            ],
+            [
+              "choose",
+              "Pass the current interaction token and a selectable zero-based index from the snapshot.",
+              "{\"action\": \"choose\", \"interaction\": \"<snapshot token>\", \"index\": 0}"
+            ],
+            [
+              "breakpoint",
+              "Set or clear a stop at an exact compiled location.",
+              "{\"action\": \"breakpoint\"}"
+            ],
+            [
+              "stop",
+              "End the selected playtest.",
+              "{\"action\": \"stop\"}"
+            ],
+            [
+              "feature",
+              "Target one registered feature.",
+              "{\"action\": \"feature\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    },
+    "check": {
+      "title": "Read story coverage",
+      "goal": "Follow the progress of an isolated Story Board check. Compare visited labels with the branches that still need a playthrough.",
+      "tip": "",
+      "notes": [],
+      "examples": [
+        {
+          "kind": "guide",
+          "title": "Story check status",
+          "code": "rendot_story_check_status",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_story_check_status",
+              "Read the progress and paged label coverage of the isolated Story Board check."
+            ]
+          ],
+          "note": "Other fields include `limit`, `offset`.",
+          "rows": [
+            [
+              "First page",
+              "Read the first five coverage rows.",
+              "{\n  \"limit\": 5,\n  \"offset\": 0\n}"
+            ],
+            [
+              "Next page",
+              "Read five more coverage rows if more are available.",
+              "{\n  \"limit\": 5,\n  \"offset\": 5\n}"
+            ]
+          ],
+          "format": "request"
+        },
+        {
+          "kind": "guide",
+          "title": "Story check control",
+          "code": "rendot_story_check_control",
+          "inputs": {},
+          "terms": [
+            [
+              "rendot_story_check_control",
+              "Start or cancel an isolated Story Board check. An optional ending target limits the check."
+            ]
+          ],
+          "note": "The selector shows one request field. Required fields include `action`.",
+          "rows": [
+            [
+              "start",
+              "Begin the selected operation after reviewing its scope.",
+              "{\"action\": \"start\"}"
+            ],
+            [
+              "cancel",
+              "End the running check.",
+              "{\"action\": \"cancel\"}"
+            ]
+          ],
+          "format": "request"
+        }
+      ],
+      "intro": "The request guide illustrates the local tool contract. No requests are sent. Some operations need additional fields for the chosen action."
+    }
+  }
+}

@@ -1,0 +1,2170 @@
+{
+  "id": "audio",
+  "name": "Sound and music",
+  "icon": "music",
+  "pages": {
+    "channels": {
+      "title": "Play and stop a clip",
+      "goal": "A doorbell rings once. A melody can follow a boat all the way down a stream. A channel tells RenDot which recording to replace and which ones may keep playing together.",
+      "tip": "Did you hear the bell? Quick, someone’s here!",
+      "notes": [
+        [
+          "Playback rules",
+          "A new `play` on the same ordinary channel replaces the old track. A list of names plays in order. The channel follows Audio Channel Loops in Game Config, then its built-in default. Use `loop` or `noloop` to override it on a statement."
+        ],
+        [
+          "Fades and level",
+          "On `play`, `fadeout` belongs to the outgoing recording and `fadein` to the replacement. Supply finite nonnegative seconds. `volume` scales the track, which still follows channel and category gain. `stop` clears the queue. Use an explicit `fadeout` on the stop for a gentle exit."
+        ],
+        [
+          "A repeated theme",
+          "Use `invoke music.play(\"puddle.mp3\", if_changed=True)` to keep the current position when the active file is already part of the requested list. This updates the playlist, clears pending tracks and applies the new loop policy."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "One sound for one action",
+          "code": "dot \"Let’s open the shop!\"\nplay sound \"%clip%\"\ndot \"Was that the bell or the door?\"",
+          "inputs": {
+            "clip": [
+              "bell.mp3",
+              "hinge.mp3"
+            ]
+          },
+          "hint": "Click to open the shop. Edit the filename to compare the bell and the hinge.",
+          "listen": true,
+          "short": "Sound",
+          "instruction": "Add a recording under Sounds. Use a catalog name or a quoted filename. Godot imports WAV, Ogg Vorbis and MP3 recordings. Here `bell.mp3` is the brass bell by the door and `hinge.mp3` is the creaky hinge.\n\nClick the picture to reach `play` or edit the filename to hear that file straight away. Opening a lesson is silent. Replay stops this preview. Starting another example gives it the audio output.",
+          "note": "`play sound` starts the selected clip once. Reaching the next dialogue line leaves the clip playing. A second `play` on the same channel takes its place. To let two sounds overlap, send them to separate channels.",
+          "terms": [
+            [
+              "play sound \"bell.mp3\"",
+              "Start a clip on the sound channel. This channel plays once by default.",
+              "play sound sfx wav mp3 ogg",
+              {
+                "clip": "bell.mp3"
+              }
+            ]
+          ],
+          "before": "scene shop\nshow dot bell at left\n"
+        },
+        {
+          "title": "Bring a theme in and out",
+          "code": "dot \"Watch the paper boat.\"\nplay music \"paper-garden.mp3\" fadein %rise% %loop%\ndot \"It’s turning with the current.\"\nstop music fadeout %fall%\ndot \"There it goes.\"",
+          "inputs": {
+            "rise": [
+              "1.5",
+              "0.0",
+              "3.0"
+            ],
+            "loop": [
+              "loop",
+              "noloop"
+            ],
+            "fall": [
+              "2.0",
+              "0.0",
+              "4.0"
+            ]
+          },
+          "hint": "Click once to play. Click again to stop. Editing fadeout plays a short lead-in before the fade.",
+          "listen": true,
+          "short": "Music and fades",
+          "instruction": "Add the theme under Music. The music channel repeats by default, so you can start a track at a location change and leave it running through several lines. A scene change alone does not stop the channel.\n\nGive `fadein` and `fadeout` a duration in seconds. The fade runs alongside the dialogue. The last line of this scene appears as the music begins to die away.",
+          "note": "The theme lasts ten seconds. Stay on the second line to hear it repeat. Choose `noloop` for a single pass. If it has already finished by the time you reach `stop music`, there is nothing left to fade out. Replay returns this example to silence. Editing the release time starts a new audition and advances to the stop after 2.5 seconds. A long fade-in can still be running then.",
+          "terms": [
+            [
+              "play music \"paper-garden.mp3\"",
+              "Start music on the music channel. It loops by default.",
+              "play music theme song"
+            ],
+            [
+              "fadein 1.5",
+              "Bring the clip up to its target level over 1.5 seconds.",
+              "fadein seconds",
+              {
+                "rise": "1.5"
+              }
+            ],
+            [
+              "loop",
+              "Repeat the track. An explicit loop flag takes precedence over the channel default.",
+              "loop",
+              {
+                "loop": "loop"
+              }
+            ],
+            [
+              "noloop",
+              "Play the track once.",
+              "noloop",
+              {
+                "loop": "noloop"
+              }
+            ],
+            [
+              "stop music fadeout 2.0",
+              "Reduce the level to silence over two seconds, then stop playback.",
+              "stop music fadeout",
+              {
+                "fall": "2.0"
+              }
+            ]
+          ],
+          "before": "scene pond\nshow dot boat at right\n",
+          "afterEdit": {
+            "fall": 2.5
+          }
+        },
+        {
+          "title": "Knock during a piano lesson",
+          "code": "dot \"I’ve been practising!\"\nplay music \"puddle.mp3\"\ndot \"Shh! What’s that?\"\nplay sound \"%clip%\"\ndot \"Somebody’s outside.\"\nstop sound\ndot \"Hear the piano?\"\nstop music fadeout 1\ndot \"I’ll go and look!\"",
+          "inputs": {
+            "clip": [
+              "knocks.mp3",
+              "steps.mp3"
+            ]
+          },
+          "hint": "Change footsteps to knocks or advance to hear just the piano.",
+          "listen": true,
+          "short": "Two channels",
+          "instruction": "Put the piano on `music`. Put the noise in the hallway on `sound`. Click twice to hear them together. The next click stops only the hallway sound, so you can still follow the piano phrase.",
+          "note": "A channel plays one recording or playlist at a time. A mixer controls the level of a group of channels. The default Music and Sound controls affect the piano and the hallway separately. To send both to one slider, give both channels the same category under Audio Channel Mixers.",
+          "terms": [
+            [
+              "stop sound",
+              "Stop the current sound without stopping the music.",
+              "stop sound effect"
+            ]
+          ],
+          "before": "scene musicroom\nshow dot listen at right\n",
+          "seek": {
+            "clip": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "queue": {
+      "title": "What plays next?",
+      "goal": "Queue clips when the interval between sounds should follow the recording. Use a second channel when another sound must start before the first one has ended.",
+      "tip": "I put the bell after the rain. It rings all by itself, even if you’re still reading!",
+      "notes": [
+        [
+          "Clip syntax",
+          "Write clause and value pairs inside a single leading pair of angle brackets. Use finite nonnegative numbers for time and gain. A file is required except for silence. Do not place the cutoff before the initial or repeat position."
+        ],
+        [
+          "Sync to another channel",
+          "In `play sound \"<sync music>harmony.ogg\"`, the harmony starts at the active music channel’s playback position. Use recordings with matching timing. Without an active partner the clip uses its own start. This does not lock the clocks together later."
+        ],
+        [
+          "Looping lists",
+          "Pass one name or a nonempty list. Set `loop=False` explicitly for a one-way music queue. A looped playlist repeats after its last track unless another command is queued. If a recording only exists in other languages, playback skips to the next available track. If the entire list is unavailable, playback continues with the queue or stops."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "What should happen after the rain?",
+          "code": "dot \"Listen by the postboxes.\"\nplay sound \"<to %end%>rain.mp3\"\nqueue sound [\"<silence %gap%>\", \"bell.mp3\"] noloop\ndot \"Someone’s coming.\"",
+          "inputs": {
+            "end": [
+              "2",
+              "0.5",
+              "4"
+            ],
+            "gap": [
+              "0.5",
+              "0",
+              "1.5"
+            ]
+          },
+          "hint": "Advance once and wait. Change the gap, then listen again.",
+          "short": "Queue and silence",
+          "listen": true,
+          "instruction": "`play` starts the first clip. `queue` puts the next clip or list of clips on the same channel. The player waits for the current clip to finish before it starts the queue. The script carries on to Dot’s line immediately.\n\nWrite a timing instruction in angle brackets at the start of a filename. `<to 2>` cuts the rain off at the two-second mark. `<silence 0.5>` takes half a second of playback time all by itself. There is no file to add for that pause.",
+          "note": "With the initial settings the bell starts about two and a half seconds after the rain begins. That timing follows playback. A dialogue wait would depend on how the reader advances the text. For a bell that rings while the rain continues, put the clips on different channels instead.",
+          "terms": [
+            [
+              "queue sound",
+              "Add the next sound or playlist on this channel.",
+              "queue playlist"
+            ],
+            [
+              "<to 2>rain.mp3",
+              "Stop at two seconds into the recording.",
+              "clip end cutoff to",
+              {
+                "end": "2"
+              }
+            ],
+            [
+              "<silence 0.5>",
+              "Insert half a second of silence into a playlist.",
+              "silence pause gap",
+              {
+                "gap": "0.5"
+              }
+            ]
+          ],
+          "before": "scene post\nshow dot letter at right\n"
+        },
+        {
+          "title": "Loop a passage inside a recording",
+          "code": "dot \"Keep an ear on the windmill.\"\nplay music \"<from %start% to 7 loop %repeat% volume %level%>windmill.mp3\" loop\ndot \"Hey! It skipped the first bit!\"\nstop music\ndot \"The sails stopped.\"",
+          "inputs": {
+            "start": [
+              "0",
+              "1",
+              "2"
+            ],
+            "repeat": [
+              "4",
+              "3",
+              "5"
+            ],
+            "level": [
+              "0.6",
+              "0.25",
+              "1"
+            ]
+          },
+          "hint": "Stay on the second line until the phrase repeats. Advance to stop it.",
+          "short": "Clip boundaries",
+          "listen": true,
+          "instruction": "A theme can have an introduction and a shorter passage that repeats underneath dialogue. `from`, `to` and the inner `loop` all measure seconds from the beginning of the file. Keep both starting positions at or before the end point.\n\nThere are two uses of `loop` here. Inside the quotes it picks a return point. After the quotes it tells the channel to repeat. A return point on its own cannot turn a one-shot sound into a loop.",
+          "note": "On the first pass the player uses the section from 0 to 7 seconds. It then plays seconds 4 to 7 repeatedly. With `from 2` the introduction lasts five seconds and each repeat still lasts three. Cutoffs are checked once per mixer update, so allow a little room around a hard musical cut.",
+          "terms": [
+            [
+              "<from 2 to 7 loop 4 volume 0.6>",
+              "Enter at 2 seconds, repeat from 4 and trim at 7. Multiply this clip’s level by 0.6.",
+              "from volume loop playback region",
+              {
+                "start": "2",
+                "repeat": "4",
+                "level": "0.6"
+              }
+            ]
+          ],
+          "before": "scene mill\nshow dot map at left\n"
+        },
+        {
+          "title": "Leave out the knock",
+          "code": "dot \"Who’s at the cabin?\"\nplay sound \"<to 2>steps.mp3\"\ninvoke sound.queue(\"knocks.mp3\")\ninvoke sound.queue(\"hinge.mp3\", clear_queue=%clear%)\ndot \"They’re coming in!\"",
+          "inputs": {
+            "clear": [
+              "False",
+              "True"
+            ]
+          },
+          "hint": "Listen for three quick knocks between the footsteps and the hinge.",
+          "short": "Append or replace",
+          "listen": true,
+          "instruction": "Two seconds of footsteps play first. A knock waits in the queue. The last call adds the squeaky door. Its `clear_queue` flag decides what happens to the waiting knock.",
+          "note": "With `False` the door follows the knock. With `True` only the door follows the footsteps. Neither option cuts off the current footsteps. The default for a queue service call is `True`. Use a new `play` to interrupt the current clip.",
+          "terms": [
+            [
+              "sound.queue(\"knocks.mp3\")",
+              "Place a sound after the one playing."
+            ],
+            [
+              "clear_queue=False",
+              "Append to the waiting list. True replaces it.",
+              "clear_queue",
+              {
+                "clear": "False"
+              }
+            ]
+          ],
+          "before": "scene cabin\nshow dot key at right\n"
+        },
+        {
+          "title": "Pay for a balloon",
+          "code": "dot \"One balloon, please!\"\ninvoke audio.play_effect(\"%clip%\")\ndot \"Was that my pocket money or my balloon?\"",
+          "inputs": {
+            "clip": [
+              "coins.mp3",
+              "pop.mp3"
+            ]
+          },
+          "hint": "Swap the coins for the pop.",
+          "before": "scene fair\nshow dot ticket at left\n",
+          "listen": true,
+          "terms": [
+            [
+              "audio.play_effect(filename, channel=None)",
+              "Start one short effect. The optional channel overrides the project setting."
+            ]
+          ],
+          "instruction": "Use `audio.play_effect` when a short sound can start without replacing another effect. Click to hear coins hit the counter. Change the file to hear a balloon pop.",
+          "note": "The optional `channel` argument defaults to `None`, which uses the project effect channel. The default `audio` channel permits overlap, routes to Sound and drops one-shot effects on load. To replace a regular channel instead, pass its name, such as `channel=\"sound\"`. A filename of `None` is silent."
+        },
+        {
+          "title": "Time a curtain call",
+          "code": "dot \"The puppets are bowing.\"\nplay sound \"claps.mp3\"\ninvoke sound.queue(\"spring.mp3\", fadein=%fade%)\ndot \"Here comes the last one!\"",
+          "inputs": {
+            "fade": [
+              "0",
+              "0.8",
+              "1.5"
+            ]
+          },
+          "hint": "A slow fade hides the sharp start of the spring.",
+          "before": "scene theatre\nshow dot clap at right\n",
+          "listen": true,
+          "terms": [
+            [
+              "sound.queue(filename, fadein=0.8)",
+              "Bring in a waiting track over a number of seconds."
+            ]
+          ],
+          "instruction": "The audience claps first. Then the spring puppet jumps. Change just the fade on the queued clip. Listen for the attack of the spring after the last clap.",
+          "note": "The fade begins when the spring reaches the front of the queue. It leaves the applause alone. A short recording can end before a long fade reaches full level. For `sound.queue` the repeat flag defaults to False."
+        }
+      ]
+    },
+    "controls": {
+      "title": "Pan, pause and seek",
+      "goal": "Rain moves from one headphone to the other. A record stops in the middle of a note. A clock shows how many seconds a song has been playing. Each change belongs to one channel.",
+      "tip": "Close your eyes. Which way did the rain go?",
+      "notes": [
+        [
+          "Target a different channel",
+          "Use `music.set_pause(True, channel=\"sound\")` to hold a sound effect. `music.get_pos(channel=\"sound\")` reads its playhead in seconds. Supply the same channel when you resume. Seek takes a finite time. A negative value moves the playhead to zero."
+        ],
+        [
+          "Check what repeats",
+          "`music.get_loop()` returns a copy of the looping playlist or `None`. If a track is waiting, this query checks the last entry in the queue. Use `music.get_playing()` for the current file."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Move a sound across the scene",
+          "code": "dot \"Which way is the rain moving?\"\ninvoke sound.set_pan(-1, 0)\nplay sound \"rain.mp3\" loop\ndot \"It’s coming from the left.\"\ninvoke sound.set_pan(%side%, delay=%travel%)\ninvoke sound.set_volume(%level%, delay=1)\ndot \"Now listen.\"\nstop sound\ndot \"We’re through the clouds!\"",
+          "inputs": {
+            "side": [
+              "1",
+              "0",
+              "-0.5"
+            ],
+            "travel": [
+              "2",
+              "0",
+              "4"
+            ],
+            "level": [
+              "0.45",
+              "1",
+              "0.1"
+            ]
+          },
+          "hint": "Advance twice. Listen in stereo as the rain travels and gets quieter.",
+          "listen": true,
+          "short": "Pan and gain",
+          "instruction": "Set the starting pan before playback to put the rain on the left. Pan runs from `-1` on the left through `0` in the center to `1` on the right. Channel volume runs from silence at `0` to the normal level at `1`. That level still respects the player’s mixer settings.\n\nPan needs a second argument even for an instant change. Use `0` to set it at once. Supply a positive `delay` in seconds for a gradual change. The two ramps below start together on the second click. Volume reaches its target after one second. Pan takes two seconds with the initial settings.",
+          "note": "The level and pan belong to the channel and carry over to its next clip. Set the volume back to `1` and pan to `0` before a new sound that should be centered at full level. To change only one recording’s level, use the volume clause in its filename.",
+          "terms": [
+            [
+              "sound.set_pan(-1, 0)",
+              "Set the sound channel’s pan immediately.",
+              "set_pan stereo left right sound.set_pan"
+            ],
+            [
+              "sound.set_pan(1, delay=2)",
+              "Move to the right over two seconds.",
+              "pan delay",
+              {
+                "side": "1",
+                "travel": "2"
+              }
+            ],
+            [
+              "sound.set_volume(0.45, delay=1)",
+              "Adjust the channel gain over one second.",
+              "volume level sound.set_volume",
+              {
+                "level": "0.45"
+              }
+            ]
+          ],
+          "before": "scene carriage\nshow dot listen at left\n",
+          "seek": {
+            "side": [
+              0,
+              0
+            ],
+            "travel": [
+              0,
+              0
+            ],
+            "level": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "Pause, seek and resume",
+          "code": "dot \"Let’s hear the record.\"\nplay music \"tiptoe.mp3\"\ndot \"Shh! I think I heard Mum.\"\ninvoke music.set_pause(True)\nset state = music.get_state()\nset held = music.get_pause()\nif held:\n    dot \"The record is [state].\"\ninvoke music.seek(%second%)\ninvoke music.set_pause(False)\nset state = music.get_state()\ndot \"It’s [state] again.\"",
+          "inputs": {
+            "second": [
+              "4.0",
+              "0.0",
+              "8.0"
+            ]
+          },
+          "hint": "Click to play. Click again to pause. Change the second to resume there. At four seconds the tune climbs high.",
+          "listen": true,
+          "short": "Pause and seek",
+          "instruction": "Pause keeps a channel open. You can inspect its state or change the position before sound resumes. `music.seek` takes an absolute position in seconds on a seekable stream. The next click in this scene resumes the same track from the chosen point.\n\nUse `music.get_pause()` for a yes or no decision. Use `music.get_state()` when the distinction between an explicit stop and a natural ending matters. The quoted words it returns are ordinary strings that can appear in dialogue or a condition.",
+          "note": "A track waiting on pause reports `\"paused\"`. Resuming changes it to `\"playing\"`. A channel that finished on its own reports `\"ended\"`. An unused or explicitly stopped channel reports `\"idle\"`. The value in `state` is a snapshot. The second assignment reads it again after the change.",
+          "terms": [
+            [
+              "music.set_pause(True)",
+              "Hold the stream. False lets it play again.",
+              "music.set_pause pause resume"
+            ],
+            [
+              "music.seek(4.0)",
+              "Move to four seconds into the track.",
+              "music.seek position",
+              {
+                "second": "4.0"
+              }
+            ],
+            [
+              "music.get_state()",
+              "Read idle, playing, paused or ended on the music channel.",
+              "music.get_state channel state"
+            ],
+            [
+              "music.get_pause()",
+              "Read the paused flag as a Boolean.",
+              "music.get_pause"
+            ]
+          ],
+          "before": "scene attic\nshow dot secret at left\n",
+          "seek": {
+            "second": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "Read the playback clock",
+          "code": "dot \"How long is one turn?\"\nplay music \"%track%\" noloop\ninvoke music.pump()\nset title = music.get_playing()\nset length = music.get_duration()\ndot \"[title] lasts [length:.1f] seconds.\"\nset at_time = music.get_pos()\nif music.is_playing():\n    dot \"We’re [at_time:.1f] seconds in.\"\nelse:\n    dot \"It already finished.\"",
+          "inputs": {
+            "track": [
+              "lemonade.mp3",
+              "cups.mp3",
+              "chirp.mp3"
+            ]
+          },
+          "hint": "Advance again during the sound, or let it end first and compare the two replies.",
+          "listen": true,
+          "short": "Playback clock",
+          "instruction": "Dot is timing sounds for the fair. Try the long tune, a rattle of cups and a little bird call. The first number is the length of the whole recording.\n\nNormally the player updates its audio when it reaches an interaction such as dialogue. Use `music.pump()` if the very next statement needs a live stream. Here it opens the file so the script can ask for the duration before showing the second line.",
+          "note": "The clock measures seconds. Its value is sampled once when the reader advances. The conditional protects the formatting expression from a missing position after a clip has ended. A stream with no known duration reports zero, so check the duration before dividing by it to make a progress bar.",
+          "terms": [
+            [
+              "music.pump()",
+              "Apply pending audio changes immediately and continue the script.",
+              "music.pump sync"
+            ],
+            [
+              "music.get_playing()",
+              "Read the active filename or None.",
+              "music.get_playing file"
+            ],
+            [
+              "music.get_duration()",
+              "Read the duration in seconds. Zero means unknown.",
+              "music.get_duration length"
+            ],
+            [
+              "music.get_pos()",
+              "Read the current time or None for an inactive channel.",
+              "music.get_pos elapsed time"
+            ],
+            [
+              "music.is_playing()",
+              "Check whether a channel has an active clip. Paused clips remain active.",
+              "music.is_playing active"
+            ]
+          ],
+          "before": "scene fair\nshow dot ticket at left\n"
+        }
+      ]
+    },
+    "routing": {
+      "title": "Channels and mixers",
+      "goal": "The spoon in a teacup can follow the Music slider or the Sound slider. A seaside scene can have a fixed queue. At the shop, a Godot method can decide what the next visitor sounds like.",
+      "tip": "I’m stirring my tea. Can you make my spoon really, really quiet?",
+      "notes": [
+        [
+          "Custom channels",
+          "In Game Config, add the channel name to Audio Channel Mixers, point it to an existing category and set Audio Channel Loops. Use a separate name for each recording that can run independently. During initialization `music.set_mixer` also accepts `\"sfx\"` as an alias for `\"sound\"`."
+        ],
+        [
+          "Queue lifetime",
+          "A callback is a registered Godot query. Its result supplies audio files to the channel. Returning `None` or an empty result leaves it alone. Unregister the method before stopping if the scene is over."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Choose which setting controls a channel",
+          "code": "dot \"I’m stirring in the sugar.\"\ninvoke sound.play(\"cups.mp3\", relative_volume=%level%)\nset file = sound.get_playing()\ndot \"I hear [file]!\"\ninvoke sound.stop()\ndot \"There. All stirred in!\"",
+          "inputs": {
+            "category": [
+              "sound",
+              "music"
+            ],
+            "level": [
+              "0.6",
+              "0.2",
+              "1"
+            ]
+          },
+          "hint": "Change the category from sound to music. The spoon becomes much quieter.",
+          "listen": true,
+          "short": "Mixer assignment",
+          "top": "initialize 0:\n    invoke music.set_mixer(\"sound\", \"%category%\")\n",
+          "instruction": "The first argument to `music.set_mixer` names the playback channel. The second names a category in Game Config. Make the assignment during initialization, before any scene plays. Use a category that already has a bus in your Godot audio layout. Add `default=True` to supply a fallback only when the channel has no assignment.",
+          "note": "Music starts at 18% and Sound at 100% in this example. Both settings act before the main output. The player can change them in game. Switching the category leaves the channel name and the filename alone. The independent `relative_volume` multiplier affects just this recording. `sound.stop()` still stops it in both cases.",
+          "terms": [
+            [
+              "music.set_mixer(\"sound\", \"music\")",
+              "During initialization, send sound through the Music category.",
+              "music.set_mixer channel bus mixer",
+              {
+                "category": "music"
+              }
+            ],
+            [
+              "sound.play(\"cups.mp3\", relative_volume=0.6)",
+              "Start one sound at 60 percent of the channel gain.",
+              "sound.play relative_volume",
+              {
+                "level": "0.6"
+              }
+            ],
+            [
+              "sound.get_playing()",
+              "Read the active filename on sound.",
+              "sound.get_playing"
+            ],
+            [
+              "sound.stop()",
+              "Stop the current sound and clear its queue.",
+              "sound.stop"
+            ]
+          ],
+          "before": "scene kitchen\nshow dot giggle at right\n",
+          "catalog": {
+            "playback": {
+              "music_volume": 0.18,
+              "sound_volume": 1.0
+            }
+          }
+        },
+        {
+          "title": "Let the script choose the next clip",
+          "code": "dot \"I hear waves. Is that a bird too?\"\ninvoke music.play(\"<to %length%>surf.mp3\", loop=False)\ninvoke music.queue(\"chirp.mp3\", loop=False)\ndot \"I’ll listen here.\"\ninvoke music.stop(fadeout=0.5)\ndot \"Time to go.\"",
+          "inputs": {
+            "length": [
+              "1.5",
+              "0.5",
+              "3"
+            ]
+          },
+          "hint": "Wait for the bird. Advance early to hear the fade cancel the waiting clip.",
+          "listen": true,
+          "short": "A fixed queue",
+          "instruction": "For a known sequence, start a single pass and name the next track immediately. You can send any registered audio file to the music channel. A statement works well for fixed filenames. The `music.play` and `music.queue` calls also accept a filename expression or a list selected by your story.",
+          "note": "The last click stops the entire channel, including anything still waiting. An early click fades the surf. A later click can catch the chirp instead. Setting `loop=False` explicitly keeps the second recording from chirping again on a channel whose default is to repeat.",
+          "terms": [
+            [
+              "music.play(\"<to 1.5>surf.mp3\", loop=False)",
+              "Play one truncated clip once on music.",
+              "music.play once",
+              {
+                "length": "1.5"
+              }
+            ],
+            [
+              "music.queue(\"chirp.mp3\", loop=False)",
+              "Play the chirp once after the current clip.",
+              "music.queue playlist"
+            ],
+            [
+              "music.stop(fadeout=0.5)",
+              "Fade this channel for half a second and discard its queue.",
+              "music.stop fadeout"
+            ]
+          ],
+          "before": "scene beach\nshow dot shell at left\n"
+        },
+        {
+          "title": "Refill an empty queue from Godot",
+          "code": "dot \"Will you mind the door?\"\nplay sound \"<to %length%>rain.mp3\"\ninvoke music.set_queue_empty_callback(\"door.next_bell\", channel=\"sound\")\ndot \"Another visitor!\"\ninvoke music.set_queue_empty_callback(None, channel=\"sound\")\nstop sound\ndot \"Closed for lunch.\"",
+          "inputs": {
+            "length": [
+              "1",
+              "2",
+              "0.5"
+            ]
+          },
+          "hint": "Wait for a second ring. Advance to remove the callback and stop the channel.",
+          "listen": true,
+          "short": "An empty queue",
+          "instruction": "Sometimes you only know the next file when the current one starts. Register a Story Method query that takes no arguments. Give it a name in Game Config, then pass that name to `music.set_queue_empty_callback`. Use the `channel` argument to target sound. The default target is music.\n\nThe sample project binds `door.next_bell` to a Godot method declared as `static func next_bell() -> String`. Its body is `return \"bell.mp3\"`. Each time there is room for another clip it supplies the same bell. Your query can choose a filename or playlist from the current game situation instead.",
+          "note": "“Empty” means there is nothing waiting after the current track. RenDot can request the next file while you still hear the rain. An empty result leaves the queue alone. Passing `None` removes the registration. It leaves any clip already queued in place, which is why closing the shop also stops sound.",
+          "terms": [
+            [
+              "music.set_queue_empty_callback(\"door.next_bell\", channel=\"sound\")",
+              "Request a filename or list from a registered zero-argument query.",
+              "music.set_queue_empty_callback refill callback"
+            ],
+            [
+              "music.set_queue_empty_callback(None, channel=\"sound\")",
+              "Remove the query for this channel.",
+              "unregister clear callback"
+            ]
+          ],
+          "before": "scene shop\nshow dot bell at right\n"
+        }
+      ]
+    },
+    "filters": {
+      "title": "Frequencies and volume",
+      "goal": "The same tune can come from a record player beside you or drift through a closed door. A filter changes the samples passing through a channel. The original recording stays intact.",
+      "tip": "It sounds all muffly. Did somebody shut the door?",
+      "notes": [
+        [
+          "One chain per channel",
+          "Pass up to 32 effects. Each channel gets its own processing state. An empty chain or `None` clears the default. Use `replace=True` to change the playing clip and the entries already in its queue as well."
+        ],
+        [
+          "Q and range",
+          "Frequency defaults to 350 Hz and Q to 1. The four cutoff and band filters allow Q down to zero. Allpass and Peaking need a value strictly above zero. Shelf and peak gain is in dB. The linear multiplier in Multiply uses a different scale."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Open the door halfway through a tune",
+          "code": "dot \"Listen through the door.\"\ninvoke music.set_audio_filter(\"music\", audio_filter.lowpass(%cutoff%))\nplay music \"paper-garden.mp3\"\ndot \"Can you make out the tune?\"\ninvoke music.set_audio_filter(\"music\", None, replace=True, duration=%fade%)\ndot \"Come inside.\"",
+          "inputs": {
+            "cutoff": [
+              "440",
+              "180",
+              "1400"
+            ],
+            "fade": [
+              "0.5",
+              "0",
+              "2"
+            ]
+          },
+          "hint": "Click once to hear the music through the door. Click again to open it. Changing the fade opens it after a short lead-in.",
+          "listen": true,
+          "short": "Install and clear",
+          "instruction": "Put `music.set_audio_filter` before `play` to choose a chain for the next clip on a channel. The first argument is the channel name. The second is one filter, a list in processing order or `None` for an unfiltered signal. A low-pass filter attenuates frequencies above its cutoff. Try moving the cutoff from 440 Hz down to 180 Hz. The first click plays the tune behind the door. The second removes the filter. Editing the cutoff starts a fresh comparison from the first note.",
+          "note": "By default, changing the chain affects new play and queue commands. The second call needs `replace=True` because the tune is already playing. It updates the current stream and its queue. `duration` is the crossfade time in seconds. Use zero for an immediate switch. The default is 0.016 seconds.\n\nSaving preserves the settings for current, queued and future clips. A load starts the filters with empty buffers. The previous room’s echo cannot follow you into the restored scene.",
+          "terms": [
+            [
+              "music.set_audio_filter(\"music\", audio_filter.lowpass(440))",
+              "Choose a filter for future clips on the named channel.",
+              "music.set_audio_filter lowpass cutoff",
+              {
+                "cutoff": "440"
+              }
+            ],
+            [
+              "audio_filter.lowpass(440)",
+              "Reduce frequencies above 440 Hz.",
+              "audio_filter.lowpass low pass",
+              {
+                "cutoff": "440"
+              }
+            ],
+            [
+              "None, replace=True, duration=0.5",
+              "Remove the current and queued filters over half a second.",
+              "clear filter crossfade duration replace",
+              {
+                "fade": "0.5"
+              }
+            ]
+          ],
+          "before": "scene cabin\nshow dot key at right\n",
+          "afterEdit": {
+            "fade": 1.4
+          }
+        },
+        {
+          "title": "",
+          "code": "dot \"Hear the big, low notes?\"\nplay music \"carousel.mp3\"\ndot \"Here comes the little whistle.\"\ninvoke music.set_audio_filter(\"music\", audio_filter.highpass(%frequency%, q=%q%), replace=True, duration=0.1)\ndot \"Can you still hear the big one?\"\nstop music\ndot \"Off we go!\"",
+          "inputs": {
+            "frequency": [
+              "1200",
+              "300",
+              "3000"
+            ],
+            "q": [
+              "1",
+              "0.5",
+              "2"
+            ]
+          },
+          "hint": "Listen for the deep tuba below the high whistle. Raise the cutoff to hear the low part drop out.",
+          "group": "Keep or remove a band of frequencies",
+          "tab": "High-pass",
+          "listen": true,
+          "note": "A high-pass filter reduces sound below its cutoff. With 3000 Hz selected you hear mostly the bright edge of each note. For a thin speaker sound, use this together with a low-pass filter farther up the spectrum.",
+          "terms": [
+            [
+              "audio_filter.highpass(1200, q=1)",
+              "Attenuate frequencies below the cutoff.",
+              "audio_filter.highpass high pass",
+              {
+                "frequency": "1200",
+                "q": "1"
+              }
+            ]
+          ],
+          "instruction": "Frequency is measured in hertz. These filters accept 20 to 20500 Hz. Omit the center frequency to use 350 Hz. `q` defaults to 1 and controls the shape around the cutoff. On a band-pass or notch filter a higher Q narrows the affected band.\n\nClick once to hear the recording, again to apply the filter and a third time to stop. An edit starts at the beginning with the filter already applied. Replay takes you back to the first line.",
+          "before": "scene fair\nshow dot ticket at left\n",
+          "seek": {
+            "frequency": [
+              0,
+              0
+            ],
+            "q": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "dot \"Can my paper plane pick up the radio?\"\nplay music \"tiptoe.mp3\"\ndot \"Let’s tune it.\"\ninvoke music.set_audio_filter(\"music\", audio_filter.bandpass(%frequency%, q=%q%), replace=True, duration=0.1)\ndot \"It sounds like a tiny speaker!\"\nstop music\ndot \"We lost the station.\"",
+          "inputs": {
+            "frequency": [
+              "900",
+              "350",
+              "1800"
+            ],
+            "q": [
+              "2",
+              "0.5",
+              "5"
+            ]
+          },
+          "hint": "Raise Q to concentrate the sound around the center frequency.",
+          "group": "Keep or remove a band of frequencies",
+          "tab": "Band-pass",
+          "listen": true,
+          "note": "A band-pass filter keeps a region around its center and reduces the parts above and below it. With a center of 900 Hz, compare a broad band at 0.5 with a much narrower one at 5.",
+          "terms": [
+            [
+              "audio_filter.bandpass(900, q=2)",
+              "Keep the band around the center.",
+              "audio_filter.bandpass band pass"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene school\nshow dot plane at right\n",
+          "seek": {
+            "frequency": [
+              0,
+              0
+            ],
+            "q": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "dot \"There’s a little flute in there.\"\nplay music \"windmill.mp3\"\ndot \"I’ll make a gap for it.\"\ninvoke music.set_audio_filter(\"music\", audio_filter.notch(%frequency%, q=%q%), replace=True, duration=0.1)\ndot \"Can you hear what’s left?\"\nstop music\ndot \"The sails stopped.\"",
+          "inputs": {
+            "frequency": [
+              "900",
+              "440",
+              "1800"
+            ],
+            "q": [
+              "1",
+              "0.5",
+              "5"
+            ]
+          },
+          "hint": "Move the notch to 440 Hz and compare a wide dip with a narrow one.",
+          "group": "Keep or remove a band of frequencies",
+          "tab": "Notch",
+          "listen": true,
+          "note": "A notch rejects the band around the center. The low notes and high harmonics on either side survive. A narrow notch can remove an intrusive tone without taking away a whole octave.",
+          "terms": [
+            [
+              "audio_filter.notch(900, q=1)",
+              "Reduce the band around the center.",
+              "audio_filter.notch reject"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene mill\nshow dot scout at left\n",
+          "seek": {
+            "frequency": [
+              0,
+              0
+            ],
+            "q": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "dot \"I hear big boots on the bridge.\"\nplay music \"footprints.mp3\"\ndot \"Let’s make them lighter.\"\ninvoke music.set_audio_filter(\"music\", audio_filter.lowshelf(%frequency%, gain=%db%), replace=True, duration=0.1)\ndot \"Little steps now?\"\nstop music\ndot \"They’re across!\"",
+          "inputs": {
+            "frequency": [
+              "600",
+              "300",
+              "1200"
+            ],
+            "db": [
+              "-12",
+              "0",
+              "3"
+            ]
+          },
+          "hint": "Compare a cut of 12 dB with zero gain.",
+          "group": "Adjust a frequency range or the entire signal",
+          "tab": "Low shelf",
+          "listen": true,
+          "note": "A low shelf raises or lowers the low end. Set gain to zero to compare the original balance. Even a deep cut leaves some bass, which can make a distant sound easier to recognize.",
+          "terms": [
+            [
+              "audio_filter.lowshelf(600, gain=-12)",
+              "Change the level below a shelf frequency.",
+              "audio_filter.lowshelf bass"
+            ]
+          ],
+          "instruction": "Frequency and gain answer different questions. Frequency picks where a change happens. Gain sets how much louder or quieter that part becomes. The shelf and peaking filters accept gain from −80 to 12.04 dB and start at 0 dB. Keep some headroom when boosting a band so that loud notes still fit.\n\nClick once to hear the recording, again to apply the filter and a third time to stop. An edit starts at the beginning with the filter already applied. Replay takes you back to the first line.",
+          "before": "scene bridge\nshow dot acorn at right\n",
+          "seek": {
+            "frequency": [
+              0,
+              0
+            ],
+            "db": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "dot \"Those little stars go ting!\"\nplay music \"starlight.mp3\"\ndot \"Let’s put a blanket over them.\"\ninvoke music.set_audio_filter(\"music\", audio_filter.highshelf(%frequency%, gain=%db%), replace=True, duration=0.1)\ndot \"Did the tinkly bit get softer?\"\nstop music\ndot \"Good night.\"",
+          "inputs": {
+            "frequency": [
+              "1500",
+              "700",
+              "3000"
+            ],
+            "db": [
+              "-12",
+              "0",
+              "3"
+            ]
+          },
+          "hint": "Listen to the attack of each note as you lower the high shelf.",
+          "group": "Adjust a frequency range or the entire signal",
+          "tab": "High shelf",
+          "listen": true,
+          "note": "The high shelf changes everything above its frequency. A small cut can take the brittle edge off a bright recording. Set `gain=0` for an unchanged level on both sides of the shelf.",
+          "terms": [
+            [
+              "audio_filter.highshelf(1500, gain=-12)",
+              "Adjust the high end.",
+              "audio_filter.highshelf treble"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene attic\nshow dot lantern at left\n",
+          "seek": {
+            "frequency": [
+              0,
+              0
+            ],
+            "db": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "dot \"I’ve got a piano lesson today.\"\nplay music \"puddle.mp3\"\ndot \"What if I turn just the middle down?\"\ninvoke music.set_audio_filter(\"music\", audio_filter.peaking(%frequency%, q=%q%, gain=%db%), replace=True, duration=0.1)\ndot \"Can you pick out those notes?\"\nstop music\ndot \"Time for my homework.\"",
+          "inputs": {
+            "frequency": [
+              "1000",
+              "450",
+              "2200"
+            ],
+            "q": [
+              "1",
+              "0.5",
+              "5"
+            ],
+            "db": [
+              "-12",
+              "0",
+              "6"
+            ]
+          },
+          "hint": "Listen for a dip in the middle, then try a boost at the same frequency.",
+          "group": "Adjust a frequency range or the entire signal",
+          "tab": "Peaking",
+          "listen": true,
+          "note": "Peaking adjusts one region and returns to the original level on both sides. A positive Q sets its width. Pick a low Q for a broad change in color or a high Q to isolate one sound. The default gain of zero makes the filter neutral.",
+          "terms": [
+            [
+              "audio_filter.peaking(1000, q=1, gain=-12)",
+              "Cut or boost a band around 1000 Hz.",
+              "audio_filter.peaking parametric eq"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene musicroom\nshow dot books at right\n",
+          "seek": {
+            "frequency": [
+              0,
+              0
+            ],
+            "q": [
+              0,
+              0
+            ],
+            "db": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "dot \"Someone’s playing by the flowers.\"\nplay music \"terrace.mp3\"\ndot \"Let’s take a few steps back.\"\ninvoke music.set_audio_filter(\"music\", audio_filter.gain(%db%), replace=True, duration=0.1)\ndot \"Does it sound farther away?\"\nstop music\ndot \"We’re home!\"",
+          "inputs": {
+            "db": [
+              "-6",
+              "-18",
+              "0",
+              "3"
+            ]
+          },
+          "hint": "Change −6 to −18 dB, then try 0 dB to hear the original guitar.",
+          "group": "Adjust a frequency range or the entire signal",
+          "tab": "Gain",
+          "listen": true,
+          "note": "Gain applies the same change to every frequency. Its range is −80 to 24 dB. A change of −6 dB roughly halves the amplitude. Changing the channel’s filter later removes this gain along with the rest of the chain.",
+          "terms": [
+            [
+              "audio_filter.gain(-6)",
+              "Apply a uniform change in decibels.",
+              "audio_filter.gain decibel"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene sunflowers\nshow dot daisy at right\n",
+          "seek": {
+            "db": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "dot \"I’m mixing a song with my lemonade.\"\nplay music \"lemonade.mp3\"\ndot \"Half a cup of music, please.\"\ninvoke music.set_audio_filter(\"music\", audio_filter.multiply(%factor%), replace=True, duration=0.1)\ndot \"How full is your cup?\"\nstop music\ndot \"All gone!\"",
+          "inputs": {
+            "factor": [
+              "0.5",
+              "0.2",
+              "1",
+              "0"
+            ]
+          },
+          "hint": "Choose 1 for the original signal or 0 to silence the filtered signal.",
+          "group": "Adjust a frequency range or the entire signal",
+          "tab": "Multiply",
+          "listen": true,
+          "note": "Multiply scales each sample by a linear factor between 0 and 15.84. A factor of 0.5 is half amplitude. This is useful when a separate calculation already gives you a linear level.",
+          "terms": [
+            [
+              "audio_filter.multiply(0.5)",
+              "Multiply sample amplitude by a linear factor.",
+              "audio_filter.multiply linear amplitude"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene kitchen\nshow dot giggle at right\n",
+          "seek": {
+            "factor": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "title": "Allpass · change phase without changing the level",
+          "code": "invoke music.set_audio_filter(\"music\", audio_filter.allpass(%frequency%, q=%q%))\ndot \"The waves are taking turns!\"",
+          "inputs": {
+            "frequency": [
+              "1000",
+              "200",
+              "2500"
+            ],
+            "q": [
+              "1",
+              "0.5",
+              "4"
+            ]
+          },
+          "hint": "Move the filter’s center away from 1000 Hz. Then try changing Q.",
+          "note": "Both curves use the same vertical scale. At the center frequency the phase shift is half a cycle for every positive Q. Away from the center, increasing Q narrows the range that shifts strongly. A phase shift can be easier to hear in a feedback loop.",
+          "terms": [
+            [
+              "audio_filter.allpass(1000, q=1)",
+              "Shift phase around a center frequency. Q must be positive.",
+              "audio_filter.allpass phase"
+            ]
+          ],
+          "instruction": "Two waves of the same height can reach their peaks at different times. That offset is a phase shift. A steady tone can sound almost unchanged on its own. Here you can see the difference in silence.\n\nRenDot sends a 1 kHz test tone through the selected filter. The dotted curve is the original signal. The solid curve is the result. At a center frequency of 1000 Hz, the output reaches a trough at each original crest. Choose 200 Hz and the crests come closer together.",
+          "before": "scene beach\nshow dot shell at left\n",
+          "short": "See a phase shift",
+          "inspect": "phase"
+        }
+      ]
+    },
+    "echo": {
+      "title": "Echo and reverb",
+      "goal": "A knock can reach the listener late. A balloon can pop once and seem to pop twice. Learn when to delay the whole signal, when to mix in a copy and when to let sound bounce around a space.",
+      "tip": "I clapped four times. The whole room clapped with me!",
+      "notes": [
+        [
+          "Order matters",
+          "A list such as `[audio_filter.reverb(0.5), audio_filter.lowpass(440)]` filters the output of the reverb. Reverse the order to feed the softened signal into the reverb. `audio_filter.sequence` can take the list or separate positional filter values."
+        ],
+        [
+          "What gets reused",
+          "RenDot saves the settings of a chain. Identical settings on separate channels have separate histories. Within one uninterrupted queue, leaving the chain in place lets the next clip share the echoes. Loading a save resets the history."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "",
+          "code": "dot \"Someone tapped on the door.\"\ninvoke music.set_audio_filter(\"sound\", audio_filter.delay(%waitTime%))\nplay sound \"knocks.mp3\"\ndot \"How long did the taps take?\"",
+          "inputs": {
+            "waitTime": [
+              "0.4",
+              "0.1",
+              "1.0"
+            ]
+          },
+          "hint": "Count from the click to the first knock. Choose 1.0 to hear a full second of silence first.",
+          "group": "Place a second strike",
+          "tab": "Delay",
+          "listen": true,
+          "note": "The delay sends only the processed sound to the output. All three taps arrive late by the same interval. The distance between them stays the same.",
+          "terms": [
+            [
+              "audio_filter.delay(0.4)",
+              "Output the recording once after the specified delay.",
+              "audio_filter.delay tap seconds"
+            ]
+          ],
+          "instruction": "A delay stores incoming audio for a short interval. RenDot accepts 0.01 to 1.5 seconds. To hear an echo, keep the original strike and mix in a delayed copy. The original signal is called dry. The processed copy is called wet.",
+          "before": "scene shop\nshow dot listen at left\n"
+        },
+        {
+          "title": "",
+          "code": "dot \"Only one balloon left!\"\ninvoke music.set_audio_filter(\"sound\", audio_filter.mix(audio_filter.null_filter(), audio_filter.delay(%waitTime%)))\nplay sound \"pop.mp3\"\ndot \"Did it pop twice?\"",
+          "inputs": {
+            "waitTime": [
+              "0.4",
+              "0.1",
+              "1.0"
+            ]
+          },
+          "hint": "Wait for a second pop. With a one-second delay you can count both.",
+          "group": "Place a second strike",
+          "tab": "Mix",
+          "listen": true,
+          "note": "The null filter passes the input through unchanged. Mix combines that dry path with a single delay. Either order works. For a quieter return use the Wet and dry tab.",
+          "terms": [
+            [
+              "audio_filter.null_filter()",
+              "Pass the original signal through unchanged.",
+              "audio_filter.null_filter dry"
+            ],
+            [
+              "audio_filter.mix(audio_filter.null_filter(), audio_filter.delay(0.4))",
+              "Combine the direct signal with one delay tap.",
+              "audio_filter.mix parallel tap"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene treehouse\nshow dot cheer at left\n"
+        },
+        {
+          "title": "",
+          "code": "dot \"My penny fell!\"\ninvoke music.set_audio_filter(\"sound\", audio_filter.wet_dry(audio_filter.delay(0.4), wet=%wet%, dry=%dry%))\nplay sound \"coins.mp3\"\ndot \"I heard it bounce.\"",
+          "inputs": {
+            "wet": [
+              "0.35",
+              "0",
+              "1"
+            ],
+            "dry": [
+              "1",
+              "0",
+              "0.5"
+            ]
+          },
+          "hint": "Set dry to 0 and leave wet above 0 to hear just the delayed coin. With both at 0 the output is silent.",
+          "group": "Place a second strike",
+          "tab": "Wet and dry",
+          "listen": true,
+          "note": "The two amounts are independent linear gains from 0 to 1. They can add up to more than one, so compare levels at a comfortable volume. This wrapper accepts a delay or a reverb whose own wet and dry levels are both 1.",
+          "terms": [
+            [
+              "audio_filter.wet_dry(audio_filter.delay(0.4), wet=0.35, dry=1)",
+              "Keep the original and add one quieter repeat.",
+              "audio_filter.wet_dry blend mix"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene bakery\nshow dot giggle at left\n"
+        },
+        {
+          "title": "",
+          "code": "dot \"Let’s clap for the puppets.\"\ninvoke music.set_audio_filter(\"sound\", audio_filter.reverb(resonance=%size%, dampening=%frequency%, wet=%amount%, dry=1))\nplay sound \"claps.mp3\"\ndot \"Is anyone else clapping?\"",
+          "inputs": {
+            "size": [
+              "0.75",
+              "0.2",
+              "0.95"
+            ],
+            "frequency": [
+              "880",
+              "250",
+              "5000"
+            ],
+            "amount": [
+              "0.4",
+              "0",
+              "0.8"
+            ]
+          },
+          "hint": "Try resonance 0.2 and 0.95. Listen after the last clap.",
+          "group": "Give the room a tail",
+          "tab": "Reverb",
+          "listen": true,
+          "note": "Resonance runs from 0 to 1 and defaults to 0.5. Higher values give the room more time to ring. Dampening is a nonnegative frequency in hertz, initially 880. A lower value darkens the tail. Wet and dry each default to 1.",
+          "terms": [
+            [
+              "audio_filter.reverb(resonance=0.75, dampening=880, wet=0.4, dry=1)",
+              "Add a room response and keep the direct strike.",
+              "audio_filter.reverb resonance dampening wet dry"
+            ]
+          ],
+          "instruction": "Reverb blends many reflections together. A comb filter sends a delayed copy back into the same delay, making regularly spaced repeats. Keep the filter unchanged between queued clips if you want the last sound to spill into the next one.",
+          "before": "scene theatre\nshow dot clap at right\n"
+        },
+        {
+          "title": "",
+          "code": "dot \"Pip dropped a spring down there!\"\ninvoke music.set_audio_filter(\"sound\", audio_filter.comb(%delay%, multiplier=%amount%, wet=%wet%))\nplay sound \"<to 0.22>spring.mp3\"\ndot \"How deep do you think it is?\"",
+          "inputs": {
+            "delay": [
+              "0.3",
+              "0.12",
+              "0.6"
+            ],
+            "amount": [
+              "0.5",
+              "0.25",
+              "0.75"
+            ],
+            "wet": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Only 0.22 seconds of the spring play. Count the repeats that follow. With wet set to False, the first sound arrives one delay later.",
+          "group": "Give the room a tail",
+          "tab": "Comb",
+          "listen": true,
+          "note": "With a multiplier of 0.5 each return has half the preceding amplitude. `wet=True` includes the direct sound. `False` leaves only the repeats. The multiplier can run from −1 to 1. Negative values invert the returning signal. The default of 1 keeps the loop at full strength, so specify a smaller magnitude for a natural decay.",
+          "terms": [
+            [
+              "audio_filter.comb(0.3, multiplier=0.5, wet=True)",
+              "Feed back a delayed signal every 0.3 seconds.",
+              "audio_filter.comb echo feedback",
+              {
+                "wet": "True"
+              }
+            ],
+            [
+              "wet=False",
+              "Leave the direct sound out of the comb output.",
+              "comb repeats only",
+              {
+                "wet": "False"
+              }
+            ]
+          ],
+          "instruction": "",
+          "before": "scene canyon\nshow dot scout at right\n"
+        },
+        {
+          "title": "",
+          "code": "dot \"One tiny bird in a big, big wood.\"\ninvoke music.set_audio_filter(\"sound\", audio_filter.comb([0.2, %right%], filter=audio_filter.lowpass(%frequency%), multiplier=0.6))\nplay sound \"<to 0.44>chirp.mp3\"\ndot \"Which side did you hear first?\"",
+          "inputs": {
+            "right": [
+              "0.35",
+              "0.2",
+              "0.5"
+            ],
+            "frequency": [
+              "1200",
+              "400",
+              "4000"
+            ]
+          },
+          "hint": "Listen in stereo. Match the two delays, then separate them again.",
+          "group": "Give the room a tail",
+          "tab": "Stereo feedback",
+          "listen": true,
+          "note": "A pair of delays sets the left and right times independently. Each return passes through the inner filter before it feeds the next one. This low-pass filter takes a little more brightness out of every repeat. The feedback path accepts the null filter, gain, multiply, low-pass, high-pass, band-pass, notch, allpass and peaking filters, individually or in sequence. Keep the total loop gain below one for a fading echo.",
+          "terms": [
+            [
+              "audio_filter.comb([0.2, 0.35], filter=audio_filter.lowpass(1200), multiplier=0.6)",
+              "Filter every return with separate left and right delay times.",
+              "comb stereo feedback lowpass"
+            ]
+          ],
+          "instruction": "",
+          "before": "scene woods\nshow dot acorn at left\n"
+        },
+        {
+          "title": "Carry an echo across two clips",
+          "code": "dot \"Someone’s here with the mail.\"\nset echo = audio_filter.comb(0.4, multiplier=%amount%)\nset room = audio_filter.sequence([audio_filter.gain(-6), echo])\ninvoke music.set_audio_filter(\"sound\", room)\nplay sound \"<to 0.3>bell.mp3\"\nqueue sound \"<to 0.7>rain.mp3\"\nqueue sound \"<silence %tail%>\"\ndot \"I still hear the bell in the rain!\"",
+          "inputs": {
+            "amount": [
+              "0.6",
+              "0.3",
+              "0.8"
+            ],
+            "tail": [
+              "1",
+              "3",
+              "0"
+            ]
+          },
+          "hint": "Click once and wait. The first repeat arrives after the rain starts.",
+          "listen": true,
+          "short": "Filter order",
+          "instruction": "Use a list or `audio_filter.sequence` to apply several effects in order. A chain can contain up to 32 stages. The gain here reduces the level entering the comb. Both recordings pass through the same chain, so a repeat of the bell can arrive after the first file has ended.",
+          "note": "An unchanged chain gets up to two seconds to finish ringing after the last clip. Queue silence for extra time. Clearing the chain removes its stored sound. The stereo processing used for comb, allpass and peaking adds a small buffering delay that depends on frame rate. For a precisely timed cue, check the result in the exported game. With automatic padding alone, the player drains a delayed or reverberating sound for up to two seconds. A queued silence extends the time before draining begins. Try a multiplier of 0.8 for the longest audible tail.",
+          "terms": [
+            [
+              "audio_filter.sequence([audio_filter.gain(-6), echo])",
+              "Process the input in the listed order.",
+              "audio_filter.sequence chain"
+            ],
+            [
+              "queue sound \"<silence 3>\"",
+              "Leave three seconds of queued time for the previous sound to decay.",
+              "tail echo",
+              {
+                "tail": "3"
+              }
+            ]
+          ],
+          "before": "scene post\nshow dot letter at right\n"
+        }
+      ]
+    },
+    "movies": {
+      "title": "Play a movie on stage",
+      "goal": "A paper pinwheel can spin while the player reads. A flower can open once, stay in bloom or disappear. Declare a Movie as an image when it belongs on the stage alongside the dialogue.",
+      "tip": "The wheel has a funny black-and-white twin. That’s how the grass peeks through!",
+      "notes": [
+        [
+          "On stage and in a menu",
+          "Declare the image above the label with constant values. A movie can fill the stage or occupy just one sprite slot. For a menu, add a VideoStreamPlayer to the Godot Control scene and set its Stream, anchors, Autoplay and Loop. Put interactive controls above it."
+        ],
+        [
+          "Multiple clips",
+          "Each active movie costs decoding time. Match frame rates and check the combined load on the target device. A moving background can keep playing while dialogue waits. For a film that must finish or be dismissed before the story continues, use a cutscene."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Read both halves of the film",
+          "code": "scene mill\nshow wheel at center\n\"The breeze catches the paper.\"",
+          "inputs": {
+            "mask": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Switch side_mask to False to inspect the color and the mask together.",
+          "top": "image wheel = Movie(play=[\"start.ogv\", \"spin.ogv\", \"stop.ogv\"], side_mask=%mask%)\n",
+          "short": "Transparency",
+          "instruction": "Add a Theora video in an Ogg container (.ogv) to the project and declare it as an image above the first label. A movie uses the same `show` and `hide` commands as a still. Its frames start playing when the image appears. Here the file contains a view of the wheel and a matching silhouette in every frame.\n\nSet `side_mask` to `False` to see the whole source. The left half holds the color. White on the right makes a pixel opaque, black lets the meadow show through and gray gives the paper a soft edge. Set the mask back to `True` to combine the halves.",
+          "terms": [
+            [
+              "Movie(play=[\"start.ogv\", \"spin.ogv\", \"stop.ogv\"])",
+              "These three Theora clips form one looping animation. A single filename also works.",
+              "Movie play video ogv movie sprite"
+            ],
+            [
+              "side_mask=True",
+              "Use the right half of the frame as the opacity of the left half. Each half must have the same width.",
+              "alpha transparency side_mask mask packed",
+              {
+                "mask": "True"
+              }
+            ],
+            [
+              "side_mask=False",
+              "Show the whole frame as ordinary video. This is the default for a clip without a packed mask.",
+              "side mask original source",
+              {
+                "mask": "False"
+              }
+            ]
+          ],
+          "note": "Color and opacity travel together in one stream, so their edges stay aligned during playback and after a load. If you have a second mask file, pack the two pictures side by side when you export the video. A separate mask channel needs conversion."
+        },
+        {
+          "title": "",
+          "code": "scene sunset\nshow light at right\nshow dot lantern at left\ndot \"Can I make the big lantern smaller?\"",
+          "inputs": {
+            "scale": [
+              "1.0",
+              "1.25",
+              "1.5"
+            ]
+          },
+          "hint": "Try 1.5. The lantern shrinks and its post stays on the ground.",
+          "top": "image light = Movie(play=\"lantern.ogv\", side_mask=True, oversample=%scale%)\n",
+          "short": "Size",
+          "group": "Choose how much space the film occupies",
+          "tab": "Pixel density",
+          "instruction": "Use `oversample` when you know how many source pixels represent one pixel in your design. Use `size` for an exact rectangle. Each file here is 768 × 576 pixels before the mask is applied. Only the color half, 384 × 576, counts toward the sprite’s natural size.",
+          "terms": [
+            [
+              "oversample=1.0",
+              "Divide the visible width and height by this factor. Use a finite number of at least 1. The default is 1.",
+              "oversample resolution scale pixels",
+              {
+                "scale": "1.0"
+              }
+            ]
+          ],
+          "note": "RenDot divides both natural dimensions by the density. At 1.5 this leaves 256 × 384 logical pixels. A factor of 1 keeps the original size. The value must be finite and at least 1. Use a constant path for the resolution you actually packaged."
+        },
+        {
+          "title": "",
+          "code": "scene harbor\nshow sailboat at left\nshow dot boat at right\ndot \"Look! A big sister for my boat!\"",
+          "inputs": {
+            "area": [
+              "(320, 480)",
+              "(384, 576)",
+              "(288, 432)"
+            ]
+          },
+          "hint": "Give the boat 384 × 576 pixels, then 288 × 432.",
+          "top": "image sailboat = Movie(play=\"sail.ogv\", size=%area%, side_mask=True)\n",
+          "group": "Choose how much space the film occupies",
+          "tab": "Fixed size",
+          "terms": [
+            [
+              "size=(320, 480)",
+              "Set a fixed width and height in logical pixels. Both must be positive. This overrides the natural size.",
+              "size rectangle width height",
+              {
+                "area": "(320, 480)"
+              }
+            ]
+          ],
+          "note": "Use two positive, finite dimensions in design pixels. An explicit rectangle overrides the natural size. Each choice keeps the same 2∶3 shape so the sail stays in proportion. The image stays anchored to the bottom of the stage."
+        },
+        {
+          "title": "",
+          "code": "scene lavender\nshow dot daisy at right\ndot \"Shall we grow one more?\"\nshow daisy at left\ndot \"Look, here it comes!\"",
+          "inputs": {
+            "hold": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Click to plant. Wait for the petals to open. Change keep_last_frame to watch the other ending.",
+          "top": "image daisy = Movie(play=[\"sprout.ogv\", \"bloom.ogv\"], side_mask=True, loop=False, keep_last_frame=%hold%)\n",
+          "group": "Decide when the motion ends",
+          "tab": "Play once",
+          "short": "Playback",
+          "instruction": "A movie can run once, repeat its whole playlist or play an introduction followed by a loop. Use a shared group when one movie replaces another and you need a picture while the new decoder starts.",
+          "terms": [
+            [
+              "play=[\"sprout.ogv\", \"bloom.ogv\"]",
+              "Play a nonempty list of files in order. A save remembers which file is playing and the position inside it.",
+              "queue list playlist multiple clips"
+            ],
+            [
+              "loop=False",
+              "Finish the sequence once. A still image can remain on screen after playback.",
+              "loop once stop end"
+            ],
+            [
+              "keep_last_frame=True",
+              "Hold the final decoded picture until the sprite changes or disappears.",
+              "keep_last_frame last frame",
+              {
+                "hold": "True"
+              }
+            ],
+            [
+              "keep_last_frame=False",
+              "Let an ungrouped movie without an end image disappear when it finishes.",
+              "keep_last_frame end remove",
+              {
+                "hold": "False"
+              }
+            ]
+          ],
+          "note": "The stem grows for 1.5 seconds, then the flower opens over two seconds. With `keep_last_frame=True` the flower stays visible. False clears it because this movie has no group or end picture. Neither ending advances the line.",
+          "seek": {
+            "hold": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "scene orchard\nshow dot study at left\ndot \"Something’s coming to the apples!\"\nshow bee at right\ndot \"Hello, little bee!\"",
+          "inputs": {
+            "tail": [
+              "\"hover.ogv\"",
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Click for a visit. Try True for repeated arrivals or False for a brief visit.",
+          "top": "image bee = Movie(play=\"arrive.ogv\", loop=%tail%, side_mask=True)\n",
+          "group": "Decide when the motion ends",
+          "tab": "Repeat",
+          "terms": [
+            [
+              "loop=\"hover.ogv\"",
+              "Play the opening once, then repeat the named file for as long as the image remains on stage.",
+              "loop file tail introduction",
+              {
+                "tail": "\"hover.ogv\""
+              }
+            ],
+            [
+              "loop=True",
+              "Restart the original clip or the entire list. This is the default.",
+              "loop repeat default",
+              {
+                "tail": "True"
+              }
+            ],
+            [
+              "loop=False",
+              "Play the movie or list once. End on the poster, a held frame or an empty area.",
+              "loop stop",
+              {
+                "tail": "False"
+              }
+            ]
+          ],
+          "note": "The bee arrives once and hovers when the loop value names the second film. True restarts the approach every 1.5 seconds. False ends it after one arrival. Supply a constant path here. A single loop filename adds one repeating clip after the main playlist.",
+          "seek": {
+            "tail": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "",
+          "code": "scene fair\nshow dot cheer at left\nshow balloon loose at right\ndot \"Quick, catch the string!\"\nshow balloon tied at right\ndot \"I tied it to the fence.\"\nhide balloon\ndot \"Off it goes!\"",
+          "inputs": {
+            "group": [
+              "\"balloon\"",
+              "None"
+            ]
+          },
+          "hint": "Click to tie the balloon. Wait two seconds. Compare the ending with group set to None.",
+          "top": "image balloon loose = Movie(play=\"float.ogv\", group=%group%, side_mask=True)\nimage balloon tied = Movie(play=\"tie.ogv\", loop=False, group=%group%, side_mask=True)\n",
+          "group": "Decide when the motion ends",
+          "tab": "Hand off",
+          "terms": [
+            [
+              "group=\"balloon\"",
+              "Fill the gap before a replacement is ready with the previous frame in this group. A group also holds its final frame.",
+              "group movie handoff continuity",
+              {
+                "group": "\"balloon\""
+              }
+            ],
+            [
+              "group=None",
+              "Play the two images independently. The second clip ends without retaining a frame.",
+              "group none",
+              {
+                "group": "None"
+              }
+            ],
+            [
+              "hide balloon",
+              "Remove the balloon, including a held final frame.",
+              "hide video movie"
+            ]
+          ],
+          "note": "The tag `balloon` replaces the first movie with the second. The group gives the second player a picture from its immediate predecessor while the decoder starts. A named group also holds the last frame. With `None` the tied balloon disappears after two seconds. Click again to run `hide` in either version.",
+          "seek": {
+            "group": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Give the train a destination",
+          "short": "Posters",
+          "top": "image ride = Movie(play=\"ride.ogv\", channel=\"movie\", start_image=\"station.png\", image=\"%end%\", size=(1024, 614), loop=False)\n",
+          "code": "scene station\n\"All aboard!\"\nshow ride at center\n\"Where does the train stop?\"",
+          "inputs": {
+            "end": [
+              "pond.png",
+              "garden.png"
+            ]
+          },
+          "seek": {
+            "end": [
+              0
+            ]
+          },
+          "instruction": "Click to board the train. A still image can cover the interval before the first frame is ready. Choose another still to take its place after the journey. A fixed size keeps all three pictures in the same rectangle.",
+          "hint": "The trip takes two and a half seconds. Change the last picture to visit the garden.",
+          "note": "`start_image` can be visible for just one frame. `image` also supplies a fallback if the main video cannot be loaded. Use `loop=False` and leave the group and frame hold off to see that final still. The default movie channel follows the Music category unless you change the routing. This clip is silent.",
+          "terms": [
+            [
+              "start_image=\"station.png\"",
+              "Show the departure picture before the first decoded frame."
+            ],
+            [
+              "image=\"pond.png\"",
+              "Show a still on completion when the movie has no retained frame."
+            ],
+            [
+              "channel=\"movie\"",
+              "Choose a nonempty channel name for the soundtrack."
+            ]
+          ]
+        }
+      ],
+      "route": "stage/movies"
+    },
+    "mixer": {
+      "title": "Mix channels and read the result",
+      "goal": "A channel has a playback position, a direction and a level. A mixer is a volume control shared by the channels routed to it. Compare both while the parade and the clock are playing.",
+      "tip": "The parade went right past my ear. Can you make it march the other way?",
+      "notes": [
+        [
+          "Saving and muting",
+          "Settings follow the player between saves. Muting a category can silence every channel routed to it without pausing their clocks. Volume changes in a scene should use channel gain so the player’s own choice stays intact."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Send a parade to one side",
+          "code": "dot \"Here come the drums!\"\nplay music \"parade.mp3\"\ninvoke music.set_pan(%pan%, %delay%)\ndot \"Which side are they on?\"\nstop music\ndot \"Bye, drums!\"",
+          "inputs": {
+            "pan": [
+              "-1",
+              "0",
+              "1"
+            ],
+            "delay": [
+              "0",
+              "2"
+            ]
+          },
+          "hint": "Set the delay to two seconds to hear the music move.",
+          "before": "scene town\nshow dot wave at left\n",
+          "listen": true,
+          "terms": [
+            [
+              "music.set_pan(pan, delay, channel=\"music\")",
+              "A pan in the range −1 to 1 and a finite, nonnegative duration."
+            ]
+          ],
+          "instruction": "Listen with both headphones. The channel starts in the center. Set `pan` to −1 for left, 0 for center or 1 for right. The second argument is required and measures travel time in seconds.",
+          "note": "Use the optional third argument, `channel`, to pan another channel. `music.set_pan(0, 0, channel=\"music\")` brings the theme straight back to the center. Mono speakers can hide the change."
+        },
+        {
+          "title": "Turn down a clock",
+          "code": "dot \"That clock is keeping me awake.\"\nplay music \"clockwork.mp3\"\ninvoke music.set_volume(%level%, delay=%delay%)\ndot \"Can we make it whisper?\"\nstop music\ndot \"Zzz…\"",
+          "inputs": {
+            "level": [
+              "0.25",
+              "0.6",
+              "1.0"
+            ],
+            "delay": [
+              "0",
+              "2"
+            ]
+          },
+          "hint": "Try 0.25 with a delay of 2, then compare it with 1.0.",
+          "before": "scene attic\nshow dot sleep at left\n",
+          "listen": true,
+          "terms": [
+            [
+              "music.set_volume(volume, delay=0, channel=\"music\")",
+              "Change channel gain immediately or ramp over the given number of seconds."
+            ]
+          ],
+          "instruction": "Here the clock runs on the music channel. Lower the channel to a quarter of its original gain. The clock keeps ticking at the same speed. Choose a two-second delay to hear it fade toward the new level.",
+          "note": "Volume is a linear gain from 0 to 1. A level of 0 leaves playback running. For the next clip to return to full level, reset this channel with `music.set_volume(1)`. Its category and main output sliders still apply."
+        },
+        {
+          "title": "Look up a route before using it",
+          "code": "initialize 0:\n    invoke music.set_mixer(\"wind\", \"sound\")\n\nlabel start:\n    if music.channel_defined(\"wind\"):\n        play wind \"gust.mp3\"\n    set categories = music.get_all_mixers()\n    \"The grass bends.\"\n    stop wind\n    return",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "Add gust.mp3 to Sounds. At initialization, route the wind channel to the existing Sound category.",
+            "During the scene, channel_defined(\"wind\") returns True. Without the registration or a Game Config channel, the same test returns False.",
+            "Inspect categories in the debugger. Standard routing gives music, sfx and voice. You see sfx only once because sound, audio and wind share it."
+          ],
+          "instruction": "Use a channel name when you want to play a clip. Read the registered mixer names when you need to build a settings panel. Several channels can share a single mixer.",
+          "format": "steps",
+          "terms": [
+            [
+              "music.channel_defined(channel)",
+              "Test a nonempty channel name. The built-in audio channel is always available."
+            ],
+            [
+              "music.get_all_mixers()",
+              "List distinct mixer names. Sound appears as sfx."
+            ]
+          ]
+        },
+        {
+          "title": "Read the player’s slider",
+          "before": "scene carriage\nshow dot map at right\n",
+          "code": "dot \"Let’s listen on the train.\"\nplay music \"footprints.mp3\"\nset slider = audio.mixer(\"music\")\nset level = audio.mixer(\"music\", db=True)\ndot \"Slider [slider:.2f] · [level:.1f] dB\"\nstop music\ndot \"That’s our stop!\"",
+          "inputs": {
+            "gain": [
+              "0.1",
+              "1.0",
+              "0.0"
+            ]
+          },
+          "hint": "Set Music to 0.1. The slider is halfway up and the recording plays at −20 dB.",
+          "note": "The default span is 40 dB. A gain of 1 reads as 1.00 or 0 dB. A gain of zero reads as 0.00 or −40 dB. The result describes the stored mixer gain. It omits the independent clip, channel and main multipliers.",
+          "instruction": "Set the initial Music gain in the project settings. Compare the same mixer as a fraction of the slider and as decibels. You can hear what the selected starting gain does to the guitar and bass.",
+          "terms": [
+            [
+              "audio.mixer(mixer, db=False)",
+              "Pass a mixer name, such as music, sfx or main. True reads decibels. False returns the logarithmic slider position."
+            ]
+          ],
+          "catalog": {
+            "playback": {
+              "music_volume": "%gain%"
+            }
+          },
+          "listen": true
+        },
+        {
+          "title": "Ask whether the dog will bark again",
+          "before": "scene garden\nshow dot pout at left\n",
+          "code": "dot \"The puppy wants to come in!\"\ninvoke music.play(\"bark.mp3\", loop=%loop%)\nset again = music.get_loop()\nif again:\n    dot \"He’ll do it again. Listen!\"\nelse:\n    dot \"Just three barks this time.\"\nstop music\ndot \"In you come!\"",
+          "inputs": {
+            "loop": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Wait three seconds. Switch the repeat flag, then listen again.",
+          "note": "With looping on, the query returns a copy of the list containing bark.mp3. With looping off it returns None. If there are queued entries, the last one determines the answer. A clip can be playing right now even when this query returns None.",
+          "instruction": "The dog barks three times in one recording. Read the loop policy before promising the next set of barks. Click once more to end the visit.",
+          "terms": [
+            [
+              "music.get_loop(channel=\"music\")",
+              "Read the repeating list, or None when there is no active loop."
+            ]
+          ],
+          "listen": true
+        },
+        {
+          "title": "Wait for the letter to open",
+          "before": "scene post\nshow dot letter at right\n",
+          "code": "dot \"Let’s open the envelope.\"\nplay sound \"<to %end%>paper.mp3\"\ndot \"Have I finished?\"\nif sound.is_playing():\n    dot \"Hang on! One more fold.\"\nelse:\n    dot \"All done. It’s for you!\"\nstop sound",
+          "inputs": {
+            "end": [
+              "1",
+              "4",
+              "2.5"
+            ]
+          },
+          "hint": "Click twice quickly. Replay and wait until the paper is quiet before your second click.",
+          "note": "The query samples the channel at the instant the story reaches the condition. Paused playback still counts as active. A completed or explicitly stopped clip returns False. Use `sound.get_playing()` to retrieve its filename while active.",
+          "instruction": "Shorten or lengthen the sound of unfolding paper. The next line depends on whether the sound is still playing when you click.",
+          "terms": [
+            [
+              "sound.is_playing(channel=\"sound\")",
+              "Test whether the channel has an active clip."
+            ]
+          ],
+          "listen": true
+        }
+      ]
+    },
+    "voice": {
+      "title": "Give a line its own voice",
+      "goal": "A recording can begin with a line, carry on under the next sentence or play again from the start. Click a scene to listen. A new example takes over the sound, and Replay returns to a silent first line.",
+      "tip": "I said the same thing twice! Once I whispered, and once I almost shouted.",
+      "notes": [
+        [
+          "Automatic recordings",
+          "Build associates a bound recording with a stable dialogue ID. A tracked text edit can keep that binding. A copied line gets its own ID. If the editor cannot match a line, resolve its voice warning. Use an explicit `voice` for a specific take."
+        ],
+        [
+          "Dubs",
+          "Prepare translated voice files with the language’s media. Check the active language and the exact line. With source voices disabled, a missing translated clip leaves the line silent. A file on the Sound channel does not count as dialogue voice."
+        ],
+        [
+          "Automatic reading",
+          "Wait for Voice normally holds automatic reading until the dialogue channel finishes. Auto Forward Voice Delay adds 0.5 seconds by default. A manual advance or skip can still interrupt the line. The no-wait text tag has its own timing."
+        ]
+      ],
+      "examples": [
+        {
+          "title": "Choose a take for one sentence",
+          "before": "scene cabin\nshow dot key at right\n",
+          "code": "dot \"Guess what was under the rug.\"\nvoice \"%take%\"\ndot \"Look! I found a key!\"\ndot \"Which door does it fit?\"",
+          "inputs": {
+            "take": [
+              "dot-key.mp3",
+              "dot-whisper.mp3"
+            ]
+          },
+          "hint": "Change the filename. Listen for a whisper or a shout on the same sentence.",
+          "note": "An explicit recording takes priority over an automatic one. It starts with the next line and stops when an ordinary unvoiced interaction begins. Click quickly to hear the cut. Wait a little longer to hear the whole line.",
+          "instruction": "Import both recordings into Sounds. Write `voice` immediately before the line that should play the selected file. The sentence stays the same, so the delivery is the only difference.",
+          "terms": [
+            [
+              "voice \"dot-key.mp3\"",
+              "Use an explicit recording for the next dialogue."
+            ]
+          ],
+          "listen": true
+        },
+        {
+          "title": "Keep counting across two captions",
+          "before": "scene attic\nshow dot star at left\n",
+          "code": "dot \"Let’s count!\"\nvoice \"dot-stars.mp3\"\ndot \"One little star, two little stars…\"\nif %carry%:\n    voice sustain\ndot \"Three! And that one’s mine!\"\ndot \"Your turn.\"",
+          "inputs": {
+            "carry": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Click twice, before the count gets to three. Changing the condition also turns the page after one second.",
+          "note": "The `sustain` request lasts for one interaction. An explicit or automatic replacement wins. A transition between lines preserves the voice. When the count has finished, sustaining it cannot start it again.",
+          "instruction": "One file contains the whole count. On the first click, Dot begins speaking. The second click changes the caption. Keep the condition true to hear the rest. With False, a quick second click interrupts the recording.",
+          "terms": [
+            [
+              "voice sustain",
+              "Let the current recording run through the next interaction without seeking back to the beginning."
+            ]
+          ],
+          "listen": true,
+          "afterEdit": {
+            "carry": 1
+          }
+        },
+        {
+          "title": "Give the pilot a separate volume",
+          "before": "scene school\nshow dot plane at right\n",
+          "code": "dot \"I’m the pilot today.\"\ninvoke audio.voice(\"dot-plane.mp3\", tag=%source%)\ndot \"Ready for takeoff? Here we go!\"\ndot \"We landed!\"",
+          "inputs": {
+            "source": [
+              "\"pilot\"",
+              "None"
+            ]
+          },
+          "hint": "Fly once as pilot, then leave the tag unset for Dot’s normal level.",
+          "note": "The player stores individual gain and mute settings by tag. A tag override changes which preference this one recording follows. `audio.character_volume(\"pilot\")` reads the saved gain, even if that tag is muted. The final sound also depends on the Voice bus and the main volume.",
+          "instruction": "Give Dot the Voice Tag `dot` in Characters. In this sample profile the listener has turned the pilot down to 25% and left Dot at 100%. Click the picture, then change the explicit tag to `None`. The recording now uses Dot’s own tag.\n\nThe readout calls `audio.voice_info()` while the sentence is on screen. It shows the current filename, the automatic lookup path if any, the effective tag and whether the previous recording continued.",
+          "terms": [
+            [
+              "audio.voice(filename, tag=None)",
+              "Use a nonempty filename. An explicit string tag overrides the speaker’s tag for this clip."
+            ],
+            [
+              "audio.voice_info()",
+              "Read filename, auto_filename, tag and sustain during dialogue. The first three fields may be None."
+            ],
+            [
+              "audio.character_volume(voice_tag)",
+              "Read the individual gain from 0 to 1. A new tag starts at 1."
+            ]
+          ],
+          "listen": true,
+          "catalog": {
+            "dot": {
+              "display_name": "Dot",
+              "voice_tag": "dot"
+            }
+          },
+          "inspect": "voice"
+        },
+        {
+          "title": "Play the joke from the beginning",
+          "before": "scene studio\nshow dot hat at left\n",
+          "code": "dot \"Wanna hear a joke?\"\nvoice \"dot-hat.mp3\"\ndot \"My hat’s made of yesterday’s news!\"\nif %repeat% and audio.voice_can_replay():\n    invoke audio.voice_replay()\n    invoke audio.voice_sustain()\n    dot \"My hat’s made of yesterday’s news!\"\nelse:\n    dot \"Get it?\"\ndot \"I made it myself!\"",
+          "inputs": {
+            "repeat": [
+              "True",
+              "False"
+            ]
+          },
+          "hint": "Wait for the first telling to end, then click again. Changing the condition runs both steps with a short gap.",
+          "note": "The availability check uses the remembered line. Even after natural completion it can still return True. Replay starts its file at zero. The following sustain keeps the replay audible while the second caption appears. A later unvoiced line clears replay availability.",
+          "instruction": "Click to hear the joke. Click again to restart the recording or let Dot move on. On a Godot replay button, read the availability while the line is active and disable the Button when there is no recording.",
+          "terms": [
+            [
+              "audio.voice_can_replay()",
+              "Check for a remembered recording."
+            ],
+            [
+              "audio.voice_replay()",
+              "Restart the most recent voice at the beginning. With no recording, this does nothing."
+            ],
+            [
+              "audio.voice_sustain()",
+              "Request continuation for the next interaction. This service takes no arguments."
+            ]
+          ],
+          "listen": true,
+          "afterEdit": {
+            "repeat": 1.7
+          }
+        },
+        {
+          "title": "Add the end of a sentence",
+          "before": "scene orchard\nshow dot wave at right\n",
+          "code": "dot \"Can you catch?\"\nvoice \"dot-apple.mp3\"\ndot \"This apple’s for you.\"\nextend \" I picked it myself!\"",
+          "inputs": {
+            "volume": [
+              "1.0",
+              "0.3",
+              "0.0"
+            ]
+          },
+          "hint": "Click to hear the gift, then click again during the first sentence. Try a quieter Voice setting.",
+          "note": "A category gain of zero makes the reading silent. It leaves the caption and the recording clock intact. The separate voice sustain preference can keep an existing clip through later interactions until another recording takes over.",
+          "instruction": "Use `extend` when the second caption should include the first sentence. It keeps the speaker and recording automatically. Adjust the initial Voice setting to hear the same line as a listener with a different category volume.",
+          "terms": [
+            [
+              "extend \" I picked it myself!\"",
+              "Append text and continue the same voice."
+            ],
+            [
+              "voice_volume",
+              "Set the starting gain for the whole Voice category."
+            ]
+          ],
+          "listen": true,
+          "catalog": {
+            "playback": {
+              "voice_volume": "%volume%"
+            }
+          }
+        },
+        {
+          "title": "Connect a Godot voice slider",
+          "code": "func bind_pilot(player):\n    var level: HSlider = $PilotLevel\n    level.min_value = 0.0\n    level.max_value = 1.0\n    level.step = 0.01\n    var voice = preload(\"res://addons/rendot/runtime/dialogue_voice.gd\")\n    level.set_value_no_signal(voice.volume(player.vm.persistent, \"pilot\"))\n    $PilotMute.set_pressed_no_signal(voice.muted(player.vm.persistent, \"pilot\"))\n    level.value_changed.connect(func(value):\n        player.set_character_voice_preference(\"pilot\", value))\n    $PilotMute.toggled.connect(func(on):\n        player.set_character_voice_preference(\"pilot\", on, true))",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "Initialize without emitting signals. Moving the Range now changes just the pilot. The third argument on the mute call selects the Boolean preference.",
+            "Listen during a line. Muting changes the output immediately while the clock keeps moving. Loading a slot or rolling back keeps the listener’s current choices."
+          ],
+          "instruction": "In your options scene, create an HSlider named PilotLevel and a CheckButton named PilotMute. Call `bind_pilot(player)` once after the controls have entered the scene tree and the player has initialized its stage and profile. The example takes the running RenDot player as an argument.",
+          "format": "steps",
+          "terms": [
+            [
+              "set_character_voice_preference(tag, value, mute=false)",
+              "Pass a string and a finite gain from 0 to 1. For mute pass a Boolean and set the final argument to true."
+            ]
+          ],
+          "language": "gdscript",
+          "file": "voice_controls.gd"
+        }
+      ]
+    },
+    "room": {
+      "title": "Unlock a music room",
+      "goal": "Register songs in story state, decide which ones a listener can hear, then connect the buttons in a Godot scene. Start with fresh progress in each example. A song that plays in one example stays locked in the others.",
+      "tip": "I saved you a ticket! We can hear the first song even if we’ve never been here before.",
+      "notes": [],
+      "examples": [
+        {
+          "title": "A free song on opening night",
+          "before": "scene fair\nshow dot ticket at left\n",
+          "code": "dot \"Does this ticket work?\"\ninvoke room.is_unlocked(\"parade.mp3\") -> available\nif available:\n    play music \"parade.mp3\" noloop\n    dot \"I hear the parade!\"\nelse:\n    dot \"Oh! It says I have to see the parade first.\"",
+          "inputs": {
+            "free": [
+              "False",
+              "True"
+            ]
+          },
+          "hint": "Click once to check the ticket, then change always_unlocked to True.",
+          "note": "The check reads the room’s permanent passes and the player’s listening history. A regular story can still play a locked song. The branch here deliberately asks for permission first.",
+          "instruction": "Add parade.mp3 in Sounds. Create the room during initialization, keep the returned value in `room` and add each song in the order it should play. A new profile has heard nothing. The free pass applies to this particular room.",
+          "terms": [
+            [
+              "MusicRoom()",
+              "Create an ordered playlist in the named story variable."
+            ],
+            [
+              "room.add(filename, always_unlocked=False, action=None)",
+              "Register a nonempty file, optionally unlock it permanently in this room and store a serializable action for when it starts."
+            ],
+            [
+              "room.is_unlocked(filename)",
+              "Return True for a free song or a file in the persistent listening history."
+            ]
+          ],
+          "top": "initialize 0:\n    invoke MusicRoom() -> room\n    invoke room.add(\"parade.mp3\", always_unlocked=%free%)\n",
+          "listen": true
+        },
+        {
+          "title": "Stamp a song in a passport",
+          "before": "scene post\nshow dot letter at right\n",
+          "code": "invoke audio.mark_seen(\"terrace.mp3\")\nif %erase%:\n    invoke audio.mark_unseen(\"terrace.mp3\")\ninvoke audio.seen(\"terrace.mp3\") -> stamped\nif stamped:\n    dot \"Look! A stamp for the rooftop song!\"\nelse:\n    dot \"Just an empty square now.\"",
+          "inputs": {
+            "erase": [
+              "False",
+              "True"
+            ]
+          },
+          "hint": "Erase the stamp. The result changes without playing a single note.",
+          "note": "Playing or queueing a file in ordinary story play also records it. Initialization does not count. A replay normally records progress too. Set `config.no_replay_seen` to True to exclude replay progress. Removing a mark does not remove a room’s always-unlocked pass.",
+          "instruction": "A bonus can grant access without playing the recording. Use the same filename for the grant and the check. These operations edit progress shared across playthroughs, so use a test profile to try the removal.",
+          "terms": [
+            [
+              "audio.mark_seen(filename)",
+              "Add a file to persistent listening history."
+            ],
+            [
+              "audio.mark_unseen(filename)",
+              "Remove the file’s persistent mark if present."
+            ],
+            [
+              "audio.seen(filename)",
+              "Return whether listening history contains that file."
+            ]
+          ]
+        },
+        {
+          "title": "Play two records",
+          "before": "scene musicroom\nshow dot clap at right\n",
+          "code": "dot \"Can we dance?\"",
+          "inputs": {
+            "rise": [
+              "0.0",
+              "3.0"
+            ]
+          },
+          "hint": "Press Play for the flute, Next for the piano and Stop for silence. Change fadein to hear a slower entrance.",
+          "note": "The two records share the music channel. Play starts the current unlocked track again, or the first if the room is idle. Next skips locked files and wraps from the last back to the first. Stop uses the room’s fadeout time. With `loop=False` the queue ends after the last track.",
+          "instruction": "Register windmill.mp3 and puddle.mp3. The three buttons here run the Godot controller below. Listen for the start of each record. Editing the fade starts a fresh queue with the first track.",
+          "terms": [
+            [
+              "MusicRoom(channel=\"music\", fadeout=0.0, fadein=0.0, loop=True, single_track=False, shuffle=False, stop_action=None)",
+              "Use a registered channel, nonnegative fade times in seconds and Boolean playback flags."
+            ]
+          ],
+          "top": "initialize 0:\n    invoke MusicRoom(fadein=%rise%, loop=False) -> room\n    invoke room.add(\"windmill.mp3\", always_unlocked=True)\n    invoke room.add(\"puddle.mp3\", always_unlocked=True)\n",
+          "listen": true,
+          "inspect": "playlist"
+        },
+        {
+          "title": "Connect the playlist in Godot",
+          "code": "extends VBoxContainer\n\nconst Rooms = preload(\"res://addons/rendot/runtime/music_room.gd\")\n\nfunc attach(player) -> void:\n\tfor button in get_children():\n\t\tvar command := [\"room\", str(button.name), null]\n\t\tbutton.pressed.connect(play.bind(player, command))\n\nfunc play(player, command: Array) -> void:\n\tRooms.perform(player, command, \"songs\")",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "From the screen controller, call `$Records.attach(player)` once when the RenDot player is available. Repeating the connection on every refresh would fire several commands for one click.",
+            "The first entry in the command is the variable created by the initializer. The second is the button’s node name. Use `null` for a command without an argument. Pass the registered screen name as the last argument to `perform`.",
+            "To play a particular track, use `[\"room\", \"Play\", \"puddle.mp3\"]`. On refresh set `button.disabled = not Rooms.sensitive(player.vm, command)` to block a locked selection. Set toggle_mode and call `button.set_pressed_no_signal(Rooms.selected(player.vm, command))` to light up the playing file."
+          ],
+          "instruction": "In the `songs` scene add a VBoxContainer named Records with exactly three Button children. Name them `Play`, `Next` and `Stop`, and set their Text. Attach this script to Records. It is the controller used in the example above.",
+          "format": "steps",
+          "terms": [
+            [
+              "Rooms.perform(player, command, screen)",
+              "Send one command to the current playlist. A room name keeps the connection valid when loading replaces story state."
+            ]
+          ]
+        },
+        {
+          "kind": "guide",
+          "title": "Playback and queue modes",
+          "code": "Rooms.perform(player, [\"room\", \"SetLoop\", true], \"songs\")",
+          "inputs": {},
+          "instruction": "Use these command names in the controller. For a Set command pass a Boolean in the last slot. For Toggle, Next, Previous, RandomPlay and Stop pass `null`. When changing a mode during playback the room rebuilds the queue around the current file.",
+          "rows": [
+            [
+              "Play",
+              "Start the named file if unlocked. With no filename, restart the current unlocked song or start the first. A paused named song resumes when chosen again."
+            ],
+            [
+              "Stop",
+              "Fade out and stop the room’s channel."
+            ],
+            [
+              "TogglePlay",
+              "Stop an active track or start the first unlocked file. A pressed toggle represents active playback."
+            ],
+            [
+              "TogglePause",
+              "Pause or resume the active track. Disable this button on an idle channel. Its selected state reflects pause."
+            ],
+            [
+              "Next",
+              "Start the next unlocked file, wrapping at the end. With no current file, start the first."
+            ],
+            [
+              "Previous",
+              "Start the preceding unlocked file, wrapping to the last from the first or from rest."
+            ],
+            [
+              "RandomPlay",
+              "Draw an unlocked starting track using story randomness. This does not enable shuffle."
+            ],
+            [
+              "SetLoop",
+              "Pass a Boolean to repeat the list, or stop at its end with False."
+            ],
+            [
+              "ToggleLoop",
+              "Reverse the repeat setting. A pressed toggle means the list repeats."
+            ],
+            [
+              "SetSingleTrack",
+              "Pass True to restrict the queue to the current file and clear shuffle. With loop enabled the same file repeats."
+            ],
+            [
+              "ToggleSingleTrack",
+              "Switch between the current file and the whole list. This toggle clears shuffle."
+            ],
+            [
+              "SetShuffle",
+              "Pass True to shuffle the order and clear single-track mode. False restores registration order."
+            ],
+            [
+              "ToggleShuffle",
+              "Reverse shuffle and clear single-track mode. Repeated Next follows the shuffled order."
+            ]
+          ],
+          "terms": [
+            [
+              "loop, single_track, shuffle",
+              "By default the whole list repeats in registration order. Single-track takes precedence if both exclusive modes start enabled."
+            ],
+            [
+              "action, stop_action",
+              "A track action runs when that file becomes active. The room’s stop action runs when playback changes to idle. These values must be serializable. In a custom Godot view, listen for playback changes and update the controls from the current channel."
+            ]
+          ]
+        }
+      ]
+    },
+    "prepare": {
+      "title": "Wait for a cutscene",
+      "goal": "A full-screen film takes over the story until it ends or the reader dismisses it. Use a stage movie when dialogue should continue over the picture.",
+      "tip": "Quick, look up! If you blink, we’ll have to watch it again.",
+      "notes": [],
+      "examples": [
+        {
+          "title": "Watch the night sky",
+          "before": "scene attic\nshow dot scout at left\n",
+          "code": "dot \"What’s flying past the moon?\"\ninvoke media.cutscene(\"%clip%\")\nif _return:\n    dot \"Hey! I didn’t get to see it!\"\nelse:\n    dot \"Did you see it go all the way across?\"",
+          "inputs": {
+            "clip": [
+              "meteor.ogv",
+              "glider.ogv"
+            ]
+          },
+          "hint": "Click to start. Watch to the end, then try skipping halfway through.",
+          "note": "Story Builder’s Cutscene block takes a single positional video path. In a script, check `_return` immediately. A normal finish sets it to False. A click during the movie cancels the wait and sets it to True. Another call can replace the result.",
+          "instruction": "Choose the movie asset in the code. Either film covers the whole view for three and a half seconds. The same script resumes on two different paths. Replay starts the lesson over, including the question before the film.",
+          "terms": [
+            [
+              "media.cutscene(asset)",
+              "Supply one positional asset string with no keywords. Use a direct invoke. Story Builder leaves the result field empty."
+            ]
+          ],
+          "seek": {
+            "clip": [
+              0
+            ]
+          }
+        },
+        {
+          "title": "Prepare the video file",
+          "code": "ffmpeg -n -i shot.mov -map 0:v:0 -an -c:v libtheora -q:v 10 -pix_fmt yuv420p meteor.ogv",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "Run the command outside the project. `-n` protects an existing output. `-an` removes audio. To keep one soundtrack, replace `-an` with `-map 0:a:0 -c:a libvorbis -q:a 8`. The FFmpeg build needs the selected encoders.",
+            "Add the prepared movie to the game’s media. Let Godot finish importing it. In Story Builder insert Cutscene and choose the path from Video. In a script, use the path offered inside `media.cutscene(\"`.",
+            "Build and try both Watch cutscene and Skip cutscene in the story check. Then play the file in the project. A missing asset produces a diagnostic and the runtime cancels the wait. A resource of the wrong type cannot play."
+          ],
+          "instruction": "Godot’s built-in VideoStreamPlayer reads Ogg Theora. Start with one video stream. If the movie has sound, keep one mono or stereo audio stream. For a silent source, this command makes an Ogg Theora copy.",
+          "format": "steps"
+        },
+        {
+          "title": "When the film belongs in the scene",
+          "code": "image window = Movie(play=\"ride.ogv\", loop=True)\n\nlabel start:\n    show window\n    dot \"There’s our stop!\"\n    hide window\n    return",
+          "inputs": {},
+          "kind": "guide",
+          "steps": [
+            "Pick a clip designed for the stage. Move to the next line while the train is moving. The film leaves when its tag is hidden.",
+            "For a movie inside a Godot menu, give a VideoStreamPlayer a VideoStream resource. Set Expand, anchor it to its parent, and place the menu’s Controls above it. Use the node’s finished signal to restart a one-shot stream if needed."
+          ],
+          "instruction": "The built-in cutscene already creates a full-size VideoStreamPlayer. It hides the quick menu, uses the movie channel’s audio settings and keeps the play position for restoration. For a repeating picture with dialogue, declare an image and control its lifetime with show and hide.",
+          "format": "steps"
+        }
+      ]
+    }
+  }
+}
