@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/starter_input.gd" id="starter_input"]
+[ext_resource type="Theme" path="res://addons/rendot/templates/game/gui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/input.gd" id="line"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/control_binding.gd" id="control_binding"]
+
+[node name="input" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("starter_input")
+screen_name = "input"
+theme = ExtResource("theme")
+parameter_names = PackedStringArray("prompt")
+required_parameters = PackedStringArray("prompt")
+editor_preview_inputs = {"prompt":"Name"}
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(500, 0)
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="Center/Column"]
+text = "Name"
+
+[node name="Binding" type="Node" parent="Center/Column/Prompt"]
+script = ExtResource("control_binding")
+text_expression = "prompt"
+
+[node name="Value" type="LineEdit" parent="Center/Column"]
+unique_name_in_owner = true
+script = ExtResource("line")
+metadata/rendot_id = "input"

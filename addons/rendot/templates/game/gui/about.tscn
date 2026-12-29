@@ -1,0 +1,12 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/about_panel.gd" id="panel"]
+[node name="About" type="VBoxContainer"]
+custom_minimum_size = Vector2(900, 0)
+script = ExtResource("panel")
+[node name="Title" type="Label" parent="."]
+text = "Visual Novel"
+theme_override_font_sizes/font_size = 30
+[node name="Version" type="Label" parent="."]
+text = "1.0"
+[node name="Credits" type="Label" parent="."]
+autowrap_mode = 3

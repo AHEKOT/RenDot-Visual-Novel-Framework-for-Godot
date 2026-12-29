@@ -1,0 +1,4 @@
+interface:
+  display_name: "RenDot Flow Character Create"
+  short_description: "Create and update animated Flow actors through RenDot MCP"
+  default_prompt: "Use $rendot-flow-character-create to transfer poses and expressions from the episode to the Flow model through RenDot MCP. Preserve the character's appearance and check the transitions in motion."

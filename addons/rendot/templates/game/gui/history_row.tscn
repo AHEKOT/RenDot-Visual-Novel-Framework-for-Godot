@@ -1,0 +1,15 @@
+[gd_scene format=3]
+[node name="HistoryRow" type="HBoxContainer"]
+custom_minimum_size = Vector2(880, 70)
+theme_override_constants/separation = 20
+[node name="Speaker" type="Label" parent="."]
+custom_minimum_size = Vector2(150, 0)
+text = "Guide"
+vertical_alignment = 0
+[node name="Text" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(700, 60)
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "There is a light beyond the trees."
+fit_content = true
+scroll_active = false

@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/starter_navigation.gd" id="starter_navigation"]
+[ext_resource type="Theme" path="res://addons/rendot/templates/game/gui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/command_button.gd" id="command"]
+[ext_resource type="Texture2D" path="res://addons/rendot/templates/game/assets/gui/main_menu.svg" id="3"]
+[ext_resource type="Texture2D" path="res://addons/rendot/templates/game/assets/gui/overlay/main_menu.svg" id="4"]
+
+[node name="main_menu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("starter_navigation")
+screen_name = "main_menu"
+theme = ExtResource("theme")
+screen_tag = "menu"
+
+[node name="Background" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+texture = ExtResource("3")
+mouse_filter = 2
+
+[node name="Overlay" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+texture = ExtResource("4")
+mouse_filter = 2
+
+[node name="Navigation" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 40.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -118.0
+offset_right = 270.0
+offset_bottom = 118.0
+theme_override_constants/separation = 4
+metadata/rendot_authored_menu = true
+[node name="Start" type="Button" parent="Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Start"
+alignment = 0
+script = ExtResource("command")
+action = &"Start"
+
+[node name="Load" type="Button" parent="Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Load"
+alignment = 0
+script = ExtResource("command")
+action = &"Load"
+
+[node name="Preferences" type="Button" parent="Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Preferences"
+alignment = 0
+script = ExtResource("command")
+action = &"Preferences"
+
+[node name="About" type="Button" parent="Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "About"
+alignment = 0
+script = ExtResource("command")
+action = &"About"
+
+[node name="Help" type="Button" parent="Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Help"
+alignment = 0
+script = ExtResource("command")
+action = &"Help"
+
+[node name="Quit" type="Button" parent="Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Quit"
+alignment = 0
+script = ExtResource("command")
+action = &"Quit"
+hide_on_web = true
+
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 300.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -108.0
+offset_right = -20.0
+offset_bottom = -48.0
+theme_type_variation = &"MenuHeading"
+text = "Visual Novel"
+mouse_filter = 2
+
+[node name="Edition" type="Label" parent="."]
+layout_mode = 0
+offset_left = 300.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_right = -20.0
+offset_bottom = -19.0
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+text = "RenDot for Godot"
+mouse_filter = 2

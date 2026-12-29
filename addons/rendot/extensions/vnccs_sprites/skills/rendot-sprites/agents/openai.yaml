@@ -1,0 +1,4 @@
+interface:
+  display_name: "RenDot Sprites and 2D Backgrounds"
+  short_description: "Create stage sprites, SideImage portraits and 2D backgrounds"
+  default_prompt: "Use $rendot-sprites and RenDot MCP. Route dialogue portraits to Sides, scenery to Backgrounds 2D and full-body actors to Sprites. For mannequins use native rendot_sprites_pose only, inspect one draft at a time and leave the queue for review. Keep generation and import separate."

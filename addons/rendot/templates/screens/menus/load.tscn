@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/rendot/templates/screens/menus/components/menu_frame.tscn" id="frame"]
+[ext_resource type="PackedScene" path="res://addons/rendot/templates/screens/menus/components/file_slots.tscn" id="slots"]
+
+[node name="load" instance=ExtResource("frame")]
+screen_name = "load"
+
+[node name="Heading" parent="Sidebar" index="0"]
+text = "Load"
+
+[node name="FileSlots" parent="Content" instance=ExtResource("slots")]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RenDot Scenes"
+  short_description: "Stage CG shots, pose actors and switch 3D prop layouts"
+  default_prompt: "Use $rendot-scenes with RenDot MCP. Confirm framing, locate the world and camera, stage the cast against measured surfaces and inspect the rendered shot. Keep layout changes, story scope, generation and import separate."

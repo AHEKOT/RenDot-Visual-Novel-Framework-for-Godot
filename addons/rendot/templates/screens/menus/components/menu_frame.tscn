@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/starter_navigation.gd" id="starter_navigation"]
+[ext_resource type="Theme" path="res://addons/rendot/templates/game/gui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/command_button.gd" id="command"]
+[ext_resource type="Texture2D" path="res://addons/rendot/templates/game/assets/gui/game_menu.svg" id="1"]
+[ext_resource type="Texture2D" path="res://addons/rendot/templates/game/assets/gui/overlay/game_menu.svg" id="2"]
+
+[node name="MenuFrame" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("starter_navigation")
+screen_name = "MenuFrame"
+theme = ExtResource("theme")
+screen_tag = "menu"
+
+[node name="Background" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+texture = ExtResource("1")
+mouse_filter = 2
+[node name="Overlay" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+texture = ExtResource("2")
+mouse_filter = 2
+[node name="Sidebar" type="VBoxContainer" parent="."]
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 290.0
+offset_bottom = -30.0
+theme_override_constants/separation = 18
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Sidebar"]
+unique_name_in_owner = true
+theme_type_variation = &"MenuHeading"
+text = "Save"
+
+[node name="Navigation" type="VBoxContainer" parent="Sidebar"]
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="Start" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Start"
+alignment = 0
+script = ExtResource("command")
+action = &"Start"
+
+[node name="History" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "History"
+alignment = 0
+script = ExtResource("command")
+action = &"History"
+
+[node name="Save" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Save"
+alignment = 0
+script = ExtResource("command")
+action = &"Save"
+
+[node name="Load" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Load"
+alignment = 0
+script = ExtResource("command")
+action = &"Load"
+
+[node name="Preferences" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Preferences"
+alignment = 0
+script = ExtResource("command")
+action = &"Preferences"
+
+[node name="MainMenu" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Main Menu"
+alignment = 0
+script = ExtResource("command")
+action = &"Main Menu"
+
+[node name="About" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "About"
+alignment = 0
+script = ExtResource("command")
+action = &"About"
+
+[node name="Help" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Help"
+alignment = 0
+script = ExtResource("command")
+action = &"Help"
+
+[node name="Quit" type="Button" parent="Sidebar/Navigation"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+text = "Quit"
+alignment = 0
+script = ExtResource("command")
+action = &"Quit"
+hide_on_web = true
+
+[node name="Return" type="Button" parent="Sidebar"]
+text = "Return"
+script = ExtResource("command")
+action = &"Return"
+alignment = 0
+[node name="Content" type="Control" parent="."]
+offset_left = 320.0
+offset_top = 130.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -20.0
+offset_bottom = -30.0
+mouse_filter = 2

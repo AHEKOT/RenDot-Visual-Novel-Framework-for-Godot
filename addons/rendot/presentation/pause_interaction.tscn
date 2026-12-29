@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/pause_interaction.gd" id="1"]
+
+[node name="PauseInteraction" type="Control"]
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Clock" type="Timer" parent="."]
+one_shot = true

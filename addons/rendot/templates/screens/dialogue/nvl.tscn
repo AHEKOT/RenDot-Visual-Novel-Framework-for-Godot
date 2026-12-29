@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/screen.gd" id="screen"]
+[ext_resource type="Theme" path="res://addons/rendot/templates/game/gui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/repeater.gd" id="repeater"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/control_binding.gd" id="control_binding"]
+[ext_resource type="PackedScene" path="res://addons/rendot/templates/screens/dialogue/components/nvl_line.tscn" id="line"]
+[ext_resource type="PackedScene" path="res://addons/rendot/templates/screens/dialogue/components/choice_button.tscn" id="choice"]
+
+[ext_resource type="Texture2D" path="res://addons/rendot/templates/game/assets/gui/nvl.svg" id="shade"]
+
+[node name="nvl" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("screen")
+screen_name = "nvl"
+theme = ExtResource("theme")
+parameter_names = PackedStringArray("dialogue", "items")
+required_parameters = PackedStringArray("dialogue")
+parameter_defaults = {"items": []}
+editor_preview_inputs = {"dialogue":[{"who":"Guide","what":"There is a light beyond the trees.","what_id":"what_0","who_id":"who_0"}],"items":[]}
+
+[node name="Shade" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("shade")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_right = 90
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_bottom = 40
+mouse_filter = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin"]
+horizontal_scroll_mode = 0
+
+[node name="Column" type="VBoxContainer" parent="Margin/Scroll"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Lines" type="Container" parent="Margin/Scroll/Column"]
+mouse_filter = 2
+script = ExtResource("repeater")
+item_scene = ExtResource("line")
+arrangement = 3
+spacing = Vector2(12, 12)
+[node name="Binding" type="Node" parent="Margin/Scroll/Column/Lines"]
+script = ExtResource("control_binding")
+items_expression = "dialogue or []"
+
+[node name="Answers" type="Container" parent="Margin/Scroll/Column"]
+mouse_filter = 2
+script = ExtResource("repeater")
+item_scene = ExtResource("choice")
+arrangement = 3
+spacing = Vector2(12, 12)
+[node name="Binding" type="Node" parent="Margin/Scroll/Column/Answers"]
+script = ExtResource("control_binding")
+items_expression = "items or []"

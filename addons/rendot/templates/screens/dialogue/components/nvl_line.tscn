@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/starter_nvl_line.gd" id="starter_nvl_line"]
+
+
+[node name="Line" type="VBoxContainer"]
+script = ExtResource("starter_nvl_line")
+editor_preview_inputs = {"item":{"who":"Guide", "what":"There is a light beyond the trees.", "who_id":"who_0", "what_id":"what_0"}}
+theme_override_constants/separation = 4
+mouse_filter = 2
+[node name="Speaker" type="RichTextLabel" parent="."]
+text = "Guide"
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+mouse_filter = 2
+[node name="Dialogue" type="RichTextLabel" parent="."]
+text = "There is a light beyond the trees."
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+mouse_filter = 2

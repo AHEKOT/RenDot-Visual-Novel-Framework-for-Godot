@@ -1,0 +1,30 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/confirmation_panel.gd" id="panel"]
+[node name="Modal" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("panel")
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+[node name="Frame" type="PanelContainer" parent="."]
+offset_left = 275.0
+offset_top = 240.0
+offset_right = 1005.0
+offset_bottom = 480.0
+[node name="Column" type="VBoxContainer" parent="Frame"]
+theme_override_constants/separation = 30
+[node name="Message" type="Label" parent="Frame/Column"]
+text = "Continue?"
+horizontal_alignment = 1
+autowrap_mode = 3
+[node name="Buttons" type="HBoxContainer" parent="Frame/Column"]
+alignment = 1
+theme_override_constants/separation = 100
+[node name="Yes" type="Button" parent="Frame/Column/Buttons"]
+text = "Yes"
+[node name="No" type="Button" parent="Frame/Column/Buttons"]
+text = "No"

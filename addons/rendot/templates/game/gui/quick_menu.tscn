@@ -1,0 +1,87 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/command_button.gd" id="command"]
+[ext_resource type="Theme" path="res://addons/rendot/templates/game/gui/theme.tres" id="theme"]
+
+[node name="QuickMenu" type="HBoxContainer"]
+layout_mode = 0
+offset_top = 699.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+metadata/rendot_authored_menu = true
+theme = ExtResource("theme")
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 21)
+theme_override_font_sizes/font_size = 14
+text = "Back"
+alignment = 1
+script = ExtResource("command")
+action = &"Back"
+
+[node name="History" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 21)
+theme_override_font_sizes/font_size = 14
+text = "History"
+alignment = 1
+script = ExtResource("command")
+action = &"History"
+
+[node name="Skip" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 21)
+theme_override_font_sizes/font_size = 14
+text = "Skip"
+alignment = 1
+script = ExtResource("command")
+action = &"Skip"
+
+[node name="Auto" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 21)
+theme_override_font_sizes/font_size = 14
+text = "Auto"
+alignment = 1
+script = ExtResource("command")
+action = &"Auto"
+
+[node name="Save" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 21)
+theme_override_font_sizes/font_size = 14
+text = "Save"
+alignment = 1
+script = ExtResource("command")
+action = &"Save"
+
+[node name="QSave" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 21)
+theme_override_font_sizes/font_size = 14
+text = "Q.Save"
+alignment = 1
+script = ExtResource("command")
+action = &"Q.Save"
+
+[node name="QLoad" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 21)
+theme_override_font_sizes/font_size = 14
+text = "Q.Load"
+alignment = 1
+script = ExtResource("command")
+action = &"Q.Load"
+
+[node name="Prefs" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 21)
+theme_override_font_sizes/font_size = 14
+text = "Prefs"
+alignment = 1
+script = ExtResource("command")
+action = &"Prefs"

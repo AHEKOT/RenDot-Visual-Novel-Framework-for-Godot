@@ -1,0 +1,6 @@
+# Local editor data and generated packages
+.godot/
+.import/
+dist/
+.DS_Store
+Thumbs.db

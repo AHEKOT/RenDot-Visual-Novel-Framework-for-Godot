@@ -1,0 +1,4 @@
+interface:
+  display_name: "RenDot 3D Backgrounds from 2D Art"
+  short_description: "Reconstruct 2D art in Blender and review it in RenDot"
+  default_prompt: "Use $rendot-backgrounds-3d to reconstruct this background in Blender and check the matched and oblique views. Use rendot_backgrounds_3d for RenDot sources and camera previews. Leave publication for an explicit import request."

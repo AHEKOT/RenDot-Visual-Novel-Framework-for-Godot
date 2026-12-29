@@ -1,0 +1,56 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/help_panel.gd" id="panel"]
+[node name="Help" type="VBoxContainer"]
+custom_minimum_size = Vector2(900, 0)
+theme_override_constants/separation = 14
+script = ExtResource("panel")
+
+[node name="Action0" type="Label" parent="."]
+text = "Advance: Enter / Left Click"
+metadata/input_action = "vn_advance"
+metadata/caption = "Advance"
+
+[node name="Action1" type="Label" parent="."]
+text = "Advance text: Space"
+metadata/input_action = "vn_advance_text"
+metadata/caption = "Advance text"
+
+[node name="Action2" type="Label" parent="."]
+text = "Game menu: Escape / Right Click"
+metadata/input_action = "vn_menu"
+metadata/caption = "Game menu"
+
+[node name="Action3" type="Label" parent="."]
+text = "Rollback: Page Up / Wheel Up"
+metadata/input_action = "vn_rollback"
+metadata/caption = "Rollback"
+
+[node name="Action4" type="Label" parent="."]
+text = "Roll forward: Page Down / Wheel Down"
+metadata/input_action = "vn_rollforward"
+metadata/caption = "Roll forward"
+
+[node name="Action5" type="Label" parent="."]
+text = "Hide interface: H"
+metadata/input_action = "vn_hide"
+metadata/caption = "Hide interface"
+
+[node name="Action6" type="Label" parent="."]
+text = "Toggle skip: Tab"
+metadata/input_action = "vn_skip"
+metadata/caption = "Toggle skip"
+
+[node name="Action7" type="Label" parent="."]
+text = "Hold skip: Ctrl"
+metadata/input_action = "vn_hold_skip"
+metadata/caption = "Hold skip"
+
+[node name="Action8" type="Label" parent="."]
+text = "Quick save: F5"
+metadata/input_action = "vn_quicksave"
+metadata/caption = "Quick save"
+
+[node name="Action9" type="Label" parent="."]
+text = "Quick load: F9"
+metadata/input_action = "vn_quickload"
+metadata/caption = "Quick load"

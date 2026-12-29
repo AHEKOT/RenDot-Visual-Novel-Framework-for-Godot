@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/rendot/templates/screens/menus/components/menu_frame.tscn" id="frame"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/history_panel.gd" id="panel"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/data_list.gd" id="list"]
+[ext_resource type="PackedScene" path="res://addons/rendot/templates/screens/menus/components/history_row.tscn" id="row"]
+
+[node name="history" instance=ExtResource("frame")]
+screen_name = "history"
+
+[node name="Heading" parent="Sidebar" index="0"]
+text = "History"
+
+[node name="History" type="ScrollContainer" parent="Content"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("panel")
+[node name="Rows" type="VBoxContainer" parent="Content/History"]
+size_flags_horizontal = 3
+script = ExtResource("list")
+row_scene = ExtResource("row")
+preview_items = Array[Dictionary]([{"id": "sample", "who": "Guide", "text": "There is a light beyond the trees."}])

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/screen.gd" id="screen"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/control_binding.gd" id="control_binding"]
+
+
+[node name="ChoiceRow" type="Control"]
+script = ExtResource("screen")
+editor_preview_inputs = {"item":{"caption":"Follow the path", "action":{"constructor":"NullAction", "args":[], "kwargs":{}}}}
+mouse_filter = 2
+custom_minimum_size = Vector2(720, 48)
+[node name="Answer" type="Button" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "Follow the path"
+
+[node name="Binding" type="Node" parent="Answer"]
+script = ExtResource("control_binding")
+text_expression = "item.caption"
+action_expression = "item.action"
+enabled_expression = "item.action is not None"

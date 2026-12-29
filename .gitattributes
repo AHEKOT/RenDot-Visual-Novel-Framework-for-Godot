@@ -1,0 +1,4 @@
+# Git archives contain only the installable addon.
+/** export-ignore
+/addons !export-ignore
+/addons/** !export-ignore

@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/screen.gd" id="screen"]
+[ext_resource type="Theme" path="res://addons/rendot/templates/game/gui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/control_binding.gd" id="control_binding"]
+[ext_resource type="Texture2D" path="res://addons/rendot/templates/game/assets/gui/textbox.svg" id="background"]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/side_portrait.gd" id="portrait"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/style_library.gd" id="style_library"]
+
+[sub_resource type="Resource" id="styles"]
+script = ExtResource("style_library")
+styles = {"say_label": {}, "say_dialogue": {}, "say_thought": {}}
+
+[node name="say" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("screen")
+screen_name = "say"
+widget_style_library = SubResource("styles")
+theme = ExtResource("theme")
+parameter_names = PackedStringArray("who", "what")
+required_parameters = PackedStringArray("who", "what")
+editor_preview_inputs = {"who": "Guide", "what": "There is a light beyond the trees."}
+
+[node name="Window" type="TextureRect" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -185.0
+mouse_filter = 2
+texture = ExtResource("background")
+expand_mode = 1
+
+[node name="Margins" type="MarginContainer" parent="Window"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 245
+theme_override_constants/margin_right = 220
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 24
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="Window/Margins"]
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Speaker" type="RichTextLabel" parent="Window/Margins/Lines"]
+metadata/rendot_id = "who"
+metadata/rendot_system_widget = true
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+text = "Guide"
+
+[node name="Binding" type="Node" parent="Window/Margins/Lines/Speaker"]
+script = ExtResource("control_binding")
+text_expression = "who or ''"
+visible_expression = "who is not None"
+
+[node name="Dialogue" type="RichTextLabel" parent="Window/Margins/Lines"]
+metadata/rendot_id = "what"
+metadata/rendot_system_widget = true
+mouse_filter = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = false
+text = "There is a light beyond the trees."
+
+[node name="Binding" type="Node" parent="Window/Margins/Lines/Dialogue"]
+script = ExtResource("control_binding")
+text_expression = "what"
+
+[node name="SidePortrait" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("portrait")
+player_path = NodePath("")

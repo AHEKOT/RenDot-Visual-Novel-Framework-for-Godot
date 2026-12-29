@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/starter_confirm.gd" id="screen"]
+[ext_resource type="Theme" path="res://addons/rendot/templates/game/gui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/control_binding.gd" id="control_binding"]
+
+[node name="confirm" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("screen")
+screen_name = "confirm"
+is_modal = true
+theme = ExtResource("theme")
+parameter_names = PackedStringArray("message", "yes_action", "no_action")
+required_parameters = PackedStringArray("message", "yes_action", "no_action")
+editor_preview_inputs = {"message":"Continue?", "yes_action":null, "no_action":null}
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+[node name="Frame" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -365.0
+offset_top = -120.0
+offset_right = 365.0
+offset_bottom = 120.0
+[node name="Column" type="VBoxContainer" parent="Frame"]
+theme_override_constants/separation = 30
+[node name="Message" type="Label" parent="Frame/Column"]
+text = "Continue?"
+horizontal_alignment = 1
+autowrap_mode = 3
+[node name="Buttons" type="HBoxContainer" parent="Frame/Column"]
+alignment = 1
+theme_override_constants/separation = 100
+[node name="Yes" type="Button" parent="Frame/Column/Buttons"]
+text = "Yes"
+[node name="No" type="Button" parent="Frame/Column/Buttons"]
+unique_name_in_owner = true
+text = "No"
+
+[node name="Binding" type="Node" parent="Frame/Column/Message"]
+script = ExtResource("control_binding")
+text_expression = "message"
+[node name="Binding" type="Node" parent="Frame/Column/Buttons/Yes"]
+script = ExtResource("control_binding")
+action_expression = "yes_action"
+[node name="Binding" type="Node" parent="Frame/Column/Buttons/No"]
+script = ExtResource("control_binding")
+action_expression = "no_action"

@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[node name="Choice" type="Button"]
+custom_minimum_size = Vector2(720, 48)
+text = "Follow the path"

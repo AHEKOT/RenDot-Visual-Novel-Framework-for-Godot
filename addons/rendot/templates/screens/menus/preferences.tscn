@@ -1,0 +1,166 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/rendot/templates/screens/menus/components/menu_frame.tscn" id="frame"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/preferences_panel.gd" id="script"]
+
+[node name="preferences" instance=ExtResource("frame")]
+screen_name = "preferences"
+
+[node name="Heading" parent="Sidebar" index="0"]
+text = "Preferences"
+
+[node name="Scroll" type="ScrollContainer" parent="Content"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Preferences" type="VBoxContainer" parent="Content/Scroll"]
+script = ExtResource("script")
+custom_minimum_size = Vector2(900, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+[node name="Options" type="HBoxContainer" parent="Content/Scroll/Preferences"]
+layout_mode = 2
+theme_override_constants/separation = 0
+[node name="Display" type="VBoxContainer" parent="Content/Scroll/Preferences/Options"]
+custom_minimum_size = Vector2(225, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+[node name="Heading" type="Label" parent="Content/Scroll/Preferences/Options/Display"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "Display"
+vertical_alignment = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+[node name="Skip" type="VBoxContainer" parent="Content/Scroll/Preferences/Options"]
+custom_minimum_size = Vector2(225, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+[node name="Heading" type="Label" parent="Content/Scroll/Preferences/Options/Skip"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "Skip"
+vertical_alignment = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+[node name="Language" type="VBoxContainer" parent="Content/Scroll/Preferences/Options"]
+custom_minimum_size = Vector2(225, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+[node name="Heading" type="Label" parent="Content/Scroll/Preferences/Options/Language"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "Language"
+vertical_alignment = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+[node name="Gap" type="Control" parent="Content/Scroll/Preferences"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+[node name="Sliders" type="HBoxContainer" parent="Content/Scroll/Preferences"]
+layout_mode = 2
+theme_override_constants/separation = 0
+[node name="Reading" type="VBoxContainer" parent="Content/Scroll/Preferences/Sliders"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+[node name="Audio" type="VBoxContainer" parent="Content/Scroll/Preferences/Sliders"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Mode" type="OptionButton" parent="Content/Scroll/Preferences/Options/Display"]
+layout_mode = 2
+item_count = 2
+selected = 0
+popup/item_0/text = "Window"
+popup/item_0/id = 0
+popup/item_1/text = "Fullscreen"
+popup/item_1/id = 1
+[node name="Language" type="OptionButton" parent="Content/Scroll/Preferences/Options/Language"]
+layout_mode = 2
+item_count = 1
+selected = 0
+popup/item_0/text = "English"
+popup/item_0/id = 0
+
+[node name="skip_unseen" type="CheckButton" parent="Content/Scroll/Preferences/Options/Skip"]
+layout_mode = 2
+text = "Unseen Text"
+metadata/preference = "skip_unseen"
+
+[node name="skip_after_choices" type="CheckButton" parent="Content/Scroll/Preferences/Options/Skip"]
+layout_mode = 2
+text = "After Choices"
+metadata/preference = "skip_after_choices"
+
+[node name="transitions" type="CheckButton" parent="Content/Scroll/Preferences/Options/Skip"]
+layout_mode = 2
+text = "Transitions"
+metadata/preference = "transitions"
+
+[node name="text_speedLabel" type="Label" parent="Content/Scroll/Preferences/Sliders/Reading"]
+layout_mode = 2
+text = "Text Speed"
+[node name="text_speed" type="HSlider" parent="Content/Scroll/Preferences/Sliders/Reading"]
+layout_mode = 2
+custom_minimum_size = Vector2(350, 30)
+size_flags_horizontal = 0
+max_value = 200.0
+step = 0.01
+metadata/preference = "text_speed"
+
+[node name="auto_timeLabel" type="Label" parent="Content/Scroll/Preferences/Sliders/Reading"]
+layout_mode = 2
+text = "Auto-Forward Time"
+[node name="auto_time" type="HSlider" parent="Content/Scroll/Preferences/Sliders/Reading"]
+layout_mode = 2
+custom_minimum_size = Vector2(350, 30)
+size_flags_horizontal = 0
+max_value = 30.0
+step = 0.01
+metadata/preference = "auto_time"
+
+[node name="music_volumeLabel" type="Label" parent="Content/Scroll/Preferences/Sliders/Audio"]
+metadata/audio_category = "music"
+layout_mode = 2
+text = "Music Volume"
+[node name="music_volume" type="HSlider" parent="Content/Scroll/Preferences/Sliders/Audio"]
+metadata/audio_category = "music"
+layout_mode = 2
+custom_minimum_size = Vector2(350, 30)
+size_flags_horizontal = 0
+max_value = 1.0
+step = 0.01
+metadata/preference = "music_volume"
+
+[node name="sound_volumeLabel" type="Label" parent="Content/Scroll/Preferences/Sliders/Audio"]
+metadata/audio_category = "sound"
+layout_mode = 2
+text = "Sound Volume"
+[node name="sound_volume" type="HSlider" parent="Content/Scroll/Preferences/Sliders/Audio"]
+metadata/audio_category = "sound"
+layout_mode = 2
+custom_minimum_size = Vector2(350, 30)
+size_flags_horizontal = 0
+max_value = 1.0
+step = 0.01
+metadata/preference = "sound_volume"
+
+[node name="voice_volumeLabel" type="Label" parent="Content/Scroll/Preferences/Sliders/Audio"]
+metadata/audio_category = "voice"
+layout_mode = 2
+text = "Voice Volume"
+[node name="voice_volume" type="HSlider" parent="Content/Scroll/Preferences/Sliders/Audio"]
+metadata/audio_category = "voice"
+layout_mode = 2
+custom_minimum_size = Vector2(350, 30)
+size_flags_horizontal = 0
+max_value = 1.0
+step = 0.01
+metadata/preference = "voice_volume"
+
+[node name="Mute" type="CheckButton" parent="Content/Scroll/Preferences/Sliders/Audio"]
+layout_mode = 2
+text = "Mute All"
+metadata/preference = "mute"

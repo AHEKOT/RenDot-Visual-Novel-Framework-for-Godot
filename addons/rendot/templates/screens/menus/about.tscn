@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/rendot/templates/screens/menus/components/menu_frame.tscn" id="frame"]
+[ext_resource type="Script" path="res://addons/rendot/presentation/native_ui/about_panel.gd" id="panel"]
+
+[node name="about" instance=ExtResource("frame")]
+screen_name = "about"
+
+[node name="Heading" parent="Sidebar" index="0"]
+text = "About"
+
+[node name="About" type="VBoxContainer" parent="Content"]
+custom_minimum_size = Vector2(900, 0)
+script = ExtResource("panel")
+[node name="Title" type="Label" parent="Content/About"]
+text = "Visual Novel"
+theme_override_font_sizes/font_size = 30
+[node name="Version" type="Label" parent="Content/About"]
+text = "1.0"
+[node name="Credits" type="Label" parent="Content/About"]
+autowrap_mode = 3

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/rendot/presentation/audio_channel.gd" id="1"]
+
+[node name="AudioChannel" type="AudioStreamPlayer"]
+script = ExtResource("1")

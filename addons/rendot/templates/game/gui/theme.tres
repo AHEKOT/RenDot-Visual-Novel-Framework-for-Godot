@@ -1,0 +1,33 @@
+[gd_resource type="Theme" format=3 uid="uid://dbf2x7ktpcnsp"]
+
+[sub_resource type="StyleBoxEmpty" id="normal"]
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[sub_resource type="StyleBoxEmpty" id="rich"]
+
+[resource]
+default_font_size = 24
+Button/colors/font_color = Color(0.83, 0.88, 0.95, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.55, 0.62, 0.5)
+Button/colors/font_focus_color = Color(0.65, 0.85, 1, 1)
+Button/colors/font_hover_color = Color(0.65, 0.85, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("normal")
+Button/styles/focus = SubResource("focus")
+Button/styles/hover = SubResource("normal")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("normal")
+Label/colors/font_color = Color(1, 1, 1, 1)
+MenuHeading/base_type = &"Label"
+MenuHeading/colors/font_color = Color(0.65, 0.85, 1, 1)
+MenuHeading/font_sizes/font_size = 50
+RichTextLabel/constants/line_separation = -1
+RichTextLabel/font_sizes/bold_font_size = 22
+RichTextLabel/font_sizes/normal_font_size = 22
+RichTextLabel/styles/focus = SubResource("focus")
+RichTextLabel/styles/normal = SubResource("rich")
