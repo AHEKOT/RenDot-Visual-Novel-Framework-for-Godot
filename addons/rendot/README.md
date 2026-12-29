@@ -2,11 +2,17 @@
 
 **Godot 4.8** · [v0.3.0-alpha.1](plugin.cfg) · [MIT](LICENSE)
 
-**RenDot** brings branching stories into the Godot editor. Write dialogue and choices in plain-text `.rds` files, design your menus in the 2D editor, and press **F5** to play. Build a whole visual novel or let a character in your existing game take over the conversation for a scene.
+[Play the demo](https://rendot.citrussun65536.chatgpt.site/) · [Interactive documentation](https://rendot.citrussun65536.chatgpt.site/docs/)
+
+**RenDot** is a visual novel framework for Godot. Write dialogue and choices in the familiar style of Ren’Py using plain-text `.rds` files. Build the world around your story with Godot’s scenes, cameras, animations, and visual editor.
+
+When a character shouts **“Run!”**, you can hand control to the player. Build the chase as a [Godot minigame](https://rendot.citrussun65536.chatgpt.site/docs/#godot/interactions), pass the outcome back to the script, and let the next conversation depend on who got away.
+
+Use RenDot for a complete visual novel or [embed a conversation in an existing game](https://rendot.citrussun65536.chatgpt.site/docs/#godot/session). RenDot handles saves, rollback, dialogue history, and persistent progress.
 
 ## Installation
 
-Open a project in **Godot 4.8**. For your first visual novel, start with an empty project.
+Open a project in **Godot 4.8**. For your first visual novel, start with an empty project. [See the installation guide](https://rendot.citrussun65536.chatgpt.site/docs/#start/install).
 
 1. In the editor, choose **Asset Store → Import** and select the RenDot ZIP.
 2. Leave the installation folder at `res://`. Check that the preview shows `addons/rendot/`, then click **Install**.
@@ -17,6 +23,8 @@ Open a project in **Godot 4.8**. For your first visual novel, start with an empt
 The starter runs in standard Godot without Python, the Ren’Py SDK, or external services. RenDot configures the input actions for you.
 
 ## Your first scene
+
+Try [writing a line](https://rendot.citrussun65536.chatgpt.site/docs/#start/first) and [adding a choice](https://rendot.citrussun65536.chatgpt.site/docs/#start/first-story) in your browser, or follow the steps below in Godot.
 
 In **RenDot → Project Settings**, click **Create Blank Game…**, enter a title, and click **Create**. Press **F5**, then choose **Start** to try the short story that ships with the template.
 
@@ -42,16 +50,22 @@ The starter already defines `guide`. A line without a speaker goes to the narrat
 
 ## Inside the editor
 
-| What you want to do | Where to start |
+| In the interactive handbook | What you can do in Godot |
 | --- | --- |
-| Write a scene | Open an `.rds` file in **Script**. Use completion and the **Script Elements** dock as you write. |
-| Trace a route | Open **Story Board** to follow jumps between labels and inspect the conditions on a path. |
-| Change the dialogue box | Edit `game/gui/game_ui.tscn` in **2D** and inspect the result in **GUI Preview**. |
-| Design the title and save screens | Open `game/gui/menus.tscn`. Adjust Godot Controls and the shared `game/gui/theme.tres`. |
-| Localize a chapter | Review lines in context in **Localization** and store translations in Godot resources. |
-| Debug a choice | Set a breakpoint in the story and inspect variables in **Debug Data** during play. |
+| [Script editor](https://rendot.citrussun65536.chatgpt.site/docs/#editor/script) | Open an `.rds` file in **Script**. Use completion and the **Script Elements** dock to write dialogue and choices. |
+| [Live Script](https://rendot.citrussun65536.chatgpt.site/docs/#release/live) | Edit the line on screen while playing and see how the new wording fits the scene. |
+| [Story Board](https://rendot.citrussun65536.chatgpt.site/docs/#editor/board) | Follow choices between labels, inspect conditions, and see where branches meet. |
+| [3D scenes](https://rendot.citrussun65536.chatgpt.site/docs/#world/scene) | Place cameras on a set, cut to a close-up, and cue an animation from the story script. |
+| [Minigames](https://rendot.citrussun65536.chatgpt.site/docs/#godot/rally) | See how Orbit Rally returns the winner to the script so the story can branch on the result. |
+| [Dialogue UI](https://rendot.citrussun65536.chatgpt.site/docs/#gui/dialogue) | Arrange the dialogue box in `game/gui/game_ui.tscn` with Godot’s 2D editor. |
+| [Menus and themes](https://rendot.citrussun65536.chatgpt.site/docs/#gui/menus) | Edit `game/gui/menus.tscn` and `game/gui/theme.tres`, then try the screens in **GUI Preview**. |
+| [Screen filters](https://rendot.citrussun65536.chatgpt.site/docs/#effects/stack) | Combine effects or turn the background black and white while keeping the cast in color. |
+| [Debug Data](https://rendot.citrussun65536.chatgpt.site/docs/#editor/debug) | Set a breakpoint and inspect the variables that determine which choices appear. |
+| [Localization](https://rendot.citrussun65536.chatgpt.site/docs/#language/review) | Review each line in context and store approved translations in Godot resources. |
+| [AI agents](https://rendot.citrussun65536.chatgpt.site/docs/#tools/script) | Connect an MCP client to preview script changes or [draft translations across story branches](https://rendot.citrussun65536.chatgpt.site/docs/#language/agent). |
+| [VNCCS Connector](https://rendot.citrussun65536.chatgpt.site/docs/#art/connector) | Connect a generation provider to create sprites and backgrounds, then [stage a scene](https://rendot.citrussun65536.chatgpt.site/docs/#art/stage) in Godot. |
 
-RenDot handles saves, rollback, dialogue history, and persistent progress. Godot’s **Play** and **Export** commands compile the registered story.
+Godot’s **Play** and **Export** commands compile the registered story.
 
 <details>
 <summary><strong>How does RenDot fit into an existing game?</strong></summary>
@@ -73,11 +87,11 @@ In the graphical editor, RenDot starts a local MCP server on `127.0.0.1`. To con
 
 ## Ren’Py import
 
-Choose **Import Ren’Py Project…** in a fresh project and select the original project or its `game` directory. Keep the source outside your Godot project. RenDot converts supported content into editable story files, scenes, resources, and media.
+Follow the [Ren’Py import guide](https://rendot.citrussun65536.chatgpt.site/docs/#import/run) in a fresh Godot project. Choose **Import Ren’Py Project…** and select the original project or its `game` directory. Keep the source outside your Godot project. RenDot converts supported content into editable story files, scenes, resources, and media.
 
-This is an **alpha** importer. RenDot does not execute Python from the source game. Custom Python, screens, and platform integrations can require manual work. Start with `game/build/import-report.json`, then check `game/build/report.json` as you adapt the game.
+This is an **alpha** importer. RenDot does not execute Python from the source game. Custom Python, shaders, extensions, and complex screens may need manual adaptation. Start with the [import report](https://rendot.citrussun65536.chatgpt.site/docs/#import/report) at `game/build/import-report.json`, then check `game/build/report.json` as you adapt the game.
 
-[Read the migration guide →](instruction.md)
+[What carries over?](https://rendot.citrussun65536.chatgpt.site/docs/#import/scope) · [Manual migration guide](instruction.md)
 
 ## License
 
